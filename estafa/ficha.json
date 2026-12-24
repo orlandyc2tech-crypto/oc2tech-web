@@ -1,0 +1,13 @@
+{
+  "id": "estafa",
+  "url": "estafa/",
+  "titulo": "¿Esto es una estafa?",
+  "corto": "Peguen el mensaje raro que les llegó y vean qué señales de estafa tiene.",
+  "largo": "Lee el mensaje en el navegador, marca lo sospechoso y muestra a qué página lleva de verdad cada enlace. Si ya dieron sus datos o ya pagaron, da los pasos en orden y los sitios oficiales para denunciar en 6 países.",
+  "imagen": "estafa/tarjeta.webp",
+  "imagen640": "estafa/tarjeta-640.webp",
+  "guarda": "Nada. El mensaje pegado y las respuestas se analizan en el navegador y desaparecen al cerrar la página.",
+  "claveLocalStorage": null,
+  "grupo": "Protegerse y revisar",
+  "actualizado": "2026-12-24"
+}

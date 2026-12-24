@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Sin conexiones: el navegador mismo impide que esta página envíe el mensaje a ninguna parte -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="format-detection" content="telephone=no, email=no, address=no, date=no">
+<title>¿Esto es una estafa? Revisen el mensaje | OC²Tech</title>
+<meta name="description" content="Peguen el mensaje raro que les llegó o marquen lo que piden, y vean qué señales de estafa tiene. Si ya pagaron, aquí están los pasos a seguir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+<link rel="stylesheet" href="estafa.css">
+<link rel="canonical" href="https://oc2techhub.com/estafa/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OC²Tech">
+<meta property="og:locale" content="es_US">
+<meta property="og:url" content="https://oc2techhub.com/estafa/">
+<meta property="og:title" content="¿Esto es una estafa? Revisen el mensaje | OC²Tech">
+<meta property="og:description" content="Peguen el mensaje raro que les llegó y vean qué señales de estafa tiene. No se guarda ni se envía a ninguna parte.">
+<meta property="og:image" content="https://oc2techhub.com/estafa/tarjeta.webp">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "¿Esto es una estafa?",
+ "url": "https://oc2techhub.com/estafa/",
+ "description": "Revisa un mensaje sospechoso en el navegador, señala qué indicios de estafa tiene y explica qué hacer si ya se pagó.",
+ "image": "https://oc2techhub.com/estafa/tarjeta.webp",
+ "applicationCategory": "SecurityApplication",
+ "operatingSystem": "Cualquiera con navegador",
+ "browserRequirements": "Necesita JavaScript",
+ "inLanguage": "es",
+ "isAccessibleForFree": true,
+ "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+ "publisher": { "@type": "Organization", "@id": "https://oc2techhub.com/#organizacion", "name": "OC²Tech", "url": "https://oc2techhub.com/" }
+}
+</script>
+<link rel="icon" href="../img/perfil.webp">
+</head>
+<body>
+<header class="ar-top">
+  <div class="ar-wrap">
+    <a class="ar-marca" href="../index.html"><img src="../img/perfil.webp" width="40" height="40" alt=""><span>OC²Tech</span></a>
+    <nav class="ar-sitio" aria-label="OC²Tech">
+      <a href="../index.html#articulos">Artículos</a>
+      <a href="../index.html#herramientas">Herramientas</a>
+      <a href="../sobre.html">Sobre</a>
+    </nav>
+  </div>
+</header>
+<main id="vista">
+  <section class="banda">
+    <div class="ar-wrap">
+      <h1>¿Esto es una estafa?</h1>
+      <p>Revisen el mensaje antes de contestar, pagar o dar un dato.</p>
+      <div class="entradas">
+        <a class="btn btn-primary" href="#raro">Me llegó algo raro</a>
+        <a class="btn btn-ghost" id="ya-arriba" href="#ya">Ya di mis datos o ya pagué</a>
+      </div>
+      <noscript><p>Para revisar un mensaje hace falta JavaScript. Los pasos de “Ya di mis datos o ya pagué” se leen igual.</p></noscript>
+    </div>
+  </section>
+
+  <section class="ar-sec" id="raro" aria-labelledby="h-raro">
+    <div class="ar-wrap">
+      <h2 id="h-raro" tabindex="-1">Me llegó algo raro</h2>
+      <form id="f" autocomplete="off">
+        <fieldset><legend>¿De qué se trata?</legend><div class="tipos" id="tipos"></div></fieldset>
+        <div class="campo">
+          <label for="texto">Peguen el mensaje, si lo tienen</label>
+          <p class="nota" id="ayuda-texto">No es obligatorio. Se lee aquí mismo, no se guarda y no se envía a nadie. Entiende español e inglés.</p>
+          <textarea id="texto" rows="5" maxlength="6000" autocomplete="off" autocapitalize="off" spellcheck="false" data-gramm="false" aria-describedby="ayuda-texto"></textarea>
+          <div class="ej"><span>Ver un ejemplo:</span><span id="ejemplos"></span></div>
+        </div>
+        <fieldset><legend>¿Pasa algo de esto?</legend><p class="nota">Marquen todo lo que aplique.</p><div class="marcas" id="marcas"></div></fieldset>
+        <p id="falta" class="falta" role="alert"></p>
+        <div class="botones"><button class="btn btn-primary" type="submit">Ver el resultado</button></div>
+      </form>
+      <div id="res" hidden></div>
+    </div>
+  </section>
+
+  <section class="ar-sec alt" id="ya" aria-labelledby="h-ya">
+    <div class="ar-wrap">
+      <h2 id="h-ya" tabindex="-1">Ya di mis datos o ya pagué</h2>
+      <p class="intro">Hagan esto ahora, en este orden. Le pasa a mucha gente y cuanto antes empiecen, más se puede salvar.</p>
+      <ol class="pasos">
+        <li><h3>Llamen al banco</h3><p>Usen el número que está detrás de su tarjeta. Pidan que bloqueen la tarjeta y que devuelvan el pago.</p>
+          <details><summary>¿Pagaron de otra forma?</summary><ul>
+            <li><b>Zelle, transferencia o tarjeta:</b> avisen al banco y pidan que lo reviertan.</li>
+            <li><b>Venmo, Cash App o PayPal:</b> repórtenlo dentro de la aplicación.</li>
+            <li><b>Western Union o MoneyGram:</b> llamen a la empresa, expliquen que fue un engaño y pidan el reembolso.</li>
+            <li><b>Tarjeta de regalo:</b> llamen al número que trae la tarjeta. Guarden la tarjeta y el recibo.</li>
+            <li><b>Criptomonedas:</b> avisen a la plataforma o a la empresa del cajero. Es lo más difícil de recuperar.</li>
+          </ul></details></li>
+        <li><h3>Si instalaron un programa, desconecten el equipo de internet</h3><p>Apaguen el wifi o quiten el cable. Hagan los pasos que siguen desde otro equipo. Después desinstalen ese programa y pasen un antivirus.</p></li>
+        <li><h3>Cambien la contraseña del correo</h3><p>El correo va primero, porque con él se recuperan las demás cuentas. Después cambien la del banco y todas las que usen la misma clave.</p></li>
+        <li><h3>Cierren las sesiones abiertas</h3><p>En los ajustes de cada cuenta, busquen “Seguridad” y cierren la sesión en todos los dispositivos. Activen ahí la verificación en 2 pasos.</p></li>
+        <li><h3>Guarden pruebas y denuncien</h3><p>Hagan capturas de los mensajes, los números y los recibos antes de borrar nada.</p></li>
+      </ol>
+      <div class="denuncia">
+        <h3>Dónde denunciar</h3>
+        <fieldset id="caja-pais" hidden><legend class="oculto">País</legend><div class="chips" id="paises"></div></fieldset>
+        <div id="oficiales" aria-live="polite">
+          <ul class="oficial"><li><a href="https://reportefraude.ftc.gov/" rel="noopener noreferrer">ReporteFraude.ftc.gov</a> (Estados Unidos)</li><li><a href="https://www.incibe.es/ciudadania/ayuda/denuncia" rel="noopener noreferrer">INCIBE, teléfono 017</a> (España)</li></ul>
+        </div>
+      </div>
+      <p class="ojo"><b>Cuidado con la segunda estafa.</b> Si alguien les ofrece recuperar el dinero a cambio de un pago, también es un engaño.</p>
+    </div>
+  </section>
+
+  <section class="ar-sec" id="dudas" aria-labelledby="h-dudas">
+    <div class="ar-wrap faq">
+      <h2 id="h-dudas">Dudas</h2>
+      <details><summary>¿Alguien ve el mensaje que pego?</summary><p>No. Se analiza en su propio navegador. No se guarda, no se envía y desaparece al cerrar la página. Los enlaces pegados tampoco se abren ni se consultan en ningún servicio.</p></details>
+      <details><summary>¿Puede equivocarse?</summary><p>Sí. Busca señales conocidas, y una estafa nueva o bien escrita puede no tener ninguna. También puede marcar un aviso verdadero que mete prisa. Por eso siempre conviene comprobarlo por otro camino: el número de la tarjeta, la página oficial o una llamada a la persona.</p></details>
+      <details><summary>¿Qué hago con el mensaje si es una estafa?</summary><p>No contesten. Hagan una captura, bloqueen el número y borren el mensaje. En Estados Unidos también pueden reenviarlo al 7726, que sirve para reportar números de estafadores.</p></details>
+      <details><summary>¿Cómo leo un enlace?</summary><p>Miren lo que está justo antes de la primera barra (/). En banco.pagos-verifica.example/entrar, el sitio es pagos-verifica.example. Lo que va delante lo puede escribir cualquiera.</p></details>
+      <details><summary>¿De dónde salen las señales?</summary><p>De organismos oficiales. Consultados el <span id="revisado">24 de diciembre de 2026</span>.</p><ul id="fuentes"></ul></details>
+      <div class="botones"><a class="b2" id="wa-pagina" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=%C2%BFLes%20lleg%C3%B3%20un%20mensaje%20raro%3F%20Rev%C3%ADsenlo%20aqu%C3%AD%20antes%20de%20contestar%3A%20https%3A%2F%2Foc2techhub.com%2Festafa%2F">Enviar esta página a la familia por WhatsApp</a></div>
+    </div>
+  </section>
+</main>
+<nav aria-label="Ayuda urgente"><a class="fijo" id="fijo" href="#ya">Ya di mis datos o ya pagué</a></nav>
+<div id="aviso" role="status" aria-live="polite"></div>
+<footer class="footer"><div class="ar-wrap"><p>© 2026 OC²Tech. Las marcas y los nombres de producto pertenecen a sus dueños.</p><p><a href="../sobre.html">Sobre OC²Tech</a> · <a href="mailto:admin@oc2techhub.com">Contacto</a> · <a href="../privacidad.html">Privacidad</a> · <a href="../correcciones.html">Correcciones</a></p></div></footer>
+<script src="datos.js"></script>
+<script src="motor.js"></script>
+<script src="estafa.js"></script>
+</body>
+</html>
