@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Windows 11 cierra el año con un buscador nuevo, y es posible que todavía no lo vean | OC²Tech</title>
+<meta name="description" content="La actualización KB5135566 salió el 8 de diciembre. Corrige cientos de fallos de seguridad y reparte sus novedades por etapas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Windows 11 cierra el año con un buscador nuevo, y es posible que todavía no lo vean">
+<meta property="og:description" content="La actualización KB5135566 salió el 8 de diciembre. Corrige cientos de fallos de seguridad y reparte sus novedades por etapas.">
+<meta property="og:image" content="https://orlandyc2tech-crypto.github.io/oc2tech-web/img/articulos/windows-11-diciembre.webp">
+<link rel="icon" href="../img/perfil.webp">
+</head>
+<body>
+
+<main class="article">
+  <div class="wrap">
+    <a class="back" href="../index.html#articulos">Volver a los artículos</a>
+    <p class="meta">Software, 24 de diciembre de 2026. Por OC²Tech</p>
+    <h1>Windows 11 cierra el año con un buscador nuevo, y es posible que todavía no lo vean</h1>
+    <p class="standfirst">La actualización KB5135566 salió el 8 de diciembre. Corrige cientos de fallos de seguridad y reparte sus novedades por etapas.</p>
+    <img class="hero" src="../img/articulos/windows-11-diciembre.webp" srcset="../img/articulos/windows-11-diciembre-640.webp 640w, ../img/articulos/windows-11-diciembre.webp 1280w" sizes="(min-width: 764px) 720px, calc(100vw - 44px)" width="1280" height="720" alt="Miniatura del video: los nuevos cambios de Windows 11 y el modo Xbox">
+    <p>La actualización KB5135566 está disponible desde el 8 de diciembre para Windows 11 25H2 y 26H2. Instalarla no garantiza ver todas sus novedades ese mismo día: Microsoft las activa de forma gradual, equipo por equipo.</p>
+    <p>Los parches de seguridad sí llegan a todos. En esa ronda, Microsoft corrigió 1,329 vulnerabilidades en sus productos, 811 de ellas en Windows, según <a href="https://wccftech.com/windows-11s-final-major-update-of-2026-brings-faster-search-a-modernized-run-dialog-over-1300-security-vulnerabilities-addressed-across-microsoft-products/">Wccftech</a>.</p>
+    <h2>El buscador, rehecho</h2>
+    <p>La búsqueda del menú Inicio se reescribió con WinUI 3, la tecnología de interfaz actual de Windows. Permite ejecutar acciones desde los propios resultados y se apoya en un modelo pequeño que corre en el equipo. No genera texto: interpreta lo que se escribe para ordenar mejor los resultados, detalla <a href="https://windowscentral.com/microsoft/windows-11/i-found-9-changes-coming-to-windows-11-in-december-including-a-new-search">Windows Central</a>.</p>
+    <p>Oficialmente, de momento solo funciona en inglés. En la prueba de OC²Tech, con un equipo del programa Insider en canal Beta, apareció en español. Es un caso aislado y no asegura que ocurra igual en la versión estable.</p>
+    <h2>Ejecutar cambia de cara, si lo piden</h2>
+    <p>La ventana Ejecutar conservaba un diseño de otra época. La nueva viene apagada. Se activa en Configuración, Sistema, Opciones avanzadas.</p>
+    <figure class="chart">
+      <figcaption>Tres atajos para probar los cambios</figcaption>
+      <ul class="keys">
+        <li><span><kbd>Win</kbd> <kbd>R</kbd></span> Abre Ejecutar, con el diseño nuevo si lo activaron.</li>
+        <li><span><kbd>Win</kbd> <kbd>Ctrl</kbd> <kbd>Mayús</kbd> <kbd>X</kbd></span> Muestra el indicador del puntero, útil en pantallas grandes.</li>
+        <li><span><kbd>Win</kbd> <kbd>A</kbd></span> Abre los ajustes rápidos, ahora también en el modo Xbox.</li>
+      </ul>
+      <p class="note">Funcionan cuando la novedad ya está activa en su equipo.</p>
+    </figure>
+    <p>Hay más ajustes menores. Windows Hello sube el brillo de la pantalla si falta luz para reconocer la cara. Este equipo usa la búsqueda indexada. Los subtítulos en directo dejan elegir la fuente de audio.</p>
+    <h2>Los errores reportados</h2>
+    <p>Algunos usuarios no logran instalarla y reciben los códigos 0x800f0989, 0x80070306 o 0x800f0993. También hay conflictos con Autodesk Desktop Connector, según el seguimiento de <a href="https://windowsforum.com/news/windows-11-december-2026-patch-tuesday-kb5135566-and-kb5135564-updates-by-version.455948/">Windows Forum</a>.</p>
+    <p>Otro caso es menos claro. La actualización corrige un bucle de arranque causado por controladores antiguos de grabación de discos, pero circulan reportes contradictorios sobre uno de esos archivos, PxHlpa64.sys. Si conservan un programa de grabación de hace años, desinstálenlo antes de actualizar.</p>
+    <h2>Qué versión les toca</h2>
+    <div class="tabla"><table>
+      <thead><tr><th>Versión</th><th>Actualización</th><th>Compilación</th></tr></thead>
+      <tbody>
+        <tr><td>25H2</td><td>KB5135566</td><td>26200.10248</td></tr>
+        <tr><td>26H2</td><td>KB5135566</td><td>26300.10248</td></tr>
+        <tr><td>26H1</td><td>KB5135564</td><td>Rama aparte</td></tr>
+      </tbody>
+    </table></div>
+    <p>Para saber cuál tienen, abran Ejecutar y escriban <kbd>winver</kbd>. La 24H2 solo recibe parches en las ediciones Enterprise y Education. Si siguen en ella con Home o Pro, toca pasar a una versión más reciente.</p>
+    <h2>Cómo instalarla sin sobresaltos</h2>
+    <p>Guarden una copia de sus archivos y dejen que Windows Update haga el trabajo. Si aparece uno de los códigos de error, reiniciar y volver a intentarlo es el primer paso, antes de buscar soluciones más drásticas. No habrá versión preliminar a finales de diciembre; las novedades opcionales regresan en enero.</p>
+    <h2>Qué se sabe y qué falta</h2>
+    <dl class="rows">
+      <div class="row"><dt>Confirmado</dt><dd>Las compilaciones, los parches de seguridad y la lista de cambios.</dd></div>
+      <div class="row"><dt>Reportes de usuarios</dt><dd>Los códigos de error y el conflicto con Autodesk Desktop Connector. No indican cuántos equipos están afectados.</dd></div>
+      <div class="row"><dt>Por resolver</dt><dd>La fecha en que el buscador nuevo llegará en español a la versión estable.</dd></div>
+    </dl>
+
+    <h2>El tema en video</h2>
+    <p>El canal prueba los cambios en pantalla durante 13 minutos.</p>
+    <a class="btn btn-primary" href="https://www.youtube.com/watch?v=4gju7TJlsYs" target="_blank" rel="noopener noreferrer">Ver el video en YouTube</a>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>© 2026 OC²Tech</p>
+  </div>
+</footer>
+
+</body>
+</html>
