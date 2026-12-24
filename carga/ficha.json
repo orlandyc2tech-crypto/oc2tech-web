@@ -1,0 +1,14 @@
+{
+  "id": "carga",
+  "url": "carga/",
+  "titulo": "¿Por qué carga lento?",
+  "corto": "Descubran si frena el cargador, el cable o el equipo.",
+  "largo": "Marquen su equipo, los vatios del cargador y el cable. Una cadena en 3D enseña en rojo lo que frena, dice cuánta potencia se puede esperar y qué cambiar, empezando por lo gratis.",
+  "imagen": "carga/tarjeta.webp",
+  "imagen640": "carga/tarjeta-640.webp",
+  "guarda": "El tipo y el modelo del equipo, los datos del cargador y del cable, la situación marcada y si prefieren verlo sin 3D. Las señales de peligro no se guardan. El botón “Borrar mis respuestas” lo elimina.",
+  "claveLocalStorage": "oc2carga",
+  "grupo": "Resolver un problema",
+  "articulo": { "url": "articulos/cables-usb-c.html", "titulo": "Dos cables USB-C idénticos por fuera: uno copia en 20 segundos y el otro tarda 28 minutos" },
+  "actualizado": "2026-12-24"
+}
