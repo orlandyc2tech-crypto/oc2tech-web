@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Armador de PC | OC²Tech</title>
+<meta name="description" content="Armen un PC pieza por pieza, con revisión de compatibilidad y enlaces de compra a varias tiendas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+<link rel="stylesheet" href="armador.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Armador de PC | OC²Tech">
+<meta property="og:description" content="Armen un PC pieza por pieza, con revisión de compatibilidad y enlaces de compra a varias tiendas.">
+<link rel="icon" href="../img/perfil.webp">
+</head>
+<body>
+<header class="ar-top">
+  <div class="ar-wrap">
+    <a class="ar-marca" href="../index.html"><img src="../img/perfil.webp" width="40" height="40" alt=""><span>OC²Tech</span></a>
+    <nav aria-label="Armador de PC">
+      <a href="#inicio">Inicio</a>
+      <a href="#perfil">Según mi uso</a>
+      <a href="#armar">Pieza por pieza</a>
+      <a href="#lista">Mi lista <b id="cuenta">0</b></a>
+    </nav>
+  </div>
+</header>
+<main id="vista" tabindex="-1"><noscript><p class="ar-wrap">El armador necesita JavaScript activado.</p></noscript></main>
+<div id="barra"></div>
+<dialog id="dialogo" aria-label="Comparar piezas"></dialog>
+<div id="aviso" role="status" aria-live="polite"></div>
+<footer class="footer"><div class="ar-wrap"><p>© 2026 OC²Tech. Las marcas y los nombres de producto pertenecen a sus dueños. OC²Tech no vende estas piezas.</p></div></footer>
+<script src="piezas.js"></script>
+<script src="motor.js"></script>
+<script src="armador.js"></script>
+</body>
+</html>
