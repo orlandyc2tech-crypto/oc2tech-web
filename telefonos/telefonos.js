@@ -5,57 +5,45 @@
   const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   const PREG = [
-    { k: "uso", t: "¿Para quién o para qué es?", o: [["personal", "Uso personal", "Un poco de todo"], ["trabajo", "Trabajo o negocio", "Batería y soporte largo"], ["fotos", "Fotos y redes", "La cámara manda"], ["juegos", "Juegos", "Procesador primero"], ["mayor", "Una persona mayor", "Batería y precio"], ["hijo", "Un hijo o hija", "Gastar poco, durar años"]] },
-    { k: "precio", t: "¿Cuánto quieren gastar?", ay: "Precio de lista del teléfono desbloqueado, sin impuestos.", o: [["300", "Hasta $300", ""], ["500", "Hasta $500", ""], ["700", "Hasta $700", ""], ["1000", "Hasta $1,000", ""], ["libre", "Sin tope", ""]] },
-    { k: "so", t: "¿iPhone o Android?", ay: "Si ya tienen apps pagadas, reloj o audífonos de una de las dos, cambiar cuesta más de lo que parece.", o: [["libre", "Me da igual", ""], ["iPhone", "iPhone", ""], ["Android", "Android", ""]] },
-    { k: "tam", t: "¿Qué tamaño prefieren?", o: [["libre", "Me da igual", "Sin plegables"], ["chico", "Compacto", "Hasta 6.3 pulgadas"], ["grande", "Grande", "6.7 pulgadas o más"], ["pliega", "Plegable", "Desde $800"]] },
-    { k: "cam", t: "¿Qué le piden a la cámara?", ay: "Los megapíxeles dicen poco. Para acercar sin perder detalle hace falta un teleobjetivo, una cámara aparte.", o: [["basica", "Lo básico", "Documentos y recuerdos"], ["fotos", "Buenas fotos", "También de noche"], ["zoom", "Acercar", "Conciertos, deportes, escuela"], ["video", "Video", "Grabar y publicar"]] },
-    { k: "bat", t: "¿Cuánta batería necesitan?", o: [["normal", "Un día normal", "Cargan cada noche"], ["larga", "La mayor posible", "Muchas horas fuera de casa"]] },
-    { k: "anos", t: "¿Cuántos años quieren usarlo?", ay: "Sin parches de seguridad, un teléfono sigue encendiendo, pero queda expuesto y algunas apps de banco pueden dejar de funcionar.", o: [["0", "2 o 3 años", "Sirve cualquiera"], ["5", "Unos 5 años", "5 o más de parches"], ["7", "7 años", "Promesa por escrito"]] },
-    { k: "extra", t: "¿Algo imprescindible?", ay: "Marquen solo lo que de verdad usan. Cada marca descarta teléfonos.", multi: true, o: M.EXTRAS.map(x => [x.id, x.n, x.d]) }
+    { k: "uso", c: "Uso", t: "¿Para quién o para qué es?", o: [["personal", "Uso personal", "Un poco de todo"], ["trabajo", "Trabajo o negocio", "Batería y soporte largo"], ["fotos", "Fotos y redes", "La cámara manda"], ["juegos", "Juegos", "Procesador primero"], ["mayor", "Una persona mayor", "Batería y precio"], ["hijo", "Un hijo o hija", "Gastar poco, durar años"]] },
+    { k: "precio", c: "Precio", t: "¿Cuánto quieren gastar?", ay: "Precio de lista del teléfono desbloqueado, sin impuestos.", o: [["300", "Hasta $300", ""], ["500", "Hasta $500", ""], ["700", "Hasta $700", ""], ["1000", "Hasta $1,000", ""], ["libre", "Sin tope", ""]] },
+    { k: "so", c: "Sistema", t: "¿iPhone o Android?", ay: "Si ya tienen apps pagadas, reloj o audífonos de una de las dos, cambiar cuesta más de lo que parece.", o: [["libre", "Me da igual", ""], ["iPhone", "iPhone", ""], ["Android", "Android", ""]] },
+    { k: "tam", c: "Tamaño", t: "¿Qué tamaño prefieren?", o: [["libre", "Me da igual", "Sin plegables"], ["chico", "Compacto", "Hasta 6.3 pulgadas"], ["grande", "Grande", "6.7 pulgadas o más"], ["pliega", "Plegable", "Desde $800"]] },
+    { k: "cam", c: "Cámara", t: "¿Qué le piden a la cámara?", ay: "Los megapíxeles dicen poco. Para acercar sin perder detalle hace falta un teleobjetivo, una cámara aparte.", o: [["basica", "Lo básico", "Documentos y recuerdos"], ["fotos", "Buenas fotos", "También de noche"], ["zoom", "Acercar", "Conciertos, deportes, escuela"], ["video", "Video", "Grabar y publicar"]] },
+    { k: "bat", c: "Batería", t: "¿Cuánta batería necesitan?", o: [["normal", "Un día normal", "Cargan cada noche"], ["larga", "La mayor posible", "Muchas horas fuera de casa"]] },
+    { k: "anos", c: "Años de uso", t: "¿Cuántos años quieren usarlo?", ay: "Sin parches de seguridad, un teléfono sigue encendiendo, pero queda expuesto y algunas apps de banco pueden dejar de funcionar.", o: [["0", "2 o 3 años", "Sirve cualquiera"], ["5", "Unos 5 años", "5 o más de parches"], ["7", "7 años", "Promesa por escrito"]] },
+    { k: "extra", c: "Extras", t: "¿Algo imprescindible?", ay: "Marquen solo lo que de verdad usan. Cada marca descarta teléfonos.", multi: true, o: M.EXTRAS.map(x => [x.id, x.n, x.d]) }
   ];
   const BASE = { uso: "personal", precio: "700", so: "libre", tam: "libre", cam: "basica", bat: "normal", anos: "0", extra: [] };
   const valido = r => PREG.every(q => q.multi ? Array.isArray(r[q.k]) && r[q.k].every(v => q.o.some(o => o[0] === v)) : q.o.some(o => o[0] === r[q.k]));
 
   /* ---------- Estado, guardado solo en este navegador ---------- */
   const CLAVE = "oc2telefonos";
-  const E = { r: { ...BASE }, visto: false, f: {}, orden: "precio", busca: "", comp: [], fab: false };
-  try { const g = JSON.parse(localStorage.getItem(CLAVE)); if (g && valido({ ...BASE, ...g.r })) { E.r = { ...BASE, ...g.r }; E.visto = !!g.visto; } } catch (e) { /* sin almacenamiento, funciona igual */ }
-  const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify({ r: E.r, visto: E.visto })); } catch (e) {} };
+  const E = { r: { ...BASE }, visto: false, paso: "uso", hechas: [], mira: null, f: {}, orden: "precio", busca: "", comp: [], fab: false };
+  try { const g = JSON.parse(localStorage.getItem(CLAVE)); if (g && valido({ ...BASE, ...g.r })) { E.r = { ...BASE, ...g.r }; E.visto = !!g.visto; if (Array.isArray(g.hechas)) E.hechas = g.hechas.filter(k => k in BASE); } } catch (e) { /* sin almacenamiento, funciona igual */ }
+  const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify({ r: E.r, visto: E.visto, hechas: E.hechas })); } catch (e) {} };
 
-  /* ---------- Dibujos propios, a escala aproximada según la pantalla ---------- */
-  const TR = 'fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"';
-  const lente = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}"/><circle class="ac" cx="${x}" cy="${y}" r="${r * .4}"/>`;
-  function dibujo(p) {
-    const k = 17, d = p.pliega === "libro" ? p.fuera * 1.08 : p.pulg, h = p.pliega === "concha" ? 66 : d * k, w = p.pliega === "concha" ? 58 : p.pliega === "libro" ? h * .7 : h * .475;
-    const y = 126 - h, x = p.pliega === "libro" ? 75 - w : 75 - w / 2;
-    let g = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/>`;
-    const L = { una: () => lente(x + 13, y + 13, 6), dos: () => `<rect x="${x + 5}" y="${y + 5}" width="17" height="31" rx="8"/>` + lente(x + 13.5, y + 13, 5) + lente(x + 13.5, y + 28, 5),
-      meseta: () => `<rect x="${x + 4}" y="${y + 4}" width="${w - 8}" height="32" rx="9"/>` + lente(x + 13, y + 13, 5) + lente(x + 13, y + 27, 5) + lente(x + 26, y + 20, 5),
-      columna: () => lente(x + 12, y + 13, 5) + lente(x + 12, y + 27, 5) + lente(x + 12, y + 41, 5),
-      ultra: () => lente(x + 12, y + 13, 5.5) + lente(x + 12, y + 28, 5.5) + lente(x + 12, y + 43, 5.5) + lente(x + 26, y + 20, 4) + lente(x + 26, y + 35, 4) + `<path d="M${x + w + 10} ${y + 30}v72l-2 6-2-6v-72z"/>`,
-      barra: () => `<rect x="${x + 4}" y="${y + 15}" width="${w - 8}" height="15" rx="7.5"/>` + lente(x + 12, y + 22.5, 4) + lente(x + 24, y + 22.5, 4) + (p.zoom ? lente(x + 36, y + 22.5, 4) : ""),
-      cuadro: () => `<rect x="${x + 5}" y="${y + 5}" width="30" height="30" rx="7"/>` + lente(x + 13.5, y + 13.5, 5) + lente(x + 26.5, y + 26.5, 5),
-      concha: () => `<path d="M${x} 60v-26a8 8 0 0 1 8-8h42a8 8 0 0 1 8 8v26"/>` + lente(x + 14, y + 14, 5) + lente(x + 28, y + 14, 5) + `<rect x="${x + 6}" y="${y + 24}" width="${w - 12}" height="34" rx="4"/>`,
-      libro: () => `<rect x="${x + w}" y="${y}" width="${w}" height="${h}" rx="8"/>` + lente(x + 12, y + 13, 5) + lente(x + 12, y + 27, 5) }[p.dib];
-    g += L();
-    if (p.lapiz && p.dib !== "ultra") g += `<path d="M${x + w + 10} ${y + 30}v72l-2 6-2-6v-72z"/>`;
-    return `<svg class="dib" viewBox="0 0 150 132" ${TR} aria-hidden="true">${g}</svg>`;
-  }
-  function heroSVG() {
-    return `<svg class="heroimg" viewBox="0 0 420 320" aria-hidden="true"><g fill="none" stroke="#5E86C4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
-      <rect x="50" y="52" width="122" height="246" rx="20" fill="#04224C"/><rect x="60" y="78" width="102" height="32" rx="16" fill="#0A3268"/>
-      ${[78, 104, 130].map(x => `<circle cx="${x}" cy="94" r="9" fill="#00142D" stroke="#EAF1FB"/><circle cx="${x}" cy="94" r="3" fill="#FF7A1A" stroke="none"/>`).join("")}
-      <rect x="150" y="18" width="136" height="284" rx="22" fill="#0A3268" stroke="#EAF1FB"/><rect x="161" y="30" width="114" height="260" rx="13" fill="#00142D"/><circle cx="218" cy="43" r="4"/>
-      ${[["¿Cámara?", 66, 78], ["¿Batería?", 118, 96], ["¿Años?", 170, 60], ["¿Precio?", 222, 44]].map(([t, y, w]) => `<text x="172" y="${y + 6}" fill="#EAF1FB" stroke="none" font-family="Outfit, sans-serif" font-size="15" font-weight="600">${t}</text><path d="M173 ${y + 21}h90" stroke="#1B3B6E" stroke-width="8"/><path d="M173 ${y + 21}h${w * .9}" stroke="#FF7A1A" stroke-width="8"/>`).join("")}
-      <path d="M262 160v-66a18 18 0 0 1 18-18h76a18 18 0 0 1 18 18v66" transform="translate(4 42)" fill="#04224C"/><rect x="266" y="204" width="112" height="98" rx="18" fill="#04224C"/>
-      <circle cx="290" cy="228" r="9" fill="#00142D" stroke="#EAF1FB"/><circle cx="290" cy="228" r="3" fill="#FF7A1A" stroke="none"/><circle cx="316" cy="228" r="9" fill="#00142D" stroke="#EAF1FB"/><circle cx="316" cy="228" r="3" fill="#FF7A1A" stroke="none"/><rect x="278" y="246" width="88" height="44" rx="8"/></g></svg>`;
-  }
+  /* ---------- Imágenes y modelos 3D ---------- */
+  const T3 = window.TRES;
+  const imagen = p => `<div class="arte"><img src="${T3.foto(p)}" width="300" height="320" alt="" loading="lazy"><button class="b2" data-a="ver3d" data-id="${p.id}" id="v-${p.id}">Ver en 3D<span class="sr"> el ${esc(p.n)}</span></button></div>`;
+  const PARTES = { izq: [["cam", "Cámara"], ["bat", "Batería"], ["extra", "Puertos"]], der: [["uso", "Procesador"], ["anos", "Años de uso"], ["tam", "Pantalla"]] };
+  /* Lo que trae un teléfono en cada parte */
+  const TRAE = {
+    uso: p => `${p.chip}, ${p.ram} GB de RAM.`,
+    precio: p => `${M.usd(p.precio)} de lista, con ${p.gb} GB.`,
+    so: p => p.so === "iPhone" ? "Usa iOS." : p.sis ? `Usa Android, con ${p.sis} versiones nuevas prometidas.` : "Usa Android.",
+    tam: p => `${p.pulg} pulgadas${p.fuera ? ` abierto y ${p.fuera} cerrado` : ""}, ${p.hz} Hz, ${p.peso} g.`,
+    cam: p => `${p.camaras}. ${p.foto}`,
+    bat: p => `${p.mah ? p.mah.toLocaleString("en-US") + " mAh. " : "Apple no publica la capacidad. "}${p.h ? `Duró ${M.horas(p.h)} en la prueba de Tom's Guide. ` : "Sin prueba comparable. "}Carga por cable: ${p.carga}.`,
+    anos: p => p.so === "iPhone" ? `Mínimo ${p.seg} años de parches, hasta ${p.hasta} o más.` : `${p.seg} años de parches prometidos, hasta ${p.hasta}.`,
+    extra: p => { const l = M.EXTRAS.filter(x => x.ok(p)).map(x => x.n.toLowerCase().replace("sim", "SIM").replace("microsd", "microSD")); return `USB-C${l.length ? ", " + l.join(", ") : ""}. ${p.sim === false ? "Solo eSIM, sin tarjeta física. " : p.sim === null ? "SIM física por confirmar. " : ""}Agua y polvo: ${p.ip}.`; }
+  };
+  const VER = { uso: "uso", tam: "tam", cam: "cam", bat: "bat", anos: "anos", extra: "extra" };
 
   /* ---------- Ficha, precio y tiendas ---------- */
   const si = b => b ? "Sí" : "No";
   const FICHA = p => [
-    ["Pantalla", `${p.pulg}"${p.fuera ? ` abierto, ${p.fuera}" cerrado` : ""}, ${p.hz} Hz`], ["Peso", p.peso + " g"], ["Memoria", `${p.ram} GB de RAM, ${p.gb} GB`], ["Procesador", p.chip],
+    ["Pantalla", `${p.pulg}"${p.fuera ? ` abierto, ${p.fuera}" cerrado` : ""}, ${p.hz} Hz`], ["Peso", p.peso + " g"], ["Medidas", p.mm.join(" × ") + " mm" + (p.pliega ? ", abierto" : "")], ["Memoria", `${p.ram} GB de RAM, ${p.gb} GB`], ["Procesador", p.chip],
     ["Prueba de batería", p.h ? M.horas(p.h) : "Sin prueba comparable"], ["Carga por cable", p.carga], ["Carga inalámbrica", p.ina ? p.ina + " W" : "No"],
     ["Cámaras traseras", p.camaras], ["Zoom óptico", p.zoom ? p.zoom + "x" : "No"],
     ["Parches de seguridad", p.so === "iPhone" ? `Mínimo ${p.seg} años, hasta ${p.hasta} o más` : `${p.seg} años, hasta ${p.hasta}`], ["Versiones nuevas", p.sis ? `${p.sis} de Android` : "Apple no da un número"],
@@ -76,12 +64,48 @@
     { t: "La mejor cámara", d: "Fotos y redes, sin tope de precio.", r: { uso: "fotos", cam: "fotos", precio: "libre" } },
     { t: "Batería ante todo", d: "Para quien pasa el día en la calle.", r: { uso: "trabajo", bat: "larga", precio: "700" } }
   ];
+  /* Panel de la pregunta activa, al lado del teléfono */
+  const DESCARTA = ["precio", "so", "tam", "anos", "extra"];
+  function panelHTML() {
+    const i = PREG.findIndex(q => q.k === E.paso), q = PREG[i], s = M.elegir(E.r), p = mirado(s);
+    const quedan = v => { const r = q.multi ? { ...E.r, extra: E.r.extra.includes(v) ? E.r.extra : [...E.r.extra, v] } : { ...E.r, [q.k]: v }, n = M.elegir(r).total; return `<small class="q${n ? "" : " cero"}">${n === 1 ? "Queda 1" : n ? `Quedan ${n}` : "No queda ninguno"}</small>`; };
+    return `<div class="pasos" role="group" aria-label="Preguntas">${PREG.map(x => `<button type="button" data-a="paso" data-k="${x.k}" id="p-${x.k}" aria-pressed="${x.k === q.k}">${x.c}${E.hechas.includes(x.k) ? '<span aria-hidden="true"> ✓</span><span class="sr"> (respondida)</span>' : ""}</button>`).join("")}</div>
+      <fieldset class="preg"><legend>${q.t}</legend>${q.ay ? `<p class="mini">${q.ay}</p>` : ""}
+      <div class="ops${q.multi ? " multi" : ""}">${q.o.map(([v, n, d]) => `<label><input type="${q.multi ? "checkbox" : "radio"}" id="x-${q.k}-${v}" name="x-${q.k}" data-x="${q.k}" value="${v}"${(q.multi ? E.r[q.k].includes(v) : E.r[q.k] === v) ? " checked" : ""}><span><b>${n}</b>${d && !q.multi ? `<small>${d}</small>` : ""}${DESCARTA.includes(q.k) ? quedan(v) : ""}</span></label>`).join("")}</div></fieldset>
+      <p class="trae"><b>${esc(p.n)}:</b> ${esc(TRAE[q.k](p))}</p>
+      <div class="actions">${i < PREG.length - 1 ? `<button type="button" class="btn b2" data-a="paso" data-k="${PREG[i + 1].k}" id="sig">Siguiente: ${PREG[i + 1].c.toLowerCase()}</button>` : ""}<button type="button" class="btn btn-primary" data-a="ver" id="verx">Ver mis opciones</button></div>
+      <div class="vivo"><p>${s.total ? `<b>${s.total}</b> de ${D.telefonos.length} ${s.total === 1 ? "cumple" : "cumplen"}. Los que más se ajustan:` : "Ninguno cumple con todo. Lo más cercano:"}</p><div>${s.picks.map(x => `<button type="button" data-a="mirar" data-id="${x.p.id}" id="m-${x.p.id}" aria-pressed="${x.p === p}"><img src="${T3.foto(x.p)}" width="48" height="51" alt=""><span><b>${esc(x.p.n)}</b><small>${M.usd(x.p.precio)}</small></span></button>`).join("")}</div></div>`;
+  }
+  /* El teléfono en pantalla: el que tocaron abajo o el que más se ajusta */
+  const mirado = s => { const x = s.picks.find(k => k.p.id === E.mira) || s.picks[0]; return x.p; };
+  function explorar(mover) {
+    $("#panel").innerHTML = panelHTML();
+    const x = tres.expl; x.poner(mirado(M.elegir(E.r))); x.marcar(E.paso);
+    x.textos(Object.fromEntries(PREG.map(q => [q.k, q.multi ? (E.r.extra.length ? E.r.extra.length + (E.r.extra.length === 1 ? " marcado" : " marcados") : "") : E.hechas.includes(q.k) ? q.o.find(o => o[0] === E.r[q.k])[1] : ""])));
+    if (mover) x.ver(E.paso === "precio" || E.paso === "so" ? (E.paso === "so" ? "frente" : "atras") : VER[E.paso]);
+  }
+  function irPaso(k) {
+    E.paso = k; explorar(true); const a = $("#panel fieldset"), r = a.getBoundingClientRect();
+    if (r.top > innerHeight - 160) a.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  }
+
+  /* Un solo teléfono en 3D, dentro del cuadro de diálogo */
+  function ver3d(p, parte = "cam") {
+    const d = $("#dialogo"); d.setAttribute("aria-label", p.n + " en 3D");
+    d.innerHTML = `<div class="dh"><h2>${esc(p.n)}</h2><button class="x" data-a="cerrar" aria-label="Cerrar">×</button></div><div class="expl"><div data-hueco="uno"></div><div class="panel"><div id="dato" aria-live="polite"></div>${precio(p)}${tiendas(p)}<p class="mini">Modelo propio, hecho con las medidas publicadas. Colores y piezas interiores son orientativos${p.pliega ? "" : ": la distribución real cambia en cada teléfono"}.</p></div></div>`;
+    if (!d.open) d.showModal();
+    if (tres.uno) tres.uno.destruir();
+    const nombres = Object.fromEntries([...PARTES.izq, ...PARTES.der]);
+    const x = tres.uno = new T3.Explorador({ partes: PARTES, alTocar: k => poner(k) });
+    const poner = (k, sinGiro) => { x.marcar(k); if (!sinGiro) x.ver(VER[k]); $("#dato").innerHTML = `<h3>${nombres[k]}</h3><p>${esc(TRAE[k](p))}</p>`; };
+    d.querySelector("[data-hueco]").replaceWith(x.el); x.poner(p); poner(parte, true); x.ver("atras");
+  }
+
   function vInicio() {
-    return `<section class="ar-hero"><div class="ar-wrap"><div>
-      <h1>El teléfono que les conviene, con las razones a la vista</h1>
-      <p>Respondan ocho preguntas. De ${D.telefonos.length} modelos salen hasta tres opciones, con lo que ganan, lo que ceden y dónde buscarlas.</p>
-      <div class="actions"><a class="btn btn-primary" href="#perfil">Empezar</a><a class="btn btn-ghost" href="#todos">Ver todos los teléfonos</a></div>
-      </div>${heroSVG()}</div></section>
+    return `<section class="ar-hero"><div class="ar-wrap">
+      <div class="tit"><h1>Toquen una parte del teléfono y elijan</h1><p>El modelo cambia con cada respuesta. De ${D.telefonos.length} teléfonos salen hasta tres opciones, con lo que ganan, lo que ceden y dónde buscarlas. <a href="#perfil">Prefiero responder en una lista</a></p></div>
+      <div class="expl"><div data-hueco="expl"></div><div id="panel" class="panel">${panelHTML()}</div></div>
+      </div></section>
     <section class="ar-sec"><div class="ar-wrap"><h2>Ir directo a una respuesta</h2><p class="intro">Después pueden cambiar cualquier pregunta.</p>
       <div class="pre">${PRE.map((x, i) => `<button data-a="pre" data-i="${i}"><b>${x.t}</b><span>${x.d}</span></button>`).join("")}</div></div></section>
     <section class="ar-sec alt"><div class="ar-wrap faq"><h2>Antes de comprar</h2>
@@ -104,7 +128,7 @@
   }
   function pick(x, i) {
     const p = x.p;
-    return `<article class="pick${i === 0 && !x.falla ? " uno" : ""}"><div class="arte">${dibujo(p)}</div><div>
+    return `<article class="pick${i === 0 && !x.falla ? " uno" : ""}">${imagen(p)}<div>
       <p class="rol">${x.rol}</p><h3>${esc(p.n)}</h3>${precio(p)}${x.falla ? `<p class="falla">No cumple: ${esc(x.falla.map(t => t[0].toLowerCase() + t.slice(1)).join("; "))}.</p>` : ""}
       <div class="porque"><div><h4>Por qué</h4><ul>${M.razones(p, E.r).map(t => `<li>${esc(t)}</li>`).join("")}</ul></div><div class="cede"><h4>Lo que ceden</h4><ul>${M.peros(p, E.r).map(t => `<li>${esc(t)}</li>`).join("")}</ul></div></div>
       ${dl(FICHA(p).filter(f => CORTA.includes(f[0])))}${tiendas(p)}</div></article>`;
@@ -114,6 +138,7 @@
     let h = `<h2 id="h-res" tabindex="-1">${s.total ? "Sus opciones" : "Ningún teléfono cumple con todo"}</h2>`;
     if (s.total) h += `<p class="resumen">${s.total === 1 ? "Un solo modelo de la lista cumple" : `${s.total} de ${D.telefonos.length} modelos cumplen`} con lo que pidieron.</p>`;
     else h += `<div class="panelito">${s.cambios.length ? `<p>Alcanza con soltar una de estas condiciones:</p>${s.cambios.map((c, i) => `<button class="b2" data-a="soltar" data-i="${i}">${esc(c.t)} (${c.n === 1 ? "queda 1 modelo" : `quedan ${c.n} modelos`})</button>`).join("")}` : "<p>Hay que cambiar más de una respuesta. Abajo están los que menos se alejan.</p>"}</div>`;
+    if (s.picks.length > 1) h += `<div class="escala"><h3>Frente a frente, a escala</h3><p class="mini">Arrastren para girarlos. Toquen uno para verlo por partes.</p><div data-hueco="fila"></div></div>`;
     h += s.picks.map(pick).join("");
     if (s.ofertas.length) h += `<div class="panelito"><h3>Fuera de su tope, salvo en rebaja</h3>${s.ofertas.map(p => `<p><b>${esc(p.n)}</b>, ${M.usd(p.precio)} de lista. ${esc(p.oferta.t)} Revisen si sigue.</p>${tiendas(p)}`).join("")}</div>`;
     return h + `<div class="actions">${s.picks.length > 1 ? '<button class="btn btn-primary" data-a="compres">Compararlos lado a lado</button>' : ""}<button class="btn b2" data-a="compartir">Copiar enlace de este resultado</button><button class="btn b2" data-a="cero">Empezar de cero</button></div>
@@ -140,26 +165,38 @@
   function tablaHTML() {
     const q = E.busca.toLowerCase().split(/\s+/).filter(Boolean);
     const v = D.telefonos.filter(p => q.every(w => p.n.toLowerCase().includes(w)) && Object.entries(E.f).every(([t, l]) => !l.length || (FILTRO[t][2] ? l.every(x => FILTRO[t][1](p, x)) : l.some(x => FILTRO[t][1](p, x))))).sort(ORDEN[E.orden][1]);
-    return `<p class="cuenta">${v.length === 1 ? "1 teléfono" : v.length + " teléfonos"}</p>${v.map(p => `<article class="prod"><div class="arte">${dibujo(p)}</div><div><h3>${esc(p.n)}</h3>${precio(p)}<p class="uso">${esc(p.bien)}</p>${dl(FICHA(p).filter(f => CORTA.includes(f[0])))}
+    return `<p class="cuenta">${v.length === 1 ? "1 teléfono" : v.length + " teléfonos"}</p>${v.map(p => `<article class="prod">${imagen(p)}<div><h3>${esc(p.n)}</h3>${precio(p)}<p class="uso">${esc(p.bien)}</p>${dl(FICHA(p).filter(f => CORTA.includes(f[0])))}
       <details><summary>Cámaras, puntos débiles y tiendas</summary><div class="porque"><div><h4>Cámaras</h4><ul><li>${esc(p.camaras)}.</li><li>${esc(p.foto)}</li></ul></div><div class="cede"><h4>Puntos débiles</h4><ul>${p.ojo.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div></div>${tiendas(p)}</details>
       <label class="cmp"><input type="checkbox" id="c-${p.id}" data-cmp="${p.id}"${E.comp.includes(p.id) ? " checked" : ""}${E.comp.length >= 3 && !E.comp.includes(p.id) ? " disabled" : ""}> Comparar</label></div></article>`).join("") || '<p class="vacio">Ningún teléfono cumple con esos filtros. Quiten alguno.</p>'}
       ${E.comp.length ? `<div class="compbar"><span>${E.comp.length} de 3</span><button class="b2" data-a="comparar" id="comparar"${E.comp.length < 2 ? " disabled" : ""}>Comparar</button><button class="lk" data-a="nocomp" id="nocomp">Vaciar</button></div>` : ""}`;
   }
   function comparar(ids) {
     const ps = ids.map(M.tel), fs = ps.map(FICHA), d = $("#dialogo");
-    d.innerHTML = `<div class="dh"><h2>Comparar</h2><button class="x" data-a="cerrar" aria-label="Cerrar">×</button></div><div class="tabla" tabindex="0" role="region" aria-label="Tabla comparativa"><table><thead><tr><th></th>${ps.map(p => `<th scope="col">${esc(p.n)}</th>`).join("")}</tr></thead><tbody>
+    d.innerHTML = `<div class="dh"><h2>Comparar</h2><button class="x" data-a="cerrar" aria-label="Cerrar">×</button></div><div data-hueco="comp"></div><div class="tabla" tabindex="0" role="region" aria-label="Tabla comparativa"><table><thead><tr><th></th>${ps.map(p => `<th scope="col">${esc(p.n)}</th>`).join("")}</tr></thead><tbody>
       <tr class="dif"><th scope="row">Precio de lista</th>${ps.map(p => `<td>${M.usd(p.precio)}</td>`).join("")}</tr>
       ${fs[0].map(([k], i) => { const v = fs.map(f => f[i][1]); return `<tr${new Set(v).size > 1 ? ' class="dif"' : ""}><th scope="row">${k}</th>${v.map(x => `<td>${esc(x)}</td>`).join("")}</tr>`; }).join("")}</tbody></table></div><p class="mini">En negrita, lo que cambia entre ellos.</p>`;
-    d.showModal();
+    d.setAttribute("aria-label", "Comparar teléfonos"); d.showModal(); ponerFila(d, "comp", ps);
   }
 
   /* ---------- Dibujar y navegar ---------- */
   const VISTAS = { inicio: vInicio, perfil: vPerfil, todos: vTodos };
   let vista = "inicio", reloj;
+  /* Visores 3D vivos. Se conservan entre pantallas para no recargarlos. */
+  const tres = {};
+  function ponerFila(donde, k, ps) {
+    const h = donde.querySelector(`[data-hueco="${k}"]`); if (!h) return;
+    tres[k] = tres[k] || new T3.Fila({ alTocar: p => ver3d(p) });
+    h.replaceWith(tres[k].el); tres[k].poner(ps);
+  }
+  function montar() {
+    const v = $("#vista"), h = v.querySelector('[data-hueco="expl"]');
+    if (h) { tres.expl = tres.expl || new T3.Explorador({ partes: PARTES, alTocar: irPaso }); h.replaceWith(tres.expl.el); explorar(); if (!tres.expl.vista) tres.expl.ver("atras"); }
+    ponerFila(v, "fila", M.elegir(E.r).picks.map(x => x.p));
+  }
   const subir = () => window.scrollTo({ top: 0, behavior: "instant" });
   function pintar(foco) {
     const id = foco || (document.activeElement && document.activeElement.id);
-    $("#vista").innerHTML = VISTAS[vista]();
+    $("#vista").innerHTML = VISTAS[vista](); montar();
     document.querySelectorAll(".ar-top nav a").forEach(x => x.getAttribute("href") === "#" + vista ? x.setAttribute("aria-current", "page") : x.removeAttribute("aria-current"));
     if (id) { const e = document.getElementById(id); if (e && e !== document.activeElement) e.focus({ preventScroll: true }); }
     guardar();
@@ -189,9 +226,12 @@
   document.addEventListener("click", ev => {
     const b = ev.target.closest("[data-a]"); if (!b) return;
     const ac = {
-      pre() { E.r = { ...BASE, extra: [], ...PRE[b.dataset.i].r }; resultado(); },
+      pre() { E.r = { ...BASE, extra: [], ...PRE[b.dataset.i].r }; E.hechas = Object.keys(PRE[b.dataset.i].r); E.mira = null; resultado(); },
       soltar() { E.r = { ...E.r, ...M.elegir(E.r).cambios[b.dataset.i].sin }; resultado(); },
-      cero() { E.r = { ...BASE, extra: [] }; E.visto = false; pintar(); subir(); },
+      paso() { irPaso(b.dataset.k); if (b.id !== "sig") $("#p-" + b.dataset.k).focus({ preventScroll: true }); else { const o = $("#panel .ops input:checked") || $("#panel .ops input"); o.focus({ preventScroll: true }); } },
+      ver() { resultado(); }, mirar() { E.mira = b.dataset.id; explorar(); $("#" + b.id).focus({ preventScroll: true }); },
+      ver3d() { ver3d(M.tel(b.dataset.id)); },
+      cero() { E.r = { ...BASE, extra: [] }; E.visto = false; E.hechas = []; E.mira = null; pintar(); subir(); },
       compartir() { copiar(location.href.split("#")[0] + "#" + codigo(E.r), "Enlace copiado."); },
       compres() { comparar(M.elegir(E.r).picks.map(x => x.p.id)); },
       comparar() { comparar(E.comp); }, cerrar() { $("#dialogo").close(); },
@@ -202,15 +242,20 @@
   document.addEventListener("submit", ev => { ev.preventDefault(); if (ev.target.id === "fperfil") resultado(); });
   document.addEventListener("change", ev => {
     const t = ev.target;
-    if (t.closest("#fperfil")) {
+    if (t.dataset.x) {
+      const k = t.dataset.x; E.r[k] = t.type === "checkbox" ? PREG.find(q => q.k === k).o.map(o => o[0]).filter(v => document.getElementById(`x-${k}-${v}`).checked) : t.value;
+      if (!E.hechas.includes(k)) E.hechas.push(k);
+      E.mira = null; const id = t.id; explorar(); document.getElementById(id).focus({ preventScroll: true }); guardar();
+    } else if (t.closest("#fperfil")) {
       E.r[t.name] = t.type === "checkbox" ? PREG.find(q => q.k === t.name).o.map(o => o[0]).filter(v => document.getElementById(`q-${t.name}-${v}`).checked) : t.value;
-      if (E.visto) $("#res").innerHTML = resHTML();
+      if (E.visto) { $("#res").innerHTML = resHTML(); montar(); }
       guardar();
     } else if (t.id === "orden") { E.orden = t.value; $("#tabla").innerHTML = tablaHTML(); }
     else if (t.dataset.f) { const l = E.f[t.dataset.f] || []; E.f[t.dataset.f] = t.checked ? [...l, t.value] : l.filter(x => x !== t.value); E.fab = true; pintar(); }
     else if (t.dataset.cmp) { E.comp = t.checked ? [...E.comp, t.dataset.cmp] : E.comp.filter(x => x !== t.dataset.cmp); const id = t.id; $("#tabla").innerHTML = tablaHTML(); document.getElementById(id).focus({ preventScroll: true }); }
   });
   document.addEventListener("input", ev => { if (ev.target.id === "busca") { E.busca = ev.target.value; $("#tabla").innerHTML = tablaHTML(); } });
+  $("#dialogo").addEventListener("close", () => { if (tres.uno) { tres.uno.destruir(); tres.uno = null; } });
   window.addEventListener("hashchange", ruta);
   ruta();
 })();
