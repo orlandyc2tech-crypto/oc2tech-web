@@ -59,7 +59,7 @@
     ["Prueba de batería", p.h ? M.horas(p.h) : "Sin prueba comparable"], ["Carga por cable", p.carga], ["Carga inalámbrica", p.ina ? p.ina + " W" : "No"],
     ["Cámaras traseras", p.camaras], ["Zoom óptico", p.zoom ? p.zoom + "x" : "No"],
     ["Parches de seguridad", p.so === "iPhone" ? `Mínimo ${p.seg} años, hasta ${p.hasta} o más` : `${p.seg} años, hasta ${p.hasta}`], ["Versiones nuevas", p.sis ? `${p.sis} de Android` : "Apple no da un número"],
-    ["SIM", p.sim === null ? "Por confirmar" : p.sim ? "Física y eSIM" : "Solo eSIM"], ["microSD", si(p.sd)], ["Entrada de audífonos", si(p.jack)], ["Agua y polvo", p.ip]
+    ["SIM", p.sim === null ? "Por confirmar" : p.sim ? "Acepta SIM física" : "Solo eSIM"], ["microSD", si(p.sd)], ["Entrada de audífonos", si(p.jack)], ["Agua y polvo", p.ip]
   ];
   const CORTA = ["Pantalla", "Peso", "Memoria", "Prueba de batería", "Zoom óptico", "Parches de seguridad", "SIM", "Carga inalámbrica"];
   const dl = f => `<dl class="ficha">${f.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
