@@ -35,7 +35,7 @@ function lista(E) {
   if (E.tieneGpu) l.gpu = grafica(E.gpu, slim);
   if (E.disco === "nvme") l.ssd = { ...enCatalogo("ssd", "nv31t"), id: "s-nvme", n: "SSD NVMe", generico: 1 };
   if (E.disco === "hdd") l.ssd2 = { id: "s-hdd", n: "Disco duro", tb: 1, generico: 1 };
-  if (E.disco === "sata") l.ssd2 = { id: "s-sata", n: "SSD SATA", tb: 1, sata: 1, generico: 1 };
+  if (E.disco === "sata") l.ssd2 = { id: "s-sata", n: "SSD SATA", tb: .5, sata: 1, generico: 1 };
   return l;
 }
 const lugar = (c, E) => c === "ssd" && E.disco !== "nvme" ? "ssd2" : c;
