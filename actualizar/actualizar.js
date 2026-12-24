@@ -18,13 +18,14 @@
 
   const PARTES = [
     { id: "uso", n: "Uso" }, { id: "cpu", n: "Procesador" }, { id: "gpu", n: "Gráfica" }, { id: "ram", n: "RAM" }, { id: "ssd", n: "Disco" },
-    { id: "fuente", n: "Fuente", torre: 1 }, { id: "placa", n: "Placa", torre: 1 }, { id: "dinero", n: "Presupuesto" }
+    { id: "fuente", n: "Fuente", torre: 1 }, { id: "placa", n: "Placa", torre: 1 }, { id: "dinero", n: "Dinero" }
   ];
   const NOMBRE = { cpu: "Procesador", gpu: "Tarjeta gráfica", ram: "Memoria RAM", ssd: "Disco", placa: "Placa madre", fuente: "Fuente de poder", disipador: "Disipador", caja: "Gabinete" };
   const ARTICULO = { cpu: "el procesador", gpu: "la tarjeta gráfica", ram: "la memoria RAM", ssd: "el disco", placa: "la placa madre", fuente: "la fuente" };
   const NIVEL = { mal: "Frena el equipo", regular: "Se puede mejorar", bien: "Está bien", duda: "Falta un dato" };
   const lap = () => R.tipo === "laptop";
   const partes = () => PARTES.filter(p => !(p.torre && lap()));
+  if (!/^(uso|cpu|gpu|ram|ssd|fuente|placa|caja|dinero)$/.test(R.paso)) R.paso = "uso";
   let D = null, buscas = { cpu: "", gpu: "" }, escena = null;
 
   /* ---------- Controles ---------- */
@@ -89,7 +90,6 @@
       return `<h2>Su placa madre</h2>${dx("placa")}${c ? grupo("Chipset", c.map(x => op("chip", x, x)).concat(op("chip", "?", "No sé"))) : `<p>Con ese procesador no hace falta saber el modelo de la placa.</p>`}
         ${c ? ayuda("Dónde lo veo", "Presionen la tecla Windows, escriban msinfo32 y abran Información del sistema. En «Producto de placa base» sale el modelo, y el chipset va dentro del nombre, por ejemplo B450.") : ""}`;
     },
-    disipador() { return `<h2>Disipador y temperatura</h2>${dx("disipador")}${grupo("¿Notan alguno de estos problemas?", ["calor", "apaga"].map(k => op("molesta", k, M.MOLESTA[k].n, "", "checkbox")), 1)}`; },
     caja() { return `<h2>Gabinete</h2>${dx("caja")}<p>El tipo de equipo se elige arriba: torre por piezas, equipo de marca o equipo delgado.</p>`; },
     dinero() {
       return `<h2>Cuánto pueden gastar</h2><p>En dólares, sin impuestos. Si la mejora no vale la pena con ese dinero, se lo decimos.</p>
@@ -128,7 +128,7 @@
         const e = D.estados[g.dataset.c];
         g.setAttribute("class", "pz n-" + (e ? e.nivel : "bien"));
         g.setAttribute("aria-label", `${NOMBRE[g.dataset.c]}: ${NIVEL[e ? e.nivel : "bien"]}`);
-        if (g.dataset.c === R.paso) g.setAttribute("aria-current", "true"); else g.removeAttribute("aria-current");
+        if (g.dataset.c === R.paso || (g.dataset.c === "disipador" && R.paso === "cpu")) g.setAttribute("aria-current", "true"); else g.removeAttribute("aria-current");
       });
     } };
   }
@@ -138,7 +138,7 @@
   const titulo = o => {
     if (o.base) return o.doble ? "La base completa y la gráfica" : "La base: procesador, placa" + (o.cats.includes("ram") ? " y memoria" : "");
     if (o.doble) return "El procesador y la gráfica, juntos";
-    return { ssd: o.antes && o.antes.disco !== "hdd" ? "Más espacio en disco" : "El disco: pasen a SSD", ram: "La memoria RAM", gpu: "La tarjeta gráfica", cpu: "El procesador" }[o.cats[0]];
+    return { ssd: o.antes && o.antes.disco !== "hdd" ? "Más espacio en disco" : "Un SSD para el sistema", ram: "La memoria RAM", gpu: "La tarjeta gráfica", cpu: "El procesador" }[o.cats[0]];
   };
   const corto = o => { const p = o.ids.map(M.pieza).filter(x => x.cat !== "disipador" && x.cat !== "fuente" && !(o.base && (x.cat === "placa" || x.cat === "ram"))); return p.map(x => x.n).join(" + "); };
 
@@ -157,7 +157,7 @@
     const comp = R.juego === "competitivos", a = M.limites(D.E, R, comp), b = o ? M.limites(o.tras, R, comp) : a, meta = M.meta(R, comp);
     const cambia = o && (Math.abs(b.fps - a.fps) > 1.5), max = Math.max(a.cpu, a.gpu, cambia ? b.cpu : 0, cambia ? b.gpu : 0, meta) * 1.04, pct = v => (v / max * 100).toFixed(1) + "%", n = v => Math.round(v);
     const carril = (k, t) => `<div class="carril${a.frena === k || a.frena === "ambos" ? " frena" : ""}"><div><span>${t}</span>${comp ? "" : `<b>${n(a[k])}${cambia && n(b[k]) !== n(a[k]) ? " a " + n(b[k]) : ""} fps</b>`}</div><div class="via">${cambia ? `<i class="tras" style="width:${pct(b[k])}"></i>` : ""}<i class="hoy" style="width:${pct(Math.min(a[k], cambia ? Math.max(a[k], 0) : a[k]))}"></i><u style="left:${pct(meta)}"></u></div></div>`;
-    return `<aside class="freno"><h3>${a.fps >= meta * .95 ? "Nada frena por debajo de su objetivo" : { cpu: "Hoy frena el procesador", gpu: "Hoy frena la gráfica", ambos: "Hoy frenan los dos por igual" }[a.frena]}</h3>
+    return `<aside class="freno"><h3>${a.fps >= meta * .95 ? "Nada frena por debajo de su objetivo" : { cpu: "En juegos frena el procesador", gpu: "En juegos frena la gráfica", ambos: "En juegos frenan los dos por igual" }[a.frena]}</h3>
       ${carril("cpu", "Lo que permite el procesador")}${carril("gpu", "Lo que permite la gráfica")}
       <p class="meta">Objetivo: ${meta} fps${comp ? "" : ` en ${R.res}`}</p>
       ${comp ? "<p>En juegos competitivos los números cambian mucho de un título a otro. Las barras solo sirven para comparar.</p>" : `${cambia ? `<p class="aguja">${n(a.fps)} <small>a</small> <em>${n(b.fps)}</em> <small>fps</small></p>` : ""}<p>Promedio aproximado en juegos exigentes con calidad ultra, sin reescalado. No es una promesa para un juego concreto: bajando a calidad alta suben los cuadros de la gráfica.</p>`}
@@ -190,7 +190,7 @@
     cuerpo += `<div class="bloque"><h2>Pieza por pieza</h2><ul class="piezas">${Object.entries(D.estados).map(([c, e]) => `<li class="n-${e.nivel}"><h3><i class="punto"></i>${NOMBRE[c]}<span>${NIVEL[e.nivel]}</span></h3><p>${esc(e.t)}</p></li>`).join("")}</ul></div>
       <div class="acc"><button type="button" class="b2" id="copiar">Copiar el diagnóstico</button><button type="button" class="b2" id="cero">Empezar de cero</button><a class="btn btn-primary" href="../armador/">Armar un PC nuevo</a></div>`;
     $("resultado").innerHTML = `<div class="ac-wrap">${aviso}<div class="vd">${cab}</div>${cuerpo}</div>`;
-    const t = D.veredicto === "mejora" ? [titulo(o), `${corto(o)}, ${rango(o.costo)}`] : D.veredicto === "ahorrar" ? ["Mejor esperen", `Lo que conviene cuesta ${rango(L.costo)}`] : ["No compren nada", "El equipo ya cubre lo que piden"];
+    const t = D.veredicto === "mejora" ? [titulo(o), `${corto(o)}, ${rango(o.costo)}`] : D.veredicto === "ahorrar" ? ["Mejor esperen", `Lo que conviene cuesta ${rango(L.costo)}`] : ["No compren nada", Object.values(D.estados).some(e => e.nivel === "mal") ? "Ninguna pieza suelta resuelve lo que le falta" : "El equipo ya cubre lo que piden"];
     $("barra").innerHTML = `<span>${esc(t[0])}<small>${esc(t[1])}</small></span><em>Ver</em>`;
   }
 
@@ -210,6 +210,8 @@
     guardar();
   }
   function irA(paso, foco) {
+    /* El disipador tapa al procesador: tocarlo abre el procesador */
+    if (paso === "disipador") paso = "cpu";
     if (!ED[paso]) return;
     if (lap() && ["placa", "fuente", "disipador", "caja"].includes(paso)) paso = "uso";
     R.paso = paso; pintarPasos(); pintarEditor(); pintarEscena(); guardar();
