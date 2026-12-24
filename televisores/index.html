@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elegir televisor | OC²Tech</title>
+<meta name="description" content="Armen su sala en 3D, vean el tamaño real de la pantalla a su distancia y reciban televisores con razones, puntos débiles y enlaces a varias tiendas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+<link rel="stylesheet" href="televisores.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Elegir televisor | OC²Tech">
+<meta property="og:description" content="Armen su sala en 3D y vean qué tamaño y qué pantalla les conviene, con enlaces a varias tiendas.">
+<link rel="icon" href="../img/perfil.webp">
+</head>
+<body>
+<header class="ar-top">
+  <div class="ar-wrap">
+    <a class="ar-marca" href="../index.html"><img src="../img/perfil.webp" width="40" height="40" alt=""><span>OC²Tech</span></a>
+    <nav aria-label="Elegir televisor">
+      <a href="#sala">Mi sala</a>
+      <a href="#todos">Todos los modelos</a>
+      <a href="#dudas">Dudas</a>
+    </nav>
+  </div>
+</header>
+<main id="vista" tabindex="-1">
+  <noscript><p class="ar-wrap">Esta herramienta necesita JavaScript activado.</p></noscript>
+  <section id="v-sala" class="v-sala">
+    <div class="banda"><div class="ar-wrap tit"><h1>El televisor que le va a su sala</h1><p>Toquen el sofá, la ventana, la tele o la consola para cambiarlos.</p></div>
+    <div class="ar-wrap taller">
+      <div class="escena" id="escena">
+        <div class="marco3d" id="marco3d">
+          <div class="cargando" id="cargando">Preparando la sala…</div>
+          <div class="etqs" id="etqs"></div>
+        </div>
+        <div class="barra" id="barra"></div>
+      </div>
+      <div class="mandos">
+        <div class="tabs" id="tabs" role="tablist" aria-label="Datos de su sala"></div>
+        <div class="panel" id="panel" role="tabpanel" tabindex="-1"></div>
+      </div>
+    </div>
+    </div>
+    <div class="ar-wrap" id="res"></div>
+  </section>
+  <section id="v-otra" hidden></section>
+</main>
+<dialog id="dialogo" aria-label="Comparar televisores"></dialog>
+<div id="aviso" role="status" aria-live="polite"></div>
+<footer class="footer"><div class="ar-wrap"><p>© 2026 OC²Tech. Las marcas y los nombres de producto pertenecen a sus dueños. OC²Tech no vende estos televisores.</p></div></footer>
+<script src="catalogo.js"></script>
+<script src="motor.js"></script>
+<script src="televisores.js"></script>
+</body>
+</html>
