@@ -16,7 +16,7 @@
       this.alTocar = alTocar;
       const et = l => l.map(([k, n]) => `<button type="button" class="et" data-parte="${k}" aria-pressed="false"><b>${n}</b><small></small></button>`).join("");
       this.el = crea("esc3d", `<div class="lienzo"><img class="prev" alt=""><svg class="hilos" aria-hidden="true"></svg><div class="ets izq">${et(partes.izq)}</div><div class="ets der">${et(partes.der)}</div></div>
-        <div class="mandos"><span class="modelo"></span><div class="vistas" role="group" aria-label="Vista del modelo">${boton("frente", "Frente")}${boton("atras", "Atrás")}${boton("dentro", "Por dentro")}</div><label class="doblez" hidden><span>Abrir o cerrar</span><input type="range" min="0" max="100" value="0"></label></div>`);
+        <div class="mandos"><span class="nombre3d"></span><div class="vistas" role="group" aria-label="Vista del modelo">${boton("frente", "Frente")}${boton("atras", "Atrás")}${boton("dentro", "Por dentro")}</div><label class="doblez" hidden><span>Abrir o cerrar</span><input type="range" min="0" max="100" value="0"></label></div>`);
       const q = s => this.el.querySelector(s);
       this.caja = q(".lienzo"); this.prev = q(".prev"); this.svg = q(".hilos"); this.ets = [...this.el.querySelectorAll(".et")]; this.dob = q(".doblez input");
       this.el.addEventListener("click", ev => {
@@ -34,7 +34,7 @@
     }
     poner(p) {
       if (this.p === p) return;
-      this.p = p; this.prev.src = foto(p); this.prev.alt = p.n; this.el.querySelector(".modelo").textContent = p.n;
+      this.p = p; this.prev.src = foto(p); this.prev.alt = p.n; this.el.querySelector(".nombre3d").textContent = p.n;
       this.el.querySelector('[data-vista="dentro"]').hidden = !!p.pliega; this.el.querySelector(".doblez").hidden = !p.pliega;
       if (this.v) { this.v.poner(p); this.v.v.yaw -= 1.1; this.dob.value = 0; this.v.doblar(0); }
     }
@@ -53,7 +53,7 @@
 
   class Fila {
     constructor({ alTocar }) {
-      this.el = crea("esc3d fila", `<div class="lienzo"><div class="fotos"></div></div><div class="pies"></div><div class="mandos"><span class="modelo">Misma escala</span><div class="vistas" role="group" aria-label="Vista de los modelos">${boton("frente", "Frente")}${boton("atras", "Atrás")}${boton("canto", "Grosor")}</div></div>`);
+      this.el = crea("esc3d fila", `<div class="lienzo"><div class="fotos"></div></div><div class="pies"></div><div class="mandos"><span class="nombre3d">Misma escala</span><div class="vistas" role="group" aria-label="Vista de los modelos">${boton("frente", "Frente")}${boton("atras", "Atrás")}${boton("canto", "Grosor")}</div></div>`);
       this.pies = this.el.querySelector(".pies"); this.ps = [];
       this.el.addEventListener("click", ev => { const v = ev.target.closest("[data-vista]"), b = ev.target.closest("[data-i]"); if (v) this.ver(v.dataset.vista); else if (b) alTocar(this.ps[b.dataset.i]); });
       cargar().then(m => {

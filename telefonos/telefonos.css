@@ -52,7 +52,7 @@ button.btn-primary { border: 0; }
 .et b { display: block; font: 600 1rem/1.2 var(--display); } .et small { display: block; color: #FFB27A; font-size: .82rem; } .et small:empty { display: none; }
 .et:hover { border-color: #EAF1FB; } .et[aria-pressed=true] { border-color: #FF7A1A; background: #00142D; box-shadow: 0 0 0 1px #FF7A1A; }
 .mandos { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 10px 14px; border-top: 1px solid #1B3B6E; background: rgba(0, 20, 45, .55); }
-.modelo { font: 600 1.05rem var(--display); }
+.nombre3d { font: 600 1.05rem var(--display); }
 .vistas { display: flex; gap: 6px; } .vistas button { min-height: 40px; padding: 4px 12px; border: 1.5px solid #3A66AA; border-radius: 8px; background: transparent; color: inherit; font-weight: 600; font-size: .92rem; } .vistas .si { border-color: #FF7A1A; }
 .doblez { display: flex; align-items: center; gap: 10px; min-height: 40px; font-size: .92rem; } .doblez[hidden] { display: none; } .doblez input { width: 120px; accent-color: #FF7A1A; }
 .sin3d :is(.hilos, .vistas, .doblez), .fila.sin3d .mandos { display: none; }
@@ -135,6 +135,7 @@ dl.ficha dt { color: var(--muted); font-size: .84rem; line-height: 1.3; } dl.fic
 #vista .actions .btn-ghost.claro { border-color: var(--line); color: var(--silk); }
 
 .lista { display: grid; gap: 20px; }
+.footer a { color: inherit; }
 .fgrupos summary { padding: 12px 2px; font-weight: 600; cursor: pointer; }
 .fgrupos fieldset { margin: 0; padding: 10px 0; border: 0; border-top: 1px solid var(--line); }
 .fgrupos legend { float: left; width: 100%; padding: 0 0 4px; font: 600 1rem var(--body); } .fgrupos legend + * { clear: both; }
@@ -152,7 +153,7 @@ input[type=checkbox] { width: 20px; height: 20px; flex: none; accent-color: var(
 .compbar { position: sticky; bottom: 12px; z-index: 3; display: flex; align-items: center; gap: 14px; padding: 10px 16px; border: 1.5px solid var(--accent); border-radius: 10px; background: var(--bg); }
 @media (min-width: 900px) {
   .lista { grid-template-columns: 210px minmax(0, 1fr); }
-  .filtros { position: sticky; top: 12px; align-self: start; max-height: calc(100vh - 24px); overflow-y: auto; }
+  .fpanel { position: sticky; top: 12px; align-self: start; max-height: calc(100vh - 24px); overflow-y: auto; }
   .prod { grid-template-columns: 130px minmax(0, 1fr); }
 }
 
