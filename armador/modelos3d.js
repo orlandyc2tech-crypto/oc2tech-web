@@ -163,6 +163,8 @@ export function cpu(p) {
 }
 
 /* ---------- Memoria. Un módulo: x grosor, y largo, z alto ---------- */
+/* Una pieza con generico: 1 se dibuja sin marca. La usa la guía de actualizar, con equipos fuera del catálogo. */
+const capacidad = tb => tb < 1 ? Math.round(tb * 1000) + " GB" : tb + " TB";
 export function modulo(p) {
   const g = new T.Group(), v = /Vulcan/.test(p.n), f = /Flare/.test(p.n), k = /FURY/.test(p.n), alto = v ? 38 : f ? 33 : 34.5;
   g.add(caja(1.3, 133, 30, una("pcbr", () => std(0x0b2a20, .2, .6)), 0, 0, 17, 0)); g.add(caja(1.5, 128, 3.4, MAT.oro, 0, 0, 1.8, 0));
@@ -170,7 +172,7 @@ export function modulo(p) {
   pt.forEach((q, i) => i ? forma.lineTo(...q) : forma.moveTo(...q));
   const ge = una("ram" + (v ? 1 : f ? 2 : k ? 3 : 4), () => { const e = extruir(forma, 7.4, .7); e.translate(0, 0, -3); e.applyMatrix4(new T.Matrix4().makeBasis(new T.Vector3(0, 1, 0), new T.Vector3(0, 0, 1), new T.Vector3(1, 0, 0))); return e; });
   g.add(malla(ge, v ? MAT.gris : MAT.negro));
-  const txt = v ? "T-FORCE" : f ? "FLARE X5" : k ? "FURY" : "VENGEANCE", col = v ? "#c22c33" : f ? "#e8edf4" : "#f0f3f7";
+  const txt = p.generico ? p.tipo : v ? "T-FORCE" : f ? "FLARE X5" : k ? "FURY" : "VENGEANCE", col = v ? "#c22c33" : f ? "#e8edf4" : "#f0f3f7";
   for (const s of [-1, 1]) { g.add(rotulo(txt, 74, 13, s * 4.6, s * -8, 20, { color: col }, 0, s * Math.PI / 2, s * Math.PI / 2)); g.add(rotulo(`${p.tipo}-${p.mhz}`, 34, 6, s * 4.6, s * 44, 13, { color: "#aeb9c8" }, 0, s * Math.PI / 2, s * Math.PI / 2)); }
   const q = []; for (let i = 0; i < 9; i++) q.push([0, -52 + i * 13, alto - .2]); if (!v && !f) g.add(repetir(gCaja(7.6, 1.2, 1.4, 0), MAT.negroMate, q));
   return g;
@@ -216,13 +218,16 @@ export function m2(p) {
   const g = new T.Group(), wd = /WD_/.test(p.n), sam = /Samsung/.test(p.n), nv = /NV3/.test(p.n);
   g.add(caja(80, 22, .9, una(nv ? "azul" : "ngr", () => std(nv ? 0x123a6b : 0x0b0d10, .2, .55)), 0, 0, 0, 0)); g.add(caja(4, 19, 1, MAT.oro, 38.5, 0, 0, 0));
   [[-26, 15], [-7, 15], [13, 11], [27, 9]].forEach(([x, w]) => g.add(caja(w, 13, 1.5, MAT.negroMate, x, 0, 1.1, .3)));
-  const cap = p.tb + "TB", nom = wd ? p.n.match(/SN\d+/)[0] : sam ? p.n.match(/990 \S+(?: \S+)?/)[0].replace(/ \dTB/, "") : "NV3";
-  g.add(rotulo(`${wd ? "WD_BLACK" : sam ? "SAMSUNG" : "KINGSTON"} ${nom}  ${cap}`, 66, 18, -4, 0, 2.0, { fondo: wd ? "#16181b" : sam ? "#101318" : "#e9edf2", color: wd ? "#ff8a3d" : sam ? "#f1f4f8" : "#b3202a" }));
+  const cap = p.generico ? capacidad(p.tb) : p.tb + "TB", nom = p.generico ? "" : wd ? p.n.match(/SN\d+/)[0] : sam ? p.n.match(/990 \S+(?: \S+)?/)[0].replace(/ \dTB/, "") : "NV3";
+  g.add(rotulo(p.generico ? `SSD NVMe  ${cap}` : `${wd ? "WD_BLACK" : sam ? "SAMSUNG" : "KINGSTON"} ${nom}  ${cap}`, 66, 18, -4, 0, 2.0, { fondo: wd ? "#16181b" : sam ? "#101318" : "#e9edf2", color: wd ? "#ff8a3d" : sam ? "#f1f4f8" : "#b3202a" }));
   return g;
 }
 export function hdd(p) {
+  if (p.sata) { /* SSD de 2.5 pulgadas */
+    const s = new T.Group(); s.add(caja(100, 7, 70, MAT.negro, 0, 0, 0, 2)); s.add(rotulo(`SSD SATA\n${capacidad(p.tb)}`, 72, 40, 0, 3.8, 0, { color: "#f1f4f8" }, -Math.PI / 2)); s.add(rotulo("SSD SATA", 40, 5, 0, 0, 35.3, { color: "#f1f4f8" })); return s;
+  }
   const g = new T.Group(); g.add(caja(147, 26, 101, MAT.aluminio, 0, 0, 0, 2)); g.add(caja(140, 1.2, 94, MAT.plata, 0, 13, 0, .5));
-  g.add(rotulo(`SEAGATE\n${/Iron/.test(p.n) ? "IRONWOLF" : "BARRACUDA"}\n${p.tb} TB`, 92, 58, 0, 13.8, 6, { fondo: "#eef2f6", color: /Iron/.test(p.n) ? "#b3202a" : "#17653c" }, -Math.PI / 2)); g.add(rotulo(`${p.tb} TB`, 40, 16, 0, 0, 51, { color: "#15202e" })); return g;
+  g.add(rotulo(p.generico ? `DISCO DURO\n${capacidad(p.tb)}` : `SEAGATE\n${/Iron/.test(p.n) ? "IRONWOLF" : "BARRACUDA"}\n${p.tb} TB`, 92, 58, 0, 13.8, 6, { fondo: "#eef2f6", color: /Iron/.test(p.n) ? "#b3202a" : "#17653c" }, -Math.PI / 2)); g.add(rotulo(capacidad(p.tb), 40, 16, 0, 0, 51, { color: "#15202e" })); return g;
 }
 
 /* ---------- Disipadores. Origen: centro del procesador, crece hacia +z ---------- */
@@ -238,7 +243,7 @@ export function bomba(p) {
   const g = new T.Group(), kr = /NZXT/.test(p.n);
   g.add(caja(kr ? 72 : 78, kr ? 72 : 92, 8, MAT.plata, 0, 0, 5, 3)); g.add(caja(44, 44, 5, MAT.cobre, 0, 0, 1.5, 1));
   if (kr) { g.add(cil(37, 42, MAT.negro, 0, 0, 29, "z")); g.add(rotulo("31°", 40, 28, 0, 0, 51.2, { color: "#fff", brillo: 1.4 })); const t = new T.Mesh(new T.TorusGeometry(34, 1.5, 8, 60), luz); t.position.z = 50; g.add(t); }
-  else { g.add(caja(74, 90, 36, MAT.negro, 0, 0, 26, 12)); const f = ventilador(58, { soloAspas: true, prof: 9 }); f.position.set(0, 17, 44); g.add(f); g.userData.giros = f.userData.giros; g.add(rotulo("ARCTIC", 38, 9, 0, -31, 44.3, {})); }
+  else { g.add(caja(74, 90, 36, MAT.negro, 0, 0, 26, 12)); const f = ventilador(58, { soloAspas: true, prof: 9 }); f.position.set(0, 17, 44); g.add(f); g.userData.giros = f.userData.giros; if (!p.generico) g.add(rotulo("ARCTIC", 38, 9, 0, -31, 44.3, {})); }
   return g;
 }
 export function aire(p) {
@@ -257,7 +262,7 @@ export function aire(p) {
   for (const x of xs) {
     g.add(repetir(ge, MAT.aluminio, Array.from({ length: nf }, (_, i) => [x, 0, z0 + i * paso])));
     g.add(malla(una(`tapa${tw}|${W}|${noc}`, () => extruir(rectR(tw + 1, W + 1, 4), 3.4, .8)), noc ? MAT.plata : MAT.negro, x, 0, A - 3.4));
-    if (!noc) g.add(rotulo("THERMALRIGHT", 86, 9, x, 0, A + .4, { color: "#c5cfdc" }, 0, 0, Math.PI / 2));
+    if (!noc && !p.generico) g.add(rotulo("THERMALRIGHT", 86, 9, x, 0, A + .4, { color: "#c5cfdc" }, 0, 0, Math.PI / 2));
     const nt = dos ? 6 : 5; for (let i = 0; i < nt; i++) { const y = (i - (nt - 1) / 2) * (W - 34) / (nt - 1), yb = (i - (nt - 1) / 2) * 7; g.add(tubo([[0, yb, 6], [x * .45, yb * 1.3, 8], [x * .92, y * .8, 20], [x, y, 34], [x, y, A - 7]], 3, MAT.plata, 30)); g.add(cil(3, 2.4, MAT.plata, x, y, A + .2, "z")); }
   }
   const zc = Math.max(A - 62, 86) + (noc ? -6 : 0), t = noc ? 140 : 120;
