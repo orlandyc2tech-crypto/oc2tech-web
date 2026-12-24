@@ -109,7 +109,7 @@
     <section class="ar-sec"><div class="ar-wrap"><h2>Ir directo a una respuesta</h2><p class="intro">Después pueden cambiar cualquier pregunta.</p>
       <div class="pre">${PRE.map((x, i) => `<button data-a="pre" data-i="${i}"><b>${x.t}</b><span>${x.d}</span></button>`).join("")}</div></div></section>
     <section class="ar-sec alt"><div class="ar-wrap faq"><h2>Antes de comprar</h2>
-      <details><summary>¿Qué es eSIM y por qué importa?</summary><p>Es una línea que se activa por internet, sin tarjeta. Los iPhone y casi todos los Pixel recientes comprados en Estados Unidos solo aceptan eSIM. Si el teléfono va para otro país, confirmen primero que la operadora de allá la ofrezca. Los Samsung y Motorola de esta lista conservan la ranura.</p></details>
+      <details><summary>¿Qué es eSIM y por qué importa?</summary><p>Es una línea que se activa por internet, sin tarjeta. Los iPhone y casi todos los Pixel recientes comprados en Estados Unidos solo aceptan eSIM. Si el teléfono va para otro país, confirmen primero que la operadora de allá la ofrezca. El Pixel 10a y los Samsung y Motorola de esta lista conservan la ranura.</p></details>
       <details><summary>¿Desbloqueado o de una operadora?</summary><p>Los enlaces buscan la versión desbloqueada (“unlocked”), que funciona con cualquier compañía compatible. Uno rebajado por una operadora suele venir atado a ella durante meses. Lean esa condición antes de pagar.</p></details>
       <details><summary>¿Los precios están al día?</summary><p>Son precios de lista en Estados Unidos, revisados el ${D.revisado}. No cambian solos: la página no puede consultar las tiendas. En 2026 Apple, Samsung, Google y Motorola subieron varios por el costo de la memoria, y en estas fechas hay rebajas. El que vale es el que vean en la tienda.</p></details>
       <details><summary>¿Los enlaces garantizan que esté disponible?</summary><p>No. Abren una búsqueda del modelo. Miren quién vende y quién envía, que diga nuevo y no reacondicionado, y que la capacidad sea la que quieren.</p></details>
@@ -196,7 +196,7 @@
   const subir = () => window.scrollTo({ top: 0, behavior: "instant" });
   function pintar(foco) {
     const id = foco || (document.activeElement && document.activeElement.id);
-    $("#vista").innerHTML = VISTAS[vista](); montar();
+    $("#vista").innerHTML = `<p class="pais"><span class="ar-wrap"><b>Modelos y precios de Estados Unidos.</b> Son precios de lista en dólares, sin impuestos, revisados el ${D.revisado}.</span></p>` + VISTAS[vista](); montar();
     document.querySelectorAll(".ar-top nav a").forEach(x => x.getAttribute("href") === "#" + vista ? x.setAttribute("aria-current", "page") : x.removeAttribute("aria-current"));
     if (id) { const e = document.getElementById(id); if (e && e !== document.activeElement) e.focus({ preventScroll: true }); }
     guardar();

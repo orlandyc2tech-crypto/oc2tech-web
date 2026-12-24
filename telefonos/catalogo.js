@@ -135,7 +135,7 @@ window.TEL = {
     { id: "p10a", n: "Google Pixel 10a", marca: "Google", so: "Android", precio: 599, gb: 128, pulg: 6.3, hz: 120, peso: 183, ram: 8, chip: "Tensor G4",
       mm: [153.9, 73, 9], color: "#A9A5DB",
       mah: 5100, h: 15.27, carga: "50% en 30 min", ina: 10, cam: 3.7, video: 3.3, zoom: 0, camaras: "48 MP principal, 13 MP ultra gran angular", perf: 2.9,
-      seg: 7, sis: 7, hasta: 2033, sim: null, sd: false, jack: false, lapiz: false, ip: "IP68", dib: "barra",
+      seg: 7, sis: 7, hasta: 2033, sim: true, sd: false, jack: false, lapiz: false, ip: "IP68", dib: "barra",
       bien: "Compacto, con más de 15 horas de batería y soporte hasta 2033.", foto: "Mejor que la mayoría de su precio, casi igual a la del Pixel 9a.",
       ojo: ["Subió de $499 a $599 en octubre.", "128 GB sin microSD, y el mismo procesador del Pixel 9a."] },
     { id: "p10", n: "Google Pixel 10", marca: "Google", so: "Android", precio: 799, gb: 128, pulg: 6.3, hz: 120, peso: 204, ram: 12, chip: "Tensor G5",
