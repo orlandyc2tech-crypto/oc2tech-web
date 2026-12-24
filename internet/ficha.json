@@ -1,0 +1,14 @@
+{
+  "id": "internet",
+  "url": "internet/",
+  "titulo": "¿Por qué va lento mi internet?",
+  "corto": "Averigüen si el freno es la compañía, el router, la distancia o el equipo.",
+  "largo": "Tres preguntas y tres mediciones dan la causa más probable y los pasos, primero los gratis. Con una casa en 3D donde se mueve el router y el piso cambia de color con la señal, y calculadoras de velocidad.",
+  "imagen": "internet/tarjeta.webp",
+  "imagen640": "internet/tarjeta-640.webp",
+  "guarda": "Las respuestas sobre el problema, la velocidad contratada, las mediciones, los usos que sumaron y la casa que armaron con el lugar del router. El botón “Borrar mis respuestas” lo elimina.",
+  "claveLocalStorage": "oc2internet",
+  "grupo": "Resolver un problema",
+  "articulo": null,
+  "actualizado": "2026-12-24"
+}

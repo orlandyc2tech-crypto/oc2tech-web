@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Por qué va lento mi internet? Diagnóstico | OC²Tech</title>
+<meta name="description" content="Tres mediciones y una casa en 3D para saber si el freno es la compañía, el router, la distancia o el equipo, y qué hacer gratis antes de comprar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+<link rel="stylesheet" href="internet.css">
+<link rel="canonical" href="https://oc2techhub.com/internet/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OC²Tech">
+<meta property="og:locale" content="es_US">
+<meta property="og:url" content="https://oc2techhub.com/internet/">
+<meta property="og:title" content="¿Por qué va lento mi internet? Diagnóstico | OC²Tech">
+<meta property="og:description" content="Averigüen si el freno es la compañía, el router, la distancia o el equipo. Y muevan el router en una casa en 3D antes de moverlo en la suya.">
+<meta property="og:image" content="https://oc2techhub.com/internet/tarjeta.webp">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "¿Por qué va lento mi internet?",
+ "url": "https://oc2techhub.com/internet/",
+ "description": "Diagnóstico de internet lento con tres mediciones, una casa en 3D para estimar la cobertura del Wi-Fi y calculadoras de velocidad.",
+ "image": "https://oc2techhub.com/internet/tarjeta.webp",
+ "applicationCategory": "UtilitiesApplication",
+ "operatingSystem": "Cualquiera con navegador",
+ "browserRequirements": "Necesita JavaScript",
+ "inLanguage": "es",
+ "isAccessibleForFree": true,
+ "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+ "publisher": { "@type": "Organization", "@id": "https://oc2techhub.com/#organizacion", "name": "OC²Tech", "url": "https://oc2techhub.com/" }
+}
+</script>
+<link rel="icon" href="../img/perfil.webp">
+</head>
+<body>
+<header class="ar-top">
+  <div class="ar-wrap">
+    <a class="ar-marca" href="../index.html"><img src="../img/perfil.webp" width="40" height="40" alt=""><span>OC²Tech</span></a>
+    <nav aria-label="Diagnóstico">
+      <a href="#medir">Medir</a>
+      <a href="#casa">La casa</a>
+      <a href="#resultado">Resultado</a>
+      <a href="#velocidad">Velocidad</a>
+    </nav>
+    <nav class="ar-sitio" aria-label="OC²Tech">
+      <a href="../index.html#articulos">Artículos</a>
+      <a href="../index.html#herramientas">Herramientas</a>
+      <a href="../sobre.html">Sobre</a>
+    </nav>
+  </div>
+</header>
+<main id="vista" tabindex="-1">
+  <section class="banda" id="preguntas">
+    <div class="ar-wrap">
+      <h1>¿Por qué va lento mi internet?</h1>
+      <p>Tres preguntas y tres mediciones para saber dónde está el freno. Primero, lo que se arregla gratis.</p>
+      <noscript><p>Esta herramienta necesita JavaScript activado.</p></noscript>
+      <form id="f-preg" autocomplete="off"></form>
+    </div>
+  </section>
+
+  <section class="ar-sec" id="medir" aria-labelledby="h-medir">
+    <div class="ar-wrap">
+      <h2 id="h-medir">Midan en tres sitios</h2>
+      <p class="intro">Abran <a href="https://fast.com" target="_blank" rel="noopener noreferrer">fast.com</a> o <a href="https://speed.cloudflare.com" target="_blank" rel="noopener noreferrer">speed.cloudflare.com</a> en cada sitio y escriban la velocidad de bajada. Paren antes las descargas. Si les falta una, sigan con las que tengan.</p>
+      <form id="f-medir" autocomplete="off"></form>
+    </div>
+  </section>
+
+  <section class="banda ar-sec" id="casa" aria-labelledby="h-casa">
+    <div class="ar-wrap">
+      <h2 id="h-casa">Muevan el router aquí antes que en su casa</h2>
+      <p>Armen algo parecido a su casa. Arrastren el router y el teléfono: el piso cambia de color con la señal.</p>
+      <div class="taller">
+        <div class="escena">
+          <div class="modo" id="modo" role="group" aria-label="Qué lugar del router están moviendo"></div>
+          <div class="marco" id="marco">
+            <p class="cargando" id="cargando">Preparando la casa…</p>
+            <canvas id="plano" aria-hidden="true" hidden></canvas>
+            <span class="pin-hoy" id="pin-hoy" aria-hidden="true" hidden>Hoy</span>
+            <button type="button" class="pin" id="pin-falla" aria-describedby="ayuda-pin"><span></span></button>
+            <button type="button" class="pin" id="pin-router" aria-describedby="ayuda-pin"><span></span></button>
+          </div>
+          <p id="ayuda-pin" class="oculto">Arrastren, o usen las flechas del teclado. Con Re Pág y Av Pág se cambia de piso.</p>
+          <div class="pie-escena"><ul class="leyenda"><li><i class="c2"></i>Bien</li><li><i class="c1"></i>Justo</li><li><i class="c0"></i>Sin señal útil</li></ul><div class="herr" id="herr"></div></div>
+        </div>
+        <div class="lado">
+          <div class="marcador" id="marcador"></div>
+          <p class="oculto" id="dicho" role="status"></p>
+          <div class="botones" id="acc-casa"></div>
+          <form id="f-casa" autocomplete="off"></form>
+        </div>
+      </div>
+      <p class="aviso-est">Es una estimación. Los muebles, los vecinos y el propio router la cambian. <span id="det-pared"></span></p>
+    </div>
+  </section>
+
+  <section class="ar-sec" id="resultado" aria-labelledby="h-res" tabindex="-1">
+    <div class="ar-wrap">
+      <h2 id="h-res">El resultado</h2>
+      <div id="res"></div>
+      <div class="botones" id="acc-res"></div>
+    </div>
+  </section>
+
+  <section class="ar-sec alt" id="velocidad" aria-labelledby="h-vel">
+    <div class="ar-wrap dos-col">
+      <div>
+        <h2 id="h-vel">¿Cuánta velocidad necesitan?</h2>
+        <p class="intro">Sumen lo que se usa a la misma hora. Las cifras son las que pide cada servicio.</p>
+        <ul class="usos" id="usos"></ul>
+        <div class="total" id="total" role="status"></div>
+      </div>
+      <div>
+        <h2>De Mbps a MB/s</h2>
+        <p class="intro">Las compañías venden megabits y las descargas se muestran en megabytes. Se divide entre 8.</p>
+        <form id="f-conv" class="conv" autocomplete="off">
+          <label for="cv-m">Su velocidad<span class="campo"><input id="cv-m" inputmode="decimal" value="1000"><b>Mbps</b></span></label>
+          <label for="cv-g">Tamaño del juego o archivo<span class="campo"><input id="cv-g" inputmode="decimal" value="100"><b>GB</b></span></label>
+        </form>
+        <div class="total" id="conv" role="status"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ar-sec" id="dudas" aria-labelledby="h-dudas">
+    <div class="ar-wrap faq">
+      <h2 id="h-dudas">Dudas</h2>
+      <details><summary>¿Por qué no miden la velocidad aquí mismo?</summary><p>Una prueba seria necesita servidores cerca de ustedes. fast.com usa los de Netflix y speed.cloudflare.com los de Cloudflare. Esta página solo interpreta los números.</p></details>
+      <details><summary>No tengo cómo conectar un cable</summary><p>Sigan sin esa medición. El resultado será menos seguro, porque el cable es lo que separa a la compañía del Wi-Fi. Una consola con puerto de red sirve: PlayStation y Xbox traen su propia prueba de velocidad en los ajustes de red.</p></details>
+      <details><summary>¿Cómo se calcula la señal de la casa?</summary><p>La señal pierde fuerza con la distancia y con cada pared. Usamos la pérdida en espacio libre, más lo que resta el material según la UIT, el organismo internacional que fija estas normas. El cálculo supone un router que emite 20 dBm y reserva 10 dB para muebles, personas y la antena del equipo: son supuestos nuestros. Las puertas cuentan como pared.</p><div class="tabla" id="t-paredes"></div><p>“Bien” llega hasta −70 dBm, el punto en que un iPhone empieza a buscar otra señal. “Sin señal útil” empieza en −80, un criterio nuestro.</p></details>
+      <details><summary>¿Qué otros criterios son de ustedes?</summary><p>El 80% de lo contratado por cable, la mitad de velocidad como señal de problema y los 30 ms de más en el ping. Sirven para orientar. Su contrato puede fijar otro mínimo.</p></details>
+      <details><summary>¿Qué guarda esta página?</summary><p>Sus respuestas, las mediciones y la casa que armaron. Se quedan en este navegador y OC²Tech no puede verlas. “Borrar mis respuestas” las elimina.</p></details>
+      <details><summary>¿De dónde salen los datos?</summary><p>Consultados el <span id="revisado"></span>.</p><ul id="fuentes"></ul></details>
+    </div>
+  </section>
+  <a class="barra" id="barra" href="#resultado" hidden></a>
+</main>
+<div id="aviso" role="status" aria-live="polite"></div>
+<footer class="footer"><div class="ar-wrap"><p>© 2026 OC²Tech. Las marcas y los nombres de producto pertenecen a sus dueños.</p><p><a href="../sobre.html">Sobre OC²Tech</a> · <a href="mailto:admin@oc2techhub.com">Contacto</a> · <a href="../privacidad.html">Privacidad</a> · <a href="../correcciones.html">Correcciones</a></p></div></footer>
+<script src="datos.js"></script>
+<script src="motor.js"></script>
+<script src="internet.js"></script>
+</body>
+</html>
