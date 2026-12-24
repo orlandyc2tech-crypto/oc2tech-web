@@ -399,3 +399,8 @@
     .topbar .wrap, .topbar nav { flex-wrap: nowrap; gap: 0 14px; }
     .topbar nav { font-size: 0.95rem; }
   }
+  @media (max-width: 480px) {
+    .topbar .wrap { flex-wrap: wrap; }
+    .topbar nav { flex-basis: 100%; justify-content: space-between; gap: 0 8px; font-size: 0.9rem; white-space: nowrap; }
+  }
+  @media (max-width: 719px) { .cards .destacada > div { margin-top: 14px; } .cards .destacada img { margin: 0; } }
