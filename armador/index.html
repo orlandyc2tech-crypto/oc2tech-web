@@ -3,16 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Armador de PC | OC²Tech</title>
-<meta name="description" content="Armen un PC pieza por pieza, con revisión de compatibilidad y enlaces de compra a varias tiendas.">
+<title>Armador de PC en 3D | OC²Tech</title>
+<meta name="description" content="Armen un PC en 3D: toquen cada pieza, vean si encaja con las demás y encuentren enlaces de compra en varias tiendas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../estilo.css">
 <link rel="stylesheet" href="armador.css">
+<link rel="canonical" href="https://oc2techhub.com/armador/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Armador de PC | OC²Tech">
-<meta property="og:description" content="Armen un PC pieza por pieza, con revisión de compatibilidad y enlaces de compra a varias tiendas.">
+<meta property="og:site_name" content="OC²Tech">
+<meta property="og:locale" content="es_US">
+<meta property="og:url" content="https://oc2techhub.com/armador/">
+<meta property="og:title" content="Armador de PC en 3D | OC²Tech">
+<meta property="og:description" content="Armen un PC en 3D: toquen cada pieza, vean si encaja con las demás y encuentren enlaces de compra en varias tiendas.">
+<meta property="og:image" content="https://oc2techhub.com/img/herramientas/armador.webp">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../img/perfil.webp">
 </head>
 <body>
@@ -25,12 +33,16 @@
       <a href="#armar">Armar en 3D</a>
       <a href="#lista">Mi lista <b id="cuenta">0</b></a>
     </nav>
+    <nav class="ar-sitio" aria-label="OC²Tech">
+      <a href="../index.html#articulos">Artículos</a>
+      <a href="../index.html#herramientas">Herramientas</a>
+    </nav>
   </div>
 </header>
 <main id="vista" tabindex="-1"><noscript><p class="ar-wrap">El armador necesita JavaScript activado.</p></noscript></main>
 <dialog id="dialogo" aria-label="Comparar piezas"></dialog>
 <div id="aviso" role="status" aria-live="polite"></div>
-<footer class="footer"><div class="ar-wrap"><p>© 2026 OC²Tech. Las marcas y los nombres de producto pertenecen a sus dueños. OC²Tech no vende estas piezas.</p></div></footer>
+<footer class="footer"><div class="ar-wrap"><p>© 2026 OC²Tech. Las marcas y los nombres de producto pertenecen a sus dueños. OC²Tech no vende estas piezas.</p><p><a href="../privacidad.html">Privacidad</a> · <a href="../correcciones.html">Correcciones</a></p></div></footer>
 <script src="piezas.js"></script>
 <script src="motor.js"></script>
 <script src="armador.js"></script>
