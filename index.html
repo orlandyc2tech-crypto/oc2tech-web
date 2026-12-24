@@ -12,9 +12,17 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="OC²Tech">
 <meta property="og:description" content="Canal de tecnología en YouTube: hardware, software, smartphones y gaming explicados con datos.">
+<meta property="og:image" content="https://oc2techhub.com/img/banner.webp">
 <link rel="icon" href="img/perfil.webp">
 </head>
 <body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="marca" href="#inicio">OC²Tech</a>
+    <nav aria-label="Principal"><a href="#articulos">Artículos</a><a href="#por-dentro">Por dentro</a><a href="https://www.youtube.com/@oc2tech-z7y" target="_blank" rel="noopener noreferrer">YouTube</a></nav>
+  </div>
+</header>
 
 <header class="masthead">
   <div class="banner">
@@ -34,6 +42,7 @@
     <div class="actions">
       <a class="btn btn-primary" href="https://www.youtube.com/@oc2tech-z7y" target="_blank" rel="noopener noreferrer">Suscribirse en YouTube</a>
       <a class="btn btn-ghost" href="#articulos">Leer los artículos</a>
+      <a class="btn btn-ghost" href="#por-dentro">Ver piezas en 3D</a>
     </div>
   </div>
 </header>
@@ -43,57 +52,65 @@
     <div class="wrap">
       <h2 id="h-art">Artículos</h2>
       <p class="intro">Los temas del canal, por escrito y con enlaces a las fuentes.</p>
+      <div class="filtros" role="group" aria-label="Filtrar por tema">
+        <button type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+        <button type="button" data-filtro="hardware" aria-pressed="false">Hardware</button>
+        <button type="button" data-filtro="gaming" aria-pressed="false">Gaming</button>
+        <button type="button" data-filtro="smartphones" aria-pressed="false">Smartphones</button>
+        <button type="button" data-filtro="software" aria-pressed="false">Software</button>
+      </div>
       <div class="cards">
-        <a class="card" href="articulos/rastreo-chips-nvidia.html">
-          <img src="img/articulos/rastreo-chips-nvidia-640.webp" width="640" height="360" loading="lazy" alt="">
+        <a class="card destacada" data-tema="hardware" href="articulos/rastreo-chips-nvidia.html">
+          <img src="img/articulos/rastreo-chips-nvidia-640.webp" srcset="img/articulos/rastreo-chips-nvidia-640.webp 640w, img/articulos/rastreo-chips-nvidia.webp 1280w" sizes="(min-width: 720px) 560px, calc(100vw - 44px)" width="1280" height="720" alt="">
+          <div>
           <p class="meta">Hardware, 24 de diciembre de 2026</p>
           <h3>El Congreso quiere saber dónde está cada chip de IA. El apagado remoto es otra pelea</h3>
           <p>Nvidia exigirá verificar la ubicación de GPU alquiladas fuera de Estados Unidos y el Departamento de Comercio prepara una norma más dura. Las GeForce quedan fuera de la ley aprobada.</p>
-          <p class="more">Leer el artículo</p>
+          <p class="more">Leer el artículo</p></div>
         </a>
-        <a class="card" href="articulos/armar-pc-ram.html">
+        <a class="card" data-tema="hardware" href="articulos/armar-pc-ram.html">
           <img src="img/articulos/armar-pc-ram-640.webp" width="640" height="360" loading="lazy" alt="">
           <p class="meta">Hardware, 24 de diciembre de 2026</p>
           <h3>32 GB de RAM cuestan seis veces su mínimo histórico. Qué comprar si van a armar un PC</h3>
           <p>Un kit DDR5-6000 ronda los $440 y las previsiones no apuntan a una bajada antes de 2028. Dónde conviene gastar y dónde no.</p>
           <p class="more">Leer el artículo</p>
         </a>
-        <a class="card" href="articulos/ps5-o-xbox.html">
+        <a class="card" data-tema="gaming" href="articulos/ps5-o-xbox.html">
           <img src="img/articulos/ps5-o-xbox-640.webp" width="640" height="360" loading="lazy" alt="">
           <p class="meta">Gaming, 24 de diciembre de 2026</p>
           <h3>PS5 o Xbox: la consola más barata de la vitrina no es la más barata a tres años</h3>
           <p>La Series S cuesta 100 dólares menos que la PS5 digital. Con tres años de suscripción, el orden se invierte.</p>
           <p class="more">Leer el artículo</p>
         </a>
-        <a class="card" href="articulos/monitores-oled.html">
+        <a class="card" data-tema="hardware" href="articulos/monitores-oled.html">
           <img src="img/articulos/monitores-oled-640.webp" width="640" height="360" loading="lazy" alt="">
           <p class="meta">Hardware, 24 de diciembre de 2026</p>
           <h3>Un monitor OLED 4K ya cuesta 500 dólares. El quemado sigue ahí, con cifras</h3>
           <p>Acer vende un 27 pulgadas 4K a 165 Hz por 500 dólares. Una prueba de 30 meses mide qué le pasa al panel sin cuidados.</p>
           <p class="more">Leer el artículo</p>
         </a>
-        <a class="card" href="articulos/cables-usb-c.html">
+        <a class="card" data-tema="hardware" href="articulos/cables-usb-c.html">
           <img src="img/articulos/cables-usb-c-640.webp" width="640" height="360" loading="lazy" alt="">
           <p class="meta">Hardware, 24 de diciembre de 2026</p>
           <h3>Dos cables USB-C idénticos por fuera: uno copia en 20 segundos y el otro tarda 28 minutos</h3>
           <p>El conector solo define la forma. Qué cambia por dentro y cómo reconocer un cable rápido antes de comprarlo.</p>
           <p class="more">Leer el artículo</p>
         </a>
-        <a class="card" href="articulos/ps6-project-helix.html">
+        <a class="card" data-tema="gaming" href="articulos/ps6-project-helix.html">
           <img src="img/articulos/ps6-project-helix-640.webp" width="640" height="360" loading="lazy" alt="">
           <p class="meta">Gaming, 24 de diciembre de 2026</p>
           <h3>PS6 y Project Helix: 16 teraflops de diferencia sobre el papel y un problema común, la memoria</h3>
           <p>Las filtraciones ponen a la Xbox un 40% por delante en potencia bruta. Lo oficial es mucho menos, y el precio de la memoria manda.</p>
           <p class="more">Leer el artículo</p>
         </a>
-        <a class="card" href="articulos/windows-11-diciembre.html">
+        <a class="card" data-tema="software" href="articulos/windows-11-diciembre.html">
           <img src="img/articulos/windows-11-diciembre-640.webp" width="640" height="360" loading="lazy" alt="">
           <p class="meta">Software, 24 de diciembre de 2026</p>
           <h3>Windows 11 cierra el año con un buscador nuevo, y es posible que todavía no lo vean</h3>
           <p>La KB5135566 trae buscador y ventana Ejecutar renovados, pero llegan por etapas. Cómo activarlos y qué errores se han reportado.</p>
           <p class="more">Leer el artículo</p>
         </a>
-        <a class="card" href="articulos/telefonos-baratos.html">
+        <a class="card" data-tema="smartphones" href="articulos/telefonos-baratos.html">
           <img src="img/articulos/telefonos-baratos-640.webp" width="640" height="360" loading="lazy" alt="">
           <p class="meta">Smartphones, 24 de diciembre de 2026</p>
           <h3>El teléfono de menos de 200 dólares se está quedando sin sitio, y Xiaomi es la prueba</h3>
@@ -101,6 +118,87 @@
           <p class="more">Leer el artículo</p>
         </a>
       </div>
+    </div>
+  </section>
+
+  <section class="section ancho" id="por-dentro" aria-labelledby="h-dentro">
+    <div class="wrap">
+      <h2 id="h-dentro">Por dentro</h2>
+      <p class="intro">Piezas en 3D para girar, separar y tocar. Cada una explica lo que hace.</p>
+    <figure class="modelo" data-modelo="telefono" data-variante="">
+      <div class="modelo-escenas"><button type="button" data-escena="telefono" data-variante="" data-ficha="telefono" aria-pressed="true">Teléfono</button><button type="button" data-escena="ram" data-variante="" data-ficha="ram" aria-pressed="false">Memoria DDR5</button><button type="button" data-escena="usbc" data-variante="" data-ficha="puerto" aria-pressed="false">Puerto USB-C</button><button type="button" data-escena="cable" data-variante="usb4" data-ficha="usb4" aria-pressed="false">Cable rápido</button><button type="button" data-escena="oled" data-variante="qd" data-ficha="qd" aria-pressed="false">Panel QD-OLED</button><button type="button" data-escena="oled" data-variante="woled" data-ficha="woled" aria-pressed="false">Panel WOLED</button><button type="button" data-escena="chips" data-variante="" data-ficha="chips" aria-pressed="false">PS6 y Helix</button></div>
+      <div class="modelo-escena" data-alt="Teléfono desarmado en 3D"><img src="img/modelos/telefono.webp" width="1200" height="990" loading="lazy" alt="Teléfono desarmado en 3D"></div>
+      <p class="modelo-texto" aria-live="polite"></p>
+      <div class="modelo-ficha" data-de="telefono" data-texto="Un teléfono genérico por dentro. Toquen una pieza.">
+        <button type="button" data-pieza="memoria" aria-pressed="false" data-texto="La RAM y el almacenamiento. Dos chips que ya suponen el 54% del costo de los componentes en la gama baja, según Counterpoint.">Memoria</button>
+        <button type="button" data-pieza="procesador" aria-pressed="false" data-texto="CPU y gráfica en un solo chip.">Procesador</button>
+        <button type="button" data-pieza="camaras" aria-pressed="false" data-texto="Compiten con la pantalla y la batería por la parte del presupuesto que deja la memoria.">Cámaras</button>
+        <button type="button" data-pieza="bateria" aria-pressed="false" data-texto="La pieza que más envejece. Cambiarla alarga la vida del teléfono por bastante menos que uno nuevo.">Batería</button>
+        <button type="button" data-pieza="pantalla" aria-pressed="false" data-texto="Panel, vidrio y sensor táctil en una sola pieza pegada al marco.">Pantalla</button>
+        <button type="button" data-pieza="marco" aria-pressed="false" data-texto="Da rigidez y reparte el calor.">Marco</button>
+        <a href="articulos/telefonos-baratos.html">Leer sobre los teléfonos</a>
+      </div>
+      <div class="modelo-ficha" data-de="ram" hidden data-texto="Toquen una pieza del modelo o elijan una de la lista.">
+        <button type="button" data-pieza="disipador" aria-pressed="false" data-texto="Placas de aluminio que reparten el calor. En DDR5 también enfrían el circuito de energía. La luz de arriba es solo decoración.">Disipador</button>
+        <button type="button" data-pieza="dram" aria-pressed="false" data-texto="Aquí se guardan los datos. Ocho chips de 16 gigabits suman 16 GB por módulo, y son la parte que se encareció.">Chips de memoria</button>
+        <button type="button" data-pieza="pmic" aria-pressed="false" data-texto="Regula la energía dentro del propio módulo. En DDR4 ese trabajo lo hacía la placa madre. DDR5 trabaja a 1.1 V, frente a los 1.2 V de la generación anterior.">PMIC</button>
+        <button type="button" data-pieza="spd" aria-pressed="false" data-texto="Memoria diminuta con la ficha técnica del módulo. De aquí lee la BIOS los perfiles EXPO o XMP.">SPD</button>
+        <button type="button" data-pieza="contactos" aria-pressed="false" data-texto="Son 288. La muesca queda en otra posición que en DDR4, así que un módulo no entra en la ranura equivocada.">Contactos</button>
+        <button type="button" data-pieza="placa" aria-pressed="false" data-texto="Lleva las pistas entre los chips y los contactos. DDR5 las organiza en dos subcanales de 32 bits.">Placa</button>
+        <a href="articulos/armar-pc-ram.html">Leer sobre la RAM</a>
+      </div>
+      <div class="modelo-ficha" data-de="puerto" hidden data-texto="El puerto por dentro. Toquen un grupo de contactos para ver qué hace.">
+        <button type="button" data-pieza="alta" aria-pressed="false" data-texto="Ocho contactos en cuatro pares. Mueven los datos rápidos y el video. Un cable USB 2.0 los deja sin conectar.">Alta velocidad</button>
+        <button type="button" data-pieza="usb2" aria-pressed="false" data-texto="Los cuatro del centro. Están por compatibilidad y no pasan de 480 Mbps.">USB 2.0</button>
+        <button type="button" data-pieza="energia" aria-pressed="false" data-texto="Ocho contactos, cuatro de alimentación y cuatro de tierra. Por aquí pasa la carga, sea de 60 W o de 240 W.">Energía y tierra</button>
+        <button type="button" data-pieza="control" aria-pressed="false" data-texto="Cuatro contactos. Detectan en qué posición entró el conector, negocian la potencia y llevan señales auxiliares.">Control</button>
+        <button type="button" data-pieza="carcasa" aria-pressed="false" data-texto="Protege la lengüeta y conecta el blindaje del cable a tierra. Es idéntica en un puerto lento y en uno rápido.">Carcasa</button>
+        <a href="articulos/cables-usb-c.html">Leer sobre los cables</a>
+      </div>
+      <div class="modelo-ficha" data-de="usb4" data-texto="Un cable de datos rápidos sin la funda. Toquen un grupo de hilos." hidden>
+        <button type="button" data-pieza="alta" aria-pressed="false" data-texto="Cuatro pares blindados, ocho hilos. Un cable USB 2.0 no los tiene.">Alta velocidad</button>
+        <button type="button" data-pieza="usb2" aria-pressed="false" data-texto="El par de siempre, verde y blanco. Está en los dos cables.">USB 2.0</button>
+        <button type="button" data-pieza="energia" aria-pressed="false" data-texto="Los hilos más gruesos. Su sección y el chip e-marker determinan cuántos vatios admite.">Energía y tierra</button>
+        <button type="button" data-pieza="control" aria-pressed="false" data-texto="Negocia la carga y lleva dos señales auxiliares que el cable USB 2.0 tampoco incluye.">Control</button>
+        <button type="button" data-pieza="malla" aria-pressed="false" data-texto="Reduce las interferencias, más problemáticas cuanto mayor es la velocidad. También engrosa el cable.">Blindaje</button>
+        <a href="articulos/cables-usb-c.html">Leer sobre los cables</a>
+      </div>
+      <div class="modelo-ficha" data-de="qd" hidden data-texto="QD-OLED: la luz nace azul y una capa de puntos cuánticos la convierte.">
+        <button type="button" data-pieza="base" aria-pressed="false" data-texto="Transistores que encienden cada subpíxel por separado. Por eso el negro es un píxel apagado.">Circuito</button>
+        <button type="button" data-pieza="emisor" aria-pressed="false" data-texto="Material orgánico que emite luz azul. Es la parte que se desgasta: si una zona trabaja más que el resto, queda la marca.">Capa emisora</button>
+        <button type="button" data-pieza="color" aria-pressed="false" data-texto="Transforman el azul en rojo y verde. El subpíxel azul deja pasar la luz tal cual.">Puntos cuánticos</button>
+        <button type="button" data-pieza="vidrio" aria-pressed="false" data-texto="Protege el panel y lleva el tratamiento contra reflejos.">Superficie</button>
+        <a href="articulos/monitores-oled.html">Leer sobre los OLED</a>
+      </div>
+      <div class="modelo-ficha" data-de="woled" data-texto="WOLED: la luz nace blanca y unos filtros separan los colores." hidden>
+        <button type="button" data-pieza="base" aria-pressed="false" data-texto="Transistores que encienden cada subpíxel por separado. Por eso el negro es un píxel apagado.">Circuito</button>
+        <button type="button" data-pieza="emisor" aria-pressed="false" data-texto="Material orgánico que emite luz blanca. También se desgasta con el uso.">Capa emisora</button>
+        <button type="button" data-pieza="color" aria-pressed="false" data-texto="Dejan pasar solo rojo, verde o azul. El cuarto subpíxel, el blanco, va sin filtro y suma brillo.">Filtros de color</button>
+        <button type="button" data-pieza="vidrio" aria-pressed="false" data-texto="Protege el panel y lleva el tratamiento contra reflejos.">Superficie</button>
+        <a href="articulos/monitores-oled.html">Leer sobre los OLED</a>
+      </div>
+      <div class="modelo-ficha" data-de="chips" hidden data-texto="A la izquierda, el chip atribuido a la PS6. A la derecha, los dos de Helix. Las superficies están a escala.">
+        <button type="button" data-pieza="orion" aria-pressed="false" data-texto="Una sola pieza de unos 280 mm² con procesador y gráfica juntos. 54 unidades de cómputo, según la filtración.">PS6 “Orion”</button>
+        <button type="button" data-pieza="grafica" aria-pressed="false" data-texto="264 mm² con 68 unidades de cómputo y el controlador de memoria.">Helix: gráfica</button>
+        <button type="button" data-pieza="soc" aria-pressed="false" data-texto="144 mm² para la CPU, la NPU y las conexiones. Separarlo permite aprovechar mejor cada oblea.">Helix: procesador</button>
+        <button type="button" data-pieza="base" aria-pressed="false" data-texto="Une los chips con la placa. Con dos piezas, el empaquetado se complica.">Sustrato</button>
+        <a href="articulos/ps6-project-helix.html">Leer sobre PS6 y Helix</a>
+      </div>
+      <button type="button" class="modelo-separar" hidden>Separar piezas</button>
+      <p class="note">Modelos propios y simplificados. Los chips de PS6 y Helix parten de una filtración sin confirmar.</p>
+    </figure>
+    </div>
+  </section>
+
+  <section class="section section-alt" aria-labelledby="h-cifras">
+    <div class="wrap">
+      <h2 id="h-cifras">Cuatro cifras de diciembre</h2>
+      <ul class="cifras">
+        <li><a href="articulos/armar-pc-ram.html"><b>$439</b><span>por 32 GB de DDR5-6000 el 21 de diciembre. El mínimo histórico fue de $72.</span></a></li>
+        <li><a href="articulos/telefonos-baratos.html"><b>54%</b><span>del costo de los componentes de un teléfono básico es memoria. Antes rondaba el 20%.</span></a></li>
+        <li><a href="articulos/cables-usb-c.html"><b>28 min</b><span>tarda en pasar 100 GB un cable USB 2.0. Uno USB4 de 40 Gbps, 20 segundos.</span></a></li>
+        <li><a href="articulos/monitores-oled.html"><b>5%</b><span>de brillo perdió un monitor OLED tras 30 meses de maltrato a propósito.</span></a></li>
+      </ul>
     </div>
   </section>
 
@@ -168,5 +266,7 @@
   </div>
 </footer>
 
+<script type="module" src="js/interactivos.js"></script>
+<script type="module" src="js/modelos.js"></script>
 </body>
 </html>

@@ -12,10 +12,17 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="El Congreso quiere saber dónde está cada chip de IA. El apagado remoto es otra pelea">
 <meta property="og:description" content="La ley que espera la decisión de Trump pide comprobar que los chips no se desvíen y evita exigir un botón de apagado. El Departamento de Comercio sí lo quiere.">
-<meta property="og:image" content="https://orlandyc2tech-crypto.github.io/oc2tech-web/img/articulos/rastreo-chips-nvidia.webp">
+<meta property="og:image" content="https://oc2techhub.com/img/articulos/rastreo-chips-nvidia.webp">
 <link rel="icon" href="../img/perfil.webp">
 </head>
 <body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="marca" href="../index.html">OC²Tech</a>
+    <nav aria-label="Principal"><a href="../index.html#articulos">Artículos</a><a href="../index.html#por-dentro">Por dentro</a><a href="https://www.youtube.com/@oc2tech-z7y" target="_blank" rel="noopener noreferrer">YouTube</a></nav>
+  </div>
+</header>
 
 <main class="article">
   <div class="wrap">
@@ -23,7 +30,7 @@
     <p class="meta">Hardware, 24 de diciembre de 2026. Por OC²Tech</p>
     <h1>El Congreso quiere saber dónde está cada chip de IA. El apagado remoto es otra pelea</h1>
     <p class="standfirst">La ley que espera la decisión de Trump pide comprobar que los chips no se desvíen y evita exigir un botón de apagado. El Departamento de Comercio sí lo quiere.</p>
-    <img class="hero" src="../img/articulos/rastreo-chips-nvidia.webp" srcset="../img/articulos/rastreo-chips-nvidia-640.webp 640w, ../img/articulos/rastreo-chips-nvidia.webp 1280w" sizes="(min-width: 764px) 720px, calc(100vw - 44px)" width="1280" height="720" alt="Miniatura del video: un chip de Nvidia junto a un botón de apagado">
+    <button type="button" class="video" data-yt="U5cXAsuVs5Q" data-titulo="El Congreso quiere saber dónde está cada chip de IA. El apagado remoto es otra pelea"><img class="hero" src="../img/articulos/rastreo-chips-nvidia.webp" srcset="../img/articulos/rastreo-chips-nvidia-640.webp 640w, ../img/articulos/rastreo-chips-nvidia.webp 1280w" sizes="(min-width: 764px) 720px, calc(100vw - 44px)" width="1280" height="720" alt="Miniatura del video: un chip de Nvidia junto a un botón de apagado"><span>Ver el video aquí</span></button>
 
     <p>El presidente Donald Trump tiene hasta el 1 de enero para firmar o vetar la ley S. 6088, que obligaría a asegurar los chips de inteligencia artificial exportados con un mecanismo capaz de demostrar que no terminaron en un destino prohibido. La Cámara de Representantes la aprobó <a href="https://www.nbcnews.com/business/economy/house-passes-ai-chip-export-limits-trump-nvidia-rcna615847">por 331 votos a 0</a>. Si el presidente no actúa, entra en vigor sin su firma, según <a href="https://whtc.com/2026/12/23/explainer-after-nvidia-scandal-trump-must-sign-veto-or-ignore-ai-chip-export-restrictions/">Reuters</a>.</p>
     <p>El texto separa dos ideas que suelen mezclarse: localizar un chip y apagarlo. Solo pide la primera.</p>
@@ -35,10 +42,16 @@
     <h2>Cómo un ping mide distancia</h2>
     <p>Un ping mide cuánto tarda un mensaje en ir y volver. La luz recorre unos 200 kilómetros por milisegundo dentro de la fibra óptica, así que cada milisegundo de respuesta equivale, como máximo, a 100 kilómetros de separación.</p>
     <p>Ese límite juega en un solo sentido. Un retraso se puede añadir, pero no quitar. Una respuesta de 1 milisegundo a un servidor en Singapur descarta que el equipo esté en Shanghái, a unos 3,800 kilómetros: desde allí el mínimo sería de 38 milisegundos. Una respuesta lenta, en cambio, no prueba nada. Puede ser una mala conexión.</p>
-    <figure class="chart scheme">
-      <figcaption>Lo que demuestra una respuesta de 1 milisegundo</figcaption>
-      <svg viewBox="0 0 366 172" role="img" aria-label="Un ping de 1 milisegundo limita la distancia a 100 kilómetros; Shanghái está a 3,800 de Singapur"><circle cx="70" cy="80" r="44" class="s-ring"/><circle cx="70" cy="80" r="6" class="s-on"/><text x="70" y="144" text-anchor="middle" class="">Servidor</text><text x="70" y="162" text-anchor="middle" class="">en Singapur</text><line x1="114" y1="80" x2="306" y2="80" class="s-dash"/><circle cx="312" cy="80" r="6" class="s-two"/><text x="312" y="144" text-anchor="middle" class="">Shanghái</text><text x="312" y="162" text-anchor="middle" class="">mínimo 38 ms</text><text x="4" y="24" text-anchor="start" class="">1 ms: 100 km como máximo</text><text x="212" y="70" text-anchor="middle" class="">3,800 km</text></svg>
-      <p class="note">Esquema propio, sin escala. El círculo es la zona donde puede estar el equipo.</p>
+    <figure class="modelo globo">
+      <figcaption>Hasta dónde puede estar un equipo, según su ping</figcaption>
+      <div class="controles">
+        <fieldset><legend>Servidor de confianza</legend><div class="opciones"><button type="button" data-servidor="Singapur" aria-pressed="true">Singapur</button><button type="button" data-servidor="Virginia" aria-pressed="false">Virginia</button><button type="button" data-servidor="São Paulo" aria-pressed="false">São Paulo</button></div></fieldset>
+        <label>Respuesta medida <output>10 ms</output><input type="range" min="1" max="200" value="10"></label>
+      </div>
+      <div class="modelo-escena"></div>
+      <p class="modelo-texto" aria-live="polite">Con 1 milisegundo de respuesta, el equipo está como máximo a 100 kilómetros del servidor.</p>
+      <ul class="ciudades"></ul>
+      <p class="note">Arrastren para girar. La zona naranja es donde puede estar el equipo. Cálculo propio: 100 km por milisegundo de ida y vuelta, distancias en línea recta. Contornos de Natural Earth.</p>
     </figure>
     <p>OC²Tech hizo la prueba el 23 de diciembre desde una PC en Miami, con 10 pings a cada uno de 3 centros de datos de Amazon. Ninguna media bajó del mínimo físico.</p>
 
@@ -78,6 +91,25 @@
     <h2>El tema en video</h2>
     <p>El canal lo explica en 12 minutos, con la prueba del ping en pantalla.</p>
     <a class="btn btn-primary" href="https://www.youtube.com/watch?v=U5cXAsuVs5Q" target="_blank" rel="noopener noreferrer">Ver el video en YouTube</a>
+    <section class="seguir" aria-labelledby="h-seguir">
+      <h2 id="h-seguir">Sigan leyendo</h2>
+      <div class="cards">
+        <a class="card" href="armar-pc-ram.html">
+          <img src="../img/articulos/armar-pc-ram-640.webp" width="640" height="360" loading="lazy" alt="">
+          <p class="meta">Hardware, 24 de diciembre de 2026</p>
+          <h3>32 GB de RAM cuestan seis veces su mínimo histórico. Qué comprar si van a armar un PC</h3>
+          <p>Un kit DDR5-6000 ronda los $440 y las previsiones no apuntan a una bajada antes de 2028. Dónde conviene gastar y dónde no.</p>
+          <p class="more">Leer el artículo</p>
+        </a>
+        <a class="card" href="ps6-project-helix.html">
+          <img src="../img/articulos/ps6-project-helix-640.webp" width="640" height="360" loading="lazy" alt="">
+          <p class="meta">Gaming, 24 de diciembre de 2026</p>
+          <h3>PS6 y Project Helix: 16 teraflops de diferencia sobre el papel y un problema común, la memoria</h3>
+          <p>Las filtraciones ponen a la Xbox un 40% por delante en potencia bruta. Lo oficial es mucho menos, y el precio de la memoria manda.</p>
+          <p class="more">Leer el artículo</p>
+        </a>
+      </div>
+    </section>
   </div>
 </main>
 
@@ -87,5 +119,7 @@
   </div>
 </footer>
 
+<script type="module" src="../js/interactivos.js"></script>
+<script type="module" src="../js/globo.js"></script>
 </body>
 </html>
