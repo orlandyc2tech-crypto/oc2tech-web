@@ -12,10 +12,17 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="PS6 y Project Helix: 16 teraflops de diferencia sobre el papel y un problema común, la memoria">
 <meta property="og:description" content="Microsoft ya habló de su consola; Sony solo ha mostrado tecnología. El resto son filtraciones, y conviene leerlas como tales.">
-<meta property="og:image" content="https://orlandyc2tech-crypto.github.io/oc2tech-web/img/articulos/ps6-project-helix.webp">
+<meta property="og:image" content="https://oc2techhub.com/img/articulos/ps6-project-helix.webp">
 <link rel="icon" href="../img/perfil.webp">
 </head>
 <body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="marca" href="../index.html">OC²Tech</a>
+    <nav aria-label="Principal"><a href="../index.html#articulos">Artículos</a><a href="../index.html#por-dentro">Por dentro</a><a href="https://www.youtube.com/@oc2tech-z7y" target="_blank" rel="noopener noreferrer">YouTube</a></nav>
+  </div>
+</header>
 
 <main class="article">
   <div class="wrap">
@@ -23,7 +30,7 @@
     <p class="meta">Gaming, 24 de diciembre de 2026. Por OC²Tech</p>
     <h1>PS6 y Project Helix: 16 teraflops de diferencia sobre el papel y un problema común, la memoria</h1>
     <p class="standfirst">Microsoft ya habló de su consola; Sony solo ha mostrado tecnología. El resto son filtraciones, y conviene leerlas como tales.</p>
-    <img class="hero" src="../img/articulos/ps6-project-helix.webp" srcset="../img/articulos/ps6-project-helix-640.webp 640w, ../img/articulos/ps6-project-helix.webp 1280w" sizes="(min-width: 764px) 720px, calc(100vw - 44px)" width="1280" height="720" alt="Miniatura del video: la nueva generación, PS6 y Project Helix">
+    <button type="button" class="video" data-yt="Enqs69NND-M" data-titulo="PS6 y Project Helix: 16 teraflops de diferencia sobre el papel y un problema común, la memoria"><img class="hero" src="../img/articulos/ps6-project-helix.webp" srcset="../img/articulos/ps6-project-helix-640.webp 640w, ../img/articulos/ps6-project-helix.webp 1280w" sizes="(min-width: 764px) 720px, calc(100vw - 44px)" width="1280" height="720" alt="Miniatura del video: la nueva generación, PS6 y Project Helix"><span>Ver el video aquí</span></button>
     <p>Sony no tiene prisa. Su presidente, Hiroki Totoki, dijo que no ve necesidad de forzar el cambio de generación con 100 millones de PS5 en la calle, según recogió <a href="https://www.videogameschronicle.com/news/sony-president-and-ceo-says-theres-no-need-to-aggressively-push-ps6-yet-as-memory-shortages-continue-to-raise-costs/">VGC</a> el 18 de diciembre. La memoria para el próximo año fiscal está asegurada, añadió, pero a un precio muy alto.</p>
     <p>Esa frase explica casi todo lo que rodea a la próxima generación.</p>
     <h2>Lo que es oficial</h2>
@@ -38,11 +45,24 @@
       <p class="note">Filtración de KeplerL2, sin confirmar por Sony ni por Microsoft.</p>
     </figure>
     <p>Ese 40% impresiona menos en pantalla. Si toda la ventaja se destinara a la resolución, serían un 18% más de píxeles por lado. En la práctica se repartiría entre trazado de rayos, fotogramas y calidad de imagen, y el escalado por IA acorta todavía más la distancia visible.</p>
+    <figure class="chart">
+      <figcaption>Cuánta resolución compra esa ventaja</figcaption>
+      <div class="bloque" data-bloque="resolucion"></div>
+      <p class="note">Cálculo propio: supone que toda la potencia extra va a dibujar más píxeles. El área crece con el porcentaje; cada lado, con su raíz cuadrada.</p>
+    </figure>
     <p>El canal Moore's Law Is Dead, con un historial desigual, describe dos filosofías de fabricación. La PS6 usaría un solo chip de unos 280 mm² con 54 unidades de cómputo. Helix repartiría 408 mm² en dos piezas, con 68 unidades, <a href="https://gamingbolt.com/project-helix-is-25-percent-faster-than-ps6-sony-unlikely-to-delay-console-to-2029-rumor">según GamingBolt</a>.</p>
-    <figure class="chart scheme">
-      <figcaption>El tamaño de los chips filtrados, a escala</figcaption>
-      <svg viewBox="0 0 366 172" role="img" aria-label="Chips a escala: PS6, una pieza de 280 milímetros cuadrados; Helix, dos piezas de 264 y 144"><rect x="16" y="14" width="117.1" height="117.1" rx="4" class="s-on"/><text x="74.55" y="77.55" text-anchor="middle" class="s-ink">280 mm²</text><text x="74.55" y="160" text-anchor="middle" class="">PS6 “Orion”</text><rect x="156" y="14" width="113.7" height="113.7" rx="4" class="s-two"/><text x="212.85" y="75.85" text-anchor="middle" class="s-inv">264 mm²</text><rect x="273.7" y="14" width="84.0" height="84.0" rx="4" class="s-two"/><text x="315.7" y="61.0" text-anchor="middle" class="s-inv">144 mm²</text><text x="256.85" y="160" text-anchor="middle" class="">Project Helix “Magnus”</text></svg>
-      <p class="note">Esquema propio con las superficies que publicó GamingBolt en marzo de 2026. La forma cuadrada es una simplificación.</p>
+    <figure class="modelo" data-modelo="chips" data-variante="">
+      <figcaption>Los chips filtrados, en 3D</figcaption>
+      <div class="modelo-escena" data-alt="Chips de PS6 y Project Helix en 3D, a escala"><img src="../img/modelos/chips.webp" width="1200" height="990" loading="lazy" alt="Chips de PS6 y Project Helix en 3D, a escala"></div>
+      <p class="modelo-texto" aria-live="polite"></p>
+      <div class="modelo-ficha" data-de="chips" data-texto="A la izquierda, el chip atribuido a la PS6. A la derecha, los dos de Helix. Las superficies están a escala.">
+        <button type="button" data-pieza="orion" aria-pressed="false" data-texto="Una sola pieza de unos 280 mm² con procesador y gráfica juntos. 54 unidades de cómputo, según la filtración.">PS6 “Orion”</button>
+        <button type="button" data-pieza="grafica" aria-pressed="false" data-texto="264 mm² con 68 unidades de cómputo y el controlador de memoria.">Helix: gráfica</button>
+        <button type="button" data-pieza="soc" aria-pressed="false" data-texto="144 mm² para la CPU, la NPU y las conexiones. Separarlo permite aprovechar mejor cada oblea.">Helix: procesador</button>
+        <button type="button" data-pieza="base" aria-pressed="false" data-texto="Une los chips con la placa. Con dos piezas, el empaquetado se complica.">Sustrato</button>
+      </div>
+      <button type="button" class="modelo-separar" hidden>Separar piezas</button>
+      <p class="note">Arrastren para girar. Representación propia a partir de una filtración de Moore's Law Is Dead, sin confirmar. Las superficies están a escala; la forma, los bloques y los colores son ilustrativos. Reparto de funciones según <a href="https://www.notebookcheck.net/Xbox-Magnus-full-specs-leak-AMD-s-3-nm-chip-could-outperform-PS6-with-PC-like-performance-and-match-its-features.1144199.0.html">Notebookcheck</a>, octubre de 2025.</p>
     </figure>
     <p>Más silicio cuesta más. Dividirlo en dos piezas mejora el aprovechamiento de cada oblea, a cambio de un empaquetado más complejo.</p>
     <h2>El precio lo decide la memoria</h2>
@@ -59,6 +79,25 @@
     <h2>El tema en video</h2>
     <p>El canal separa lo oficial de lo filtrado en 11 minutos.</p>
     <a class="btn btn-primary" href="https://www.youtube.com/watch?v=Enqs69NND-M" target="_blank" rel="noopener noreferrer">Ver el video en YouTube</a>
+    <section class="seguir" aria-labelledby="h-seguir">
+      <h2 id="h-seguir">Sigan leyendo</h2>
+      <div class="cards">
+        <a class="card" href="ps5-o-xbox.html">
+          <img src="../img/articulos/ps5-o-xbox-640.webp" width="640" height="360" loading="lazy" alt="">
+          <p class="meta">Gaming, 24 de diciembre de 2026</p>
+          <h3>PS5 o Xbox: la consola más barata de la vitrina no es la más barata a tres años</h3>
+          <p>La Series S cuesta 100 dólares menos que la PS5 digital. Con tres años de suscripción, el orden se invierte.</p>
+          <p class="more">Leer el artículo</p>
+        </a>
+        <a class="card" href="armar-pc-ram.html">
+          <img src="../img/articulos/armar-pc-ram-640.webp" width="640" height="360" loading="lazy" alt="">
+          <p class="meta">Hardware, 24 de diciembre de 2026</p>
+          <h3>32 GB de RAM cuestan seis veces su mínimo histórico. Qué comprar si van a armar un PC</h3>
+          <p>Un kit DDR5-6000 ronda los $440 y las previsiones no apuntan a una bajada antes de 2028. Dónde conviene gastar y dónde no.</p>
+          <p class="more">Leer el artículo</p>
+        </a>
+      </div>
+    </section>
   </div>
 </main>
 
@@ -68,5 +107,7 @@
   </div>
 </footer>
 
+<script type="module" src="../js/interactivos.js"></script>
+<script type="module" src="../js/modelos.js"></script>
 </body>
 </html>
