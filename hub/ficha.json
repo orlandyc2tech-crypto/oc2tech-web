@@ -1,0 +1,41 @@
+{
+  "id": "hub",
+  "url": "hub/",
+  "titulo": "OC2 Tech Hub",
+  "corto": "La empresa: servicios para negocios y My Craft House.",
+  "largo": "Páginas web, videos, imagen y aplicaciones para negocios, y manualidades personalizadas con My Craft House.",
+  "imagen": "hub/img/hub.webp",
+  "imagen640": "hub/img/hub-640.webp",
+  "guarda": "Nada. Las respuestas y los diseños se quedan en la página y se pierden al cerrarla. El correo solo sale si ustedes lo envían desde su programa de correo.",
+  "claveLocalStorage": "",
+  "grupo": "",
+  "esHerramienta": false,
+  "nota": "No va como tarjeta en la portada ni en herramientas/: es la zona de la empresa y se llega por la pestaña y el pie.",
+  "sitemap": [
+    "hub/",
+    "hub/servicios/",
+    "hub/my-craft-house/"
+  ],
+  "paginas": [
+    {
+      "url": "hub/servicios/",
+      "titulo": "Servicios para negocios",
+      "imagen": "hub/img/servicios.webp",
+      "imagen640": "hub/img/servicios-640.webp"
+    },
+    {
+      "url": "hub/my-craft-house/",
+      "titulo": "My Craft House",
+      "imagen": "hub/img/my-craft-house.webp",
+      "imagen640": "hub/img/my-craft-house-640.webp"
+    }
+  ],
+  "pestana": {
+    "html": "<a class=\"tab-hub\" href=\"hub/\">OC2 Tech Hub</a>",
+    "donde": "Último elemento dentro de .topbar .wrap o de .ar-top .ar-wrap, después del menú. Ajustar la ruta con ../ en las carpetas. Las páginas de hub/ no la llevan: ya tienen su propio menú.",
+    "css": ".tab-hub { display: inline-flex; align-items: center; min-height: 44px; margin-left: 12px; padding: 0 14px; border: 1.5px solid var(--hd-muted); border-radius: 8px; color: var(--hd-fg); font-size: .92rem; font-weight: 600; text-decoration: none; white-space: nowrap; }\n.tab-hub:hover { border-color: var(--accent); }\n.topbar:not(.inicio) .tab-hub { margin-left: 0; }\n@media (max-width: 760px) {\n  .topbar .wrap, .ar-top .ar-wrap { flex-wrap: wrap; }\n  .topbar .tab-hub, .ar-top .tab-hub { order: -3; flex: 0 0 100%; justify-content: flex-end; margin: 0; padding: 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; font-size: .84rem; }\n}",
+    "pie": "<a href=\"hub/\">OC2 Tech Hub</a>"
+  },
+  "tienda": "Apagada en hub/config.js. No anunciarla ni ponerla en el sitemap mientras activa sea false.",
+  "actualizado": "2026-12-24"
+}

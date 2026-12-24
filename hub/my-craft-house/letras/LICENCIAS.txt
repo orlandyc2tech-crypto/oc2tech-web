@@ -1,0 +1,5 @@
+Letras de la vista previa. Todas con licencia SIL Open Font License 1.1 (https://openfontlicense.org).
+Baloo 2: Copyright 2019 The Baloo 2 Project Authors (https://github.com/EkType/Baloo2)
+Pacifico: Copyright 2018 The Pacifico Project Authors (https://github.com/googlefonts/Pacifico)
+Caveat Brush: Copyright 2015 Google Inc.
+Abril Fatface: Copyright 2011 TypeTogether (www.type-together.com), con los nombres reservados "Abril" y "Abril Fatface"

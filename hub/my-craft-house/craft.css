@@ -1,0 +1,68 @@
+/* My Craft House: papel claro, tapete de corte y vinilo de color. Siempre en claro. */
+@font-face { font-family: "Baloo 2"; font-weight: 700; font-display: swap; src: url("letras/baloo2.woff2") format("woff2"); }
+:root.mch[data-theme] {
+  color-scheme: light;
+  --bg: #FFF5F3; --bg-alt: #FFE1DB; --silk: #3A1030; --muted: #6E4560; --line: #DDAFA9; --focus: #1D4ED8;
+  --accent: #C2185B; --btn-bg: #C2185B; --btn-fg: #FFFFFF; --btn-hover: #A01049;
+  --hd-bg: #4A1238; --hd-fg: #FFF5F3; --hd-muted: #F0C3D2; --carta: #FFFFFF; --aviso: #9A3412;
+  --display: "Baloo 2", "Segoe UI", system-ui, sans-serif;
+}
+.mch .ar-top { --accent: #FFB627; }
+.mch .ar-marca { font-family: "Outfit", sans-serif; }
+.mch main h1 { font-size: clamp(2.5rem, 7.4vw, 4.4rem); line-height: .98; letter-spacing: -.02em; }
+.mch h2 { font-weight: 700; font-size: clamp(1.9rem, 5vw, 2.9rem); line-height: 1.05; }
+.mch h2:focus { outline: none; }
+.mch .btn-ghost { border-color: var(--silk); color: var(--silk); }
+.mch .btn-ghost:hover { background: var(--bg-alt); }
+.mch .btn { border-radius: 99px; }
+.mch .campo, .mch .ops span { border-radius: 14px; }
+
+/* Papel cortado con tijera de ondas */
+.onda { position: relative; }
+.onda::before { content: ""; position: absolute; inset: -13px 0 auto; height: 14px; background: radial-gradient(circle at 14px 14px, var(--bg-alt) 13.5px, transparent 14px) 0 0 / 28px 14px repeat-x; }
+
+.inicio-c { display: grid; gap: 28px 40px; align-items: center; }
+.familia { margin: 14px 0 0; font-weight: 600; }
+.mch .actions { margin-top: 24px; }
+@media (min-width: 900px) { .inicio-c { grid-template-columns: 1fr 1.15fr; } }
+
+.tapete { background-color: #C3E6DA; background-image: linear-gradient(#9CD0BF 1px, transparent 1px), linear-gradient(90deg, #9CD0BF 1px, transparent 1px), linear-gradient(#DCF2EA 1px, transparent 1px), linear-gradient(90deg, #DCF2EA 1px, transparent 1px); background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px; border-radius: 22px; box-shadow: inset 0 0 0 10px #8CC5B2; }
+.plancha { position: relative; aspect-ratio: 5 / 4; padding: 0; }
+.plancha button { position: absolute; width: var(--w); left: var(--x); top: var(--y); padding: 0; border: 0; background: none; border-radius: 50%; transform: rotate(var(--g)); transition: transform .18s ease; }
+.plancha button:hover, .plancha button:focus-visible { transform: rotate(0) scale(1.05); z-index: 2; }
+.plancha canvas, .prueba canvas { display: block; width: 100%; height: auto; filter: drop-shadow(0 5px 5px rgba(58, 16, 48, .28)); }
+@media (prefers-reduced-motion: reduce) { .plancha button { transition: none; } }
+
+.hechos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); gap: 26px 22px; margin: 28px 0 0; padding: 0; list-style: none; }
+.hechos svg { display: block; width: 100%; height: auto; border-radius: 16px; background: #FFF5F3; }
+.hechos b { display: block; margin-top: 8px; font: 700 1.15rem/1.2 var(--display); }
+.hechos small { color: var(--muted); font-size: .92rem; }
+@media (min-width: 620px) { .hechos { grid-template-columns: repeat(3, 1fr); } }
+
+.dis { display: grid; gap: 28px 44px; align-items: start; }
+.prueba { padding: 26px; }
+.prueba canvas { max-width: 520px; margin-inline: auto; }
+.bajo { margin-top: 14px; }
+.bajo .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.bajo .btn { flex: 1 1 200px; border: 0; }
+.bajo .b2 { border: 1.5px solid var(--silk); background: transparent; color: var(--silk); }
+#est-d { min-height: 1.6em; } #est-d a, .con-diseno button { color: inherit; font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.raya-corte { display: inline-block; width: 26px; height: 0; margin-right: 8px; border-top: 3px solid #E6007E; vertical-align: middle; }
+@media (min-width: 900px) { .dis { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .dis > .izquierda { position: sticky; top: 16px; } .prueba canvas { max-width: min(100%, 58vh); } }
+@media (max-width: 899px) { .dis > .izquierda { display: contents; } .prueba { position: sticky; top: 8px; z-index: 3; padding: 10px; } .prueba canvas { max-width: min(62vw, 34vh); } .bajo { order: 3; } }
+
+.cortas { grid-template-columns: repeat(auto-fill, minmax(min(130px, 100%), 1fr)); }
+.l-redonda b { font: 700 1.15rem "Baloo 2"; } .l-cursiva b { font: 400 1.1rem Pacifico; } .l-mano b { font: 400 1.3rem "Caveat Brush"; } .l-clasica b { font: 400 1.15rem "Abril Fatface"; }
+.muestras { grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 8px; }
+.mch .muestras span { min-height: 46px; padding: 0; border-radius: 50%; aspect-ratio: 1; background: var(--c); border: 1.5px solid #8F6A7F; }
+.muestras b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.mch .muestras :checked + span { border: 4px solid #fff; box-shadow: 0 0 0 3px var(--silk); }
+@media (min-width: 480px) { .muestras { grid-template-columns: repeat(12, minmax(0, 46px)); } .mch .muestras span { min-height: 0; } }
+@media (min-width: 900px) { .muestras { grid-template-columns: repeat(6, 46px); } .mch .muestras span { min-height: 46px; } }
+.dibs { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); }
+.dibs span { align-items: center; gap: 4px; padding: 8px 4px; text-align: center; font-size: .92rem; }
+.dos { display: grid; gap: 18px 20px; }
+@media (min-width: 560px) { .dos { grid-template-columns: 1fr 1fr; } }
+.con-diseno { margin: 0 0 30px; padding: 16px 18px; border-radius: 14px; background: #C3E6DA; }
+.con-diseno p { margin: 4px 0 0; } .con-diseno button { min-height: 44px; padding: 0; border: 0; background: none; }
+@media (max-width: 899px) { #d input { scroll-margin-top: 42vh; } #disenar { scroll-margin-top: 0; } }
