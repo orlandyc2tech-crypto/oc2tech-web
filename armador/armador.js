@@ -140,7 +140,31 @@
     if (b.disipador && b.caja && b.disipador.alt && !b.disipador.incluido) barra("Altura del disipador", b.disipador.alt, b.caja.alt, "mm");
     return f.length ? `<div class="medidas">${f.join("")}</div>` : "";
   }
-  function total() { return elegidas().reduce((s, c) => s + leerPrecio((E.precios[E.lista[c.id]] || {}).v), 0); }
+  /* Precio de referencia [bajo, alto, estimado]. Un NVMe cuesta lo mismo como disco principal o como segundo */
+  const TABLA = { ...((window.ACT || {}).precios || {}), ...D.precios };
+  const FECHA = "24 de diciembre de 2026";
+  const ref = p => { if (p.incluido || p.oficial) return [0, 0]; const v = TABLA[p.id] || TABLA[p.id.replace(/^x2/, "")]; return v ? [v[0], v[1], v.length > 3 ? v[4] : v[2]] : null; };
+  const usd = n => "$" + Math.round(n).toLocaleString("en-US");
+  const rango = (a, b) => b - a < 1 ? usd(a) : `${usd(a)} a ${usd(b)}`;
+  /* Suma: manda el precio anotado; si no hay, el de referencia. Lo que no tiene precio se nombra, no se suma como cero */
+  function total(lista = E.lista, propios = true) {
+    const t = { bajo: 0, alto: 0, mios: 0, est: 0, sin: [], n: 0 };
+    for (const c of D.categorias) {
+      const p = lista[c.id] && M.pieza(c.id, lista[c.id]); if (!p) continue;
+      const v = propios ? leerPrecio((E.precios[p.id] || {}).v) : 0, q = ref(p); t.n++;
+      if (v) { t.bajo += v; t.alto += v; t.mios++; } else if (q) { t.bajo += q[0]; t.alto += q[1]; if (q[2]) t.est++; } else t.sin.push(M.corto(p.n));
+    }
+    return t;
+  }
+  function totalHTML(lista, propios) {
+    const t = total(lista, propios); if (!t.n) return "";
+    const z = [];
+    const ex = [lista.monitor && "monitor", lista.so && lista.so !== "linux" && "Windows"].filter(Boolean); if (ex.length) z.push(`Incluye ${ex.join(" y ")}.`);
+    if (t.mios) z.push(t.mios === 1 ? "Usa 1 precio anotado por ustedes." : `Usa ${t.mios} precios anotados por ustedes.`);
+    if (t.est) z.push(t.est === 1 ? "Una pieza va con precio estimado." : `${t.est} piezas van con precio estimado.`);
+    if (t.sin.length) z.push(`No incluye ${esc(t.sin.join(", "))}: no encontramos un precio fiable.`);
+    return `<span>Total aproximado<small>Precios de Estados Unidos al ${FECHA}, sin impuestos ni envío.${z.length ? " " + z.join(" ") : ""}</small></span><b>${rango(t.bajo, t.alto)}</b>`;
+  }
 
   /* ---------- Pantallas ---------- */
   const PRE = [
@@ -159,7 +183,7 @@
     <section class="ar-sec"><div class="ar-wrap"><h2>Partir de una lista hecha</h2><p class="intro">Se cargan completas y pueden cambiar cualquier pieza.</p>
       <div class="pre">${PRE.map((x, i) => `<article><img src="img/pre${i}.webp" width="560" height="420" alt="" loading="lazy"><h3>${x.t}</h3><p>${x.d}</p><div><button class="b2" data-a="pre" data-i="${i}" data-m="AMD">Con AMD</button><button class="b2" data-a="pre" data-i="${i}" data-m="Intel">Con Intel</button></div></article>`).join("")}</div></div></section>
     <section class="ar-sec"><div class="ar-wrap faq"><h2>Antes de comprar</h2>
-      <details><summary>¿Por qué no aparecen precios?</summary><p>La RAM, los SSD y las tarjetas gráficas cambian de precio cada semana y esta página no puede consultar las tiendas en tiempo real. Un precio fijo quedaría viejo enseguida. Los signos $ indican el costo relativo dentro de cada categoría, revisado el ${D.revisado}. En la lista pueden anotar el precio que encuentren y la suma se hace sola.</p></details>
+      <details><summary>¿Qué tan exacto es el total?</summary><p>Es una referencia, no una cotización. Usa precios vistos en tiendas de Estados Unidos hasta el ${FECHA}; unos pocos son de octubre y noviembre. La página no consulta las tiendas en tiempo real, y la RAM, los SSD y las tarjetas gráficas cambian cada semana. Donde no apareció el modelo exacto a buen precio, el valor se estimó con piezas equivalentes y se indica. En la lista pueden anotar el precio que encuentren y el total lo usa. Los signos $ solo comparan piezas de la misma categoría.</p></details>
       <details><summary>¿Los enlaces garantizan que la pieza esté disponible?</summary><p>No. Cada enlace busca el modelo exacto en la tienda. Puede haber versiones parecidas, vendedores externos o que esté agotado. Comparen el nombre completo y miren quién vende y quién envía.</p></details>
       <details><summary>¿Qué revisa el armador?</summary><p>Zócalo, tipo y cantidad de RAM, tamaño de la placa, largo de la tarjeta gráfica, altura del disipador, radiadores, formato y potencia de la fuente, conectores de energía, ranuras M.2 y versiones de BIOS que pueden dar problemas.</p></details>
       <details><summary>¿De dónde salen los datos?</summary><p>Las medidas y los límites principales salen de las fichas de los fabricantes. Algunos datos de disipadores y memorias se tomaron de tiendas y catálogos. La capacidad de los disipadores en vatios es una estimación propia. Antes de pagar, confirmen el modelo exacto en la página del fabricante.</p></details>
@@ -169,7 +193,7 @@
   const PREG = () => [
     { k: "uso", t: "¿Para qué lo van a usar?", o: M.USOS.map(u => [u.id, u.n, u.d]) },
     { k: "res", t: "¿En qué resolución van a jugar?", ay: "A más resolución, más tarjeta gráfica. Si ya tienen monitor, elijan la suya.", si: () => M.USOS.find(u => u.id === E.perfil.uso).res, o: [["1080p", "1080p", "Full HD"], ["1440p", "1440p", "QHD"], ["4K", "4K", "Ultra HD"]] },
-    { k: "costo", t: "¿Cuánto quieren gastar?", ay: "Sin cifras fijas, porque los precios cambian cada semana.", o: [["0", "Lo menos posible", "Cumple y no más"], ["1", "Equilibrado", "Margen para unos años"], ["2", "Alto", "Rendimiento por encima del costo"]] },
+    { k: "costo", t: "¿Cuánto quieren gastar?", ay: "El resultado muestra un total aproximado.", o: [["0", "Lo menos posible", "Cumple y no más"], ["1", "Equilibrado", "Margen para unos años"], ["2", "Alto", "Rendimiento por encima del costo"]] },
     { k: "tam", t: "¿Qué tamaño prefieren?", ay: "Mientras más pequeño, más cuesta cada pieza y menos opciones hay para ampliar.", o: [["libre", "Me da igual", "Torre normal"], ["mATX", "Compacto", "micro-ATX"], ["ITX", "Muy pequeño", "mini-ITX"]] },
     { k: "wifi", t: "¿Necesitan Wi-Fi integrado?", o: [["si", "Sí", "También trae Bluetooth"], ["no", "No", "Va conectado por cable"]] },
     { k: "marca", t: "¿Marca del procesador?", ay: "AM5 de AMD permite cambiar solo el procesador más adelante. En Intel, el zócalo LGA1851 no tiene ese futuro asegurado.", o: [["libre", "Sin preferencia", ""], ["AMD", "AMD", ""], ["Intel", "Intel", ""]] }
@@ -186,6 +210,7 @@
       <div class="hueco" data-m="perfil"></div>
       <div class="sug">${D.categorias.filter(c => lista[c.id] || rz[c.id]).map(c => { const p = lista[c.id] && M.pieza(c.id, lista[c.id]);
         return `<div>${icono(c.id)}<div><small>${c.nombre}</small><b>${p ? esc(p.n) : "No hace falta"}</b>${rz[c.id] ? `<p>${esc(rz[c.id])}</p>` : ""}</div>${p ? costo(p) : ""}</div>`; }).join("")}</div>
+      <div class="suma">${totalHTML(lista, false)}</div>
       <div class="panelito">${avisosHTML(M.revisar(lista))}</div>
       <div class="actions"><button class="btn btn-primary" data-a="usar" data-v="lista">Usar esta lista y ver tiendas</button><button class="btn b2" data-a="usar" data-v="armar">Cambiar piezas</button></div>`;
   }
@@ -237,36 +262,37 @@
     return `<article class="prod${si ? " si" : ""}${x.length ? " no" : ""}">${foto(E.cat, p)}
       <div class="cuerpo"><h3>${esc(p.n)}</h3>${p.uso ? `<p class="uso">${esc(p.uso)}</p>` : ""}
       <dl>${CORTO[E.cat].filter(i => f[i]).map(i => `<div><dt>${f[i][0]}</dt><dd>${esc(f[i][1])}</dd></div>`).join("")}</dl></div>
-      <div class="acc">${costo(p)}<button class="sel" id="s-${p.id}" data-a="${si ? "quitar" : "elegir"}" data-c="${E.cat}" data-id="${p.id}" aria-label="${si ? "Quitar" : "Elegir"} ${esc(p.n)}">${si ? "Quitar" : "+ Elegir"}</button></div>
+      <div class="acc"><span class="pc">${ref(p) && ref(p)[1] ? `<b>${rango(...ref(p))}</b>` : ""}${costo(p)}</span><button class="sel" id="s-${p.id}" data-a="${si ? "quitar" : "elegir"}" data-c="${E.cat}" data-id="${p.id}" aria-label="${si ? "Quitar" : "Elegir"} ${esc(p.n)}">${si ? "Quitar" : "+ Elegir"}</button></div>
       ${x.length ? `<ul class="avisos">${x.map(a => `<li class="n-error"><b>${NIVEL.error}</b> ${esc(a.texto)}</li>`).join("")}</ul>` : ""}
       <details class="dt"><summary>Ficha completa y tiendas</summary><dl>${f.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>${tiendas(p)}
       <label class="cmp"><input type="checkbox" id="c-${p.id}" data-cmp="${p.id}"${E.comp.includes(p.id) ? " checked" : ""}${E.comp.length >= 3 && !E.comp.includes(p.id) ? " disabled" : ""}> Comparar con otra</label></details></article>`;
   }
   function filaPanel(c) {
     const p = E.lista[c.id] && M.pieza(c.id, E.lista[c.id]);
-    return `<li class="${p ? "si" : ""}">${p ? foto(c.id, p) : icono(c.id)}<div><small>${c.nombre}</small>${p ? `<b>${esc(p.n)}</b>` : omitible(c) ? "<b>Sin tarjeta gráfica</b>" : ""}</div>
+    return `<li class="${p ? "si" : ""}">${p ? foto(c.id, p) : icono(c.id)}<div><small>${c.nombre}${p && ref(p) && ref(p)[1] ? `, ${rango(...ref(p))}` : ""}</small>${p ? `<b>${esc(p.n)}</b>` : omitible(c) ? "<b>Sin tarjeta gráfica</b>" : ""}</div>
       ${p ? `<button class="lk" data-a="cat" data-c="${c.id}" id="v-${c.id}" aria-label="Cambiar ${c.nombre}">Cambiar</button><button class="x" data-a="quitar" data-c="${c.id}" id="x-${c.id}" aria-label="Quitar ${esc(p.n)}">×</button>` : `<button class="mas" data-a="cat" data-c="${c.id}" id="v-${c.id}">+ Elegir<span class="sr"> ${c.nombre}</span></button>`}</li>`;
   }
   function panelHTML() {
     const r = M.revisar(E.lista), c = M.consumo(M.abrir(E.lista));
     return `<div class="ph"><h2 id="h-cat" tabindex="-1">Mi PC</h2><span>${listas()} de ${BASE.length} piezas</span></div>
-      ${elegidas().length ? "" : '<p class="toca">Toquen una parte del PC o escojan aquí por dónde empezar.</p>'}<ul class="pl">${BASE.map(filaPanel).join("")}</ul>
+      ${elegidas().length ? "" : '<p class="toca">Toquen una parte del PC o escojan aquí por dónde empezar.</p>'}${elegidas().length ? `<div class="suma">${totalHTML(E.lista)}</div>` : ""}<ul class="pl">${BASE.map(filaPanel).join("")}</ul>
       <details class="ext"${EXTRA.some(x => E.lista[x.id]) ? " open" : ""}><summary>Opcionales</summary><ul class="pl">${EXTRA.map(filaPanel).join("")}</ul></details>
       <div class="pf">${avisosHTML(r)}${medidas()}${c.total ? `<p class="mini">Consumo máximo estimado: ${c.total} W. Fuente sugerida: desde ${c.sugerida} W.</p>` : ""}
       <a class="btn btn-primary" href="#lista">Ver lista y tiendas</a>${elegidas().length ? '<button class="lk" data-a="vaciar" id="vaciar">Empezar de cero</button>' : ""}</div>`;
   }
 
   /* Lista final */
+  const refHTML = p => { const q = ref(p); return p.incluido || p.oficial ? "" : `<p class="ref">${q ? `${q[2] ? "Estimado" : "Referencia"}: ${rango(q[0], q[1])}` : "Sin precio de referencia"}</p>`; };
   function vLista() {
     const el = elegidas(), faltan = BASE.filter(c => !E.lista[c.id] && !omitible(c));
     const guard = E.guardadas.length ? `<div class="guardadas"><h2>Listas guardadas</h2><ul>${E.guardadas.map((g, i) => `<li><b>${esc(g.nombre)}</b><span>${Object.keys(g.lista).length} piezas</span><button class="b2" data-a="abrirg" data-i="${i}">Abrir</button><button class="lk" data-a="borrarg" data-i="${i}" aria-label="Borrar ${esc(g.nombre)}">Borrar</button></li>`).join("")}</ul></div>` : "";
     if (!el.length) return `<section class="ar-sec"><div class="ar-wrap"><h1>Mi lista</h1><p class="intro">Todavía no hay piezas.</p><div class="actions"><a class="btn btn-primary" href="#perfil">Sugerir un PC según mi uso</a><a class="btn b2" href="#armar">Escoger pieza por pieza</a></div>${guard}</div></section>`;
     return `<section class="ar-sec"><div class="ar-wrap"><h1>Mi lista</h1>
-      <p class="intro">Cada botón abre la búsqueda de ese modelo en la tienda. Anoten el precio que encuentren y se suma abajo.</p>
+      <p class="intro">Cada botón abre la búsqueda de ese modelo en la tienda. Si encuentran otro precio, anótenlo y el total lo usa.</p>
       ${faltan.length ? `<p class="falta">Faltan: ${faltan.map(c => `<button class="lk" data-a="cat" data-c="${c.id}" data-ir="1">${c.nombre}</button>`).join(", ")}.</p>` : ""}
       <div class="dosc"><div class="hueco" data-m="lista"></div><div class="panelito">${avisosHTML(M.revisar(E.lista))}${medidas()}</div></div>
       <div class="compra">${el.map(c => { const p = M.pieza(c.id, E.lista[c.id]), pr = E.precios[p.id] || {};
-        return `<article>${foto(c.id, p)}<div class="nm"><small>${c.nombre}</small><h3>${esc(p.n)}</h3><button class="lk" data-a="cat" data-c="${c.id}" data-ir="1" aria-label="Cambiar ${c.nombre}">Cambiar</button> <button class="lk" data-a="quitar" data-c="${c.id}" id="q-${c.id}" aria-label="Quitar ${esc(p.n)}">Quitar</button></div>
+        return `<article>${foto(c.id, p)}<div class="nm"><small>${c.nombre}</small><h3>${esc(p.n)}</h3><button class="lk" data-a="cat" data-c="${c.id}" data-ir="1" aria-label="Cambiar ${c.nombre}">Cambiar</button> <button class="lk" data-a="quitar" data-c="${c.id}" id="q-${c.id}" aria-label="Quitar ${esc(p.n)}">Quitar</button>${refHTML(p)}</div>
           <div class="td">${tiendas(p)}</div>
           ${p.incluido || p.oficial ? '<div class="pr"></div>' : `<div class="pr"><label for="pr-${p.id}">Precio que encontré</label><span>$<input id="pr-${p.id}" data-p="${p.id}" inputmode="decimal" autocomplete="off" placeholder="0.00" value="${esc(pr.v || "")}"></span><label class="sr" for="ti-${p.id}">Tienda</label><select id="ti-${p.id}" data-t="${p.id}"><option value="">Tienda</option>${[...D.tiendas.map(t => t.nombre), "Otra"].map(t => `<option${pr.t === t ? " selected" : ""}>${t}</option>`).join("")}</select></div>`}</article>`; }).join("")}</div>
       <div class="suma" id="suma">${sumaHTML()}</div>
@@ -275,11 +301,7 @@
       ${guard}
       <p class="mini pie">Datos revisados el ${D.revisado}. Los fabricantes cambian versiones sin aviso: confirmen modelo, medidas y versión del BIOS antes de pagar.${D.tiendas.some(t => t.afiliado) ? " Algunos enlaces son de afiliado: OC²Tech puede recibir una comisión sin costo adicional para ustedes." : ""}</p></div></section>`;
   }
-  function sumaHTML() {
-    const con = elegidas().filter(c => leerPrecio((E.precios[E.lista[c.id]] || {}).v)).length;
-    const n = elegidas().filter(c => { const p = M.pieza(c.id, E.lista[c.id]); return !p.incluido && !p.oficial; }).length;
-    return `<span>Total de los precios anotados <small>${con} de ${n} piezas, sin impuestos ni envío</small></span><b>${dinero(total())}</b>`;
-  }
+  const sumaHTML = () => totalHTML(E.lista);
   function comparar() {
     const ps = E.comp.map(id => M.pieza(E.cat, id)), ks = [...new Set(ps.flatMap(p => FICHA[E.cat](p).map(x => x[0])))];
     const d = $("#dialogo");
@@ -374,7 +396,7 @@
     navigator.clipboard ? navigator.clipboard.writeText(t).then(() => avisar(ok), plan) : plan();
   }
   function textoLista() {
-    return "Lista de PC, armador de OC²Tech\n" + elegidas().map(c => { const p = M.pieza(c.id, E.lista[c.id]), r = E.precios[p.id] || {}, v = leerPrecio(r.v); return `${c.nombre}: ${p.n}${v ? ` (${dinero(v)}${r.t ? " en " + r.t : ""})` : ""}`; }).join("\n") + (total() ? "\nTotal anotado: " + dinero(total()) : "");
+    return "Lista de PC, armador de OC²Tech\n" + elegidas().map(c => { const p = M.pieza(c.id, E.lista[c.id]), r = E.precios[p.id] || {}, v = leerPrecio(r.v); return `${c.nombre}: ${p.n}${v ? ` (${dinero(v)}${r.t ? " en " + r.t : ""})` : ""}`; }).join("\n") + `\nTotal aproximado: ${rango(total().bajo, total().alto)} (Estados Unidos, ${FECHA}, sin impuestos ni envío)${total().sin.length ? ". No incluye: " + total().sin.join(", ") : ""}`;
   }
   function cargar(l, v) { const prev = respaldo(); E.lista = { ...l }; E.sinGpu = !l.gpu; E.comp = []; avisar("Lista cargada.", prev); ir(v); }
   function abrirCat(id) { if (E.cat !== id) { E.cat = id; E.busca = ""; E.comp = []; E.fab = false; } }

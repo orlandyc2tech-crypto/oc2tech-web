@@ -175,6 +175,9 @@ input[type=checkbox] { width: 20px; height: 20px; flex: none; accent-color: var(
 .pr input { width: 110px; margin-left: 4px; }
 @media (min-width: 980px) { .compra article { grid-template-columns: 76px minmax(0, 1fr) 330px 250px; align-items: center; } .td, .pr { grid-column: auto; } .pr select { max-width: 112px; } }
 .suma { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 20px; border-radius: 10px; background: #00142D; color: #EAF1FB; font-weight: 600; }
+.ref { margin: 4px 0 0; color: var(--muted); font-size: .92rem; } .pc { display: grid; gap: 2px; } .pc b { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.suma b { white-space: nowrap; } #lateral .suma { flex-direction: column; align-items: flex-start; gap: 6px; } @media (max-width: 640px) { .suma { flex-direction: column; align-items: flex-start; gap: 6px; } }
+.suma + .panelito { margin-top: 16px; } #lateral .suma { padding: 12px 14px; margin-bottom: 8px; } #lateral .suma b { font-size: 1.25rem; white-space: nowrap; } #lateral .suma small { font-size: .84rem; }
 .suma small { display: block; color: #9DB2CE; font-weight: 400; } .suma b { font: 700 1.7rem var(--display); font-variant-numeric: tabular-nums; }
 #fguardar { margin-top: 32px; } #fguardar label { font-weight: 600; } #fguardar div { display: flex; gap: 10px; margin: 8px 0; max-width: 460px; } #fguardar input { flex: 1; min-width: 0; }
 .guardadas { margin-top: 32px; } .guardadas ul { margin: 0; padding: 0; list-style: none; }
