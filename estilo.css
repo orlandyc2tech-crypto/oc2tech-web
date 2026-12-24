@@ -458,3 +458,16 @@
     .topbar.inicio nav { flex-basis: 100%; }
   }
   @media (max-width: 345px) { .topbar nav { flex-wrap: wrap; justify-content: flex-start; gap: 0 14px; } }
+
+  /* Herramienta destacada por fecha: la clase con-estreno la pone index.html */
+  .estreno, .con-estreno .compactas .fija { display: none; }
+  .con-estreno .estreno { display: grid; margin-bottom: 44px; }
+  .estreno .destacada { padding: 18px; border-radius: 14px; background: var(--bg-alt); }
+  @media (max-width: 719px) { .con-estreno .estreno { margin-bottom: 24px; } .estreno .destacada { padding: 14px; } }
+
+  /* En celular, los dos botones secundarios comparten fila para que el artículo suba */
+  @media (max-width: 480px) {
+    .masthead .actions { gap: 10px; }
+    .masthead .btn-primary { flex-basis: 100%; }
+    .masthead .btn-ghost { flex: 1; padding-inline: 8px; font-size: 0.95rem; white-space: nowrap; }
+  }

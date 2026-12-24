@@ -72,6 +72,10 @@
 }
 </script>
 <link rel="icon" href="img/perfil.webp">
+<script>
+// "Primer día" sale destacada hasta el 6 de enero de 2027 (hora de Miami). Después queda como una tarjeta más.
+if (Date.now() < Date.parse("2027-01-07T00:00:00-05:00")) document.documentElement.classList.add("con-estreno");
+</script>
 </head>
 <body>
 
@@ -81,7 +85,8 @@
   </div>
 </header>
 
-<header class="masthead">
+<main id="inicio">
+<div class="masthead">
   <h1 class="oculto">OC²Tech: tecnología a lo cubano... y más</h1>
   <div class="banner">
     <img src="img/banner.webp" width="1800" height="764" alt="Banner de OC²Tech: tecnología a lo cubano... y más">
@@ -98,19 +103,18 @@
       <a class="btn btn-ghost" href="#por-dentro">Ver piezas en 3D</a>
     </div>
   </div>
-</header>
+</div>
 
-<main id="inicio">
   <section class="section reciente" aria-labelledby="h-rec">
     <div class="wrap">
       <h2 id="h-rec">Lo más reciente</h2>
       <div class="cards">
-        <a class="card destacada" href="articulos/rastreo-chips-nvidia.html">
-          <img src="img/articulos/rastreo-chips-nvidia-640.webp" srcset="img/articulos/rastreo-chips-nvidia-640.webp 640w, img/articulos/rastreo-chips-nvidia.webp 1280w" sizes="(min-width: 720px) 560px, calc(100vw - 44px)" width="1280" height="720" alt="">
+        <a class="card destacada" href="articulos/primer-dia-tecnologia.html">
+          <img src="img/articulos/primer-dia-tecnologia-640.webp" srcset="img/articulos/primer-dia-tecnologia-640.webp 640w, img/articulos/primer-dia-tecnologia.webp 1280w" sizes="(min-width: 720px) 560px, calc(100vw - 44px)" width="1280" height="720" alt="">
           <div>
           <p class="meta">Hardware, 24 de diciembre de 2026</p>
-          <h3>El Congreso quiere saber dónde está cada chip de IA. El apagado remoto es otra pelea</h3>
-          <p>Nvidia exigirá verificar la ubicación de GPU alquiladas fuera de Estados Unidos y el Departamento de Comercio prepara una norma más dura. Las GeForce quedan fuera de la ley aprobada.</p>
+          <h3>Lo que estrenaron no viene ajustado para rendir: 7 revisiones para el primer día</h3>
+          <p>El monitor a 60 Hz, la RAM sin su perfil, la tele con ahorro de energía y una clave de 48 dígitos sin guardar.</p>
           <p class="more">Leer el artículo</p></div>
         </a>
       </div>
@@ -120,7 +124,18 @@
   <section class="section" id="herramientas" aria-labelledby="h-herr">
     <div class="wrap">
       <h2 id="h-herr">Herramientas</h2>
-      <p class="intro">Para decidir una compra con sus propios datos.</p>
+      <p class="intro">Para elegir, actualizar y revisar su tecnología.</p>
+      <div class="cards estreno">
+        <a class="card destacada" href="primer-dia/">
+          <img src="primer-dia/tarjeta-640.webp" srcset="primer-dia/tarjeta-640.webp 640w, primer-dia/tarjeta.webp 1280w" sizes="(min-width: 720px) 560px, calc(100vw - 44px)" width="1280" height="720" loading="lazy" alt="">
+          <div>
+            <p class="meta">Para lo que acaban de estrenar</p>
+            <h3>Primer día</h3>
+            <p>Marquen si abrieron un monitor, una PC, una laptop, una tele, una consola o un teléfono. Sale una lista con la ruta de cada menú, cuatro pruebas y la fecha límite para devolver.</p>
+            <p class="more">Abrir la herramienta</p>
+          </div>
+        </a>
+      </div>
       <div class="cards compactas">
         <a class="card" href="televisores/">
           <img src="img/herramientas/televisores-640.webp" srcset="img/herramientas/televisores-640.webp 640w, img/herramientas/televisores.webp 1280w" sizes="(min-width: 720px) 480px, calc(100vw - 44px)" width="1280" height="720" loading="lazy" alt="">
@@ -158,6 +173,15 @@
             <p class="more">Abrir la herramienta</p>
           </div>
         </a>
+        <a class="card fija" href="primer-dia/">
+          <img src="primer-dia/tarjeta-640.webp" srcset="primer-dia/tarjeta-640.webp 640w, primer-dia/tarjeta.webp 1280w" sizes="(min-width: 720px) 480px, calc(100vw - 44px)" width="1280" height="720" loading="lazy" alt="">
+          <div>
+            <h3>Primer día</h3>
+            <p class="corto">Qué revisar en lo que acaban de estrenar, con pruebas en la página.</p>
+            <p class="largo">Marquen si abrieron un monitor, una PC, una laptop, una tele, una consola o un teléfono. Sale una lista con la ruta de cada menú, cuatro pruebas y la fecha límite para devolver.</p>
+            <p class="more">Abrir la herramienta</p>
+          </div>
+        </a>
       </div>
       <h3 class="sub">Calculadoras y simuladores</h3>
       <ul class="calcs">
@@ -183,13 +207,20 @@
         <button type="button" data-filtro="software" aria-pressed="false">Software</button>
       </div>
       <div class="cards">
-        <a class="card" data-tema="hardware" href="articulos/rastreo-chips-nvidia.html">
-          <img src="img/articulos/rastreo-chips-nvidia-640.webp" srcset="img/articulos/rastreo-chips-nvidia-640.webp 640w, img/articulos/rastreo-chips-nvidia.webp 1280w" sizes="(min-width: 720px) 480px, calc(100vw - 44px)" width="1280" height="720" loading="lazy" alt="">
+        <a class="card" data-tema="hardware" href="articulos/primer-dia-tecnologia.html">
+          <img src="img/articulos/primer-dia-tecnologia-640.webp" srcset="img/articulos/primer-dia-tecnologia-640.webp 640w, img/articulos/primer-dia-tecnologia.webp 1280w" sizes="(min-width: 720px) 480px, calc(100vw - 44px)" width="1280" height="720" loading="lazy" alt="">
           <div>
+          <p class="meta">Hardware, 24 de diciembre de 2026</p>
+          <h3>Lo que estrenaron no viene ajustado para rendir: 7 revisiones para el primer día</h3>
+          <p>El monitor a 60 Hz, la RAM sin su perfil, la tele con ahorro de energía y una clave de 48 dígitos sin guardar.</p>
+          <p class="more">Leer el artículo</p></div>
+        </a>
+        <a class="card" data-tema="hardware" href="articulos/rastreo-chips-nvidia.html">
+          <img src="img/articulos/rastreo-chips-nvidia-640.webp" width="640" height="360" loading="lazy" alt="">
           <p class="meta">Hardware, 24 de diciembre de 2026</p>
           <h3>El Congreso quiere saber dónde está cada chip de IA. El apagado remoto es otra pelea</h3>
           <p>Nvidia exigirá verificar la ubicación de GPU alquiladas fuera de Estados Unidos y el Departamento de Comercio prepara una norma más dura. Las GeForce quedan fuera de la ley aprobada.</p>
-          <p class="more">Leer el artículo</p></div>
+          <p class="more">Leer el artículo</p>
         </a>
         <a class="card" data-tema="hardware" href="articulos/armar-pc-ram.html">
           <img src="img/articulos/armar-pc-ram-640.webp" width="640" height="360" loading="lazy" alt="">
