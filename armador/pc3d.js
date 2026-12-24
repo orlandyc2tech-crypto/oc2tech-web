@@ -25,7 +25,7 @@ const BASE = [.56, .17];
 export function crear(host, op = {}) {
   const calma = matchMedia("(prefers-reduced-motion: reduce)").matches, movil = matchMedia("(pointer: coarse)").matches;
   const R = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance", preserveDrawingBuffer: !!op.captura });
-  R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.16; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap;
+  R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.16; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap; R.shadowMap.autoUpdate = false;
   let dpr = Math.min(devicePixelRatio || 1, movil ? 1.75 : 2); R.setPixelRatio(dpr);
   const raiz = document.createElement("div"); raiz.className = "pc3d"; raiz.append(R.domElement);
   R.domElement.setAttribute("role", "img"); R.domElement.setAttribute("aria-label", "PC en 3D. Las piezas se eligen con los botones que lo acompañan.");
@@ -37,7 +37,7 @@ export function crear(host, op = {}) {
   const l1 = new T.PointLight(0x4d8dff, 0, 620, 1), l2 = l1.clone(); S.add(l1, l2);
   const mundo = new T.Group(); S.add(mundo);
   const suelo = new T.Mesh(new T.CircleGeometry(1900, 48), new T.ShadowMaterial({ opacity: .42 })); suelo.rotation.x = -Math.PI / 2; suelo.position.y = -12.5; suelo.receiveShadow = true; S.add(suelo);
-  const halo = new T.Mesh(new T.PlaneGeometry(1700, 1300), new T.MeshBasicMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, opacity: .3, toneMapped: false, map: (() => { const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d"), g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, "rgba(255,255,255,.75)"); g.addColorStop(.45, "rgba(255,255,255,.2)"); g.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return new T.CanvasTexture(c); })() })); halo.rotation.x = -Math.PI / 2; halo.position.y = -11.8; S.add(halo);
+  const halo = new T.Mesh(new T.PlaneGeometry(1250, 900), new T.MeshBasicMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, opacity: .3, toneMapped: false, map: (() => { const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d"), g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, "rgba(255,255,255,.75)"); g.addColorStop(.45, "rgba(255,255,255,.2)"); g.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return new T.CanvasTexture(c); })() })); halo.rotation.x = -Math.PI / 2; halo.position.y = -11.8; S.add(halo);
 
   /* ---------- Piezas ---------- */
   const matF = new T.MeshBasicMaterial({ color: 0x5d97ff, transparent: true, opacity: .13, depthWrite: false }), matL = new T.LineBasicMaterial({ color: 0x86b2ff, transparent: true, opacity: .62 });
@@ -155,7 +155,7 @@ export function crear(host, op = {}) {
     if (foco && lay.c.est === "sandwich" && foco === "gpu") az = Math.PI - .5; if (foco && lay.c.est === "doble" && foco === "fuente") az = Math.PI - .45;
     if (!giro || foco) { G.az = az; G.el = el; const vuelta = Math.round((C.az - az) / (2 * Math.PI)) * 2 * Math.PI; G.az += vuelta; }
     /* Distancia: que las ocho esquinas entren en el área libre */
-    const util = foco ? .74 : ancho && op.rotulos ? .9 : .9, col = ancho && op.rotulos ? Math.min(170 / W * 2, .52) : 0, tan = Math.tan(cam.fov * Math.PI / 360), ax = tan * W / H * (foco ? .82 - col * .6 : 1 - col) , ay = tan * util;
+    const util = foco ? .74 : .8, col = ancho && op.rotulos ? Math.min(214 / W * 2, .56) : 0, tan = Math.tan(cam.fov * Math.PI / 360), ax = tan * W / H * (foco ? .82 - col * .6 : 1 - col) , ay = tan * util;
     const dir = new T.Vector3(Math.sin(G.az) * Math.cos(G.el), Math.sin(G.el), Math.cos(G.az) * Math.cos(G.el)), der = new T.Vector3(Math.cos(G.az), 0, -Math.sin(G.az)), arr = new T.Vector3().crossVectors(dir, der); let d = 0;
     for (let i = 0; i < 8; i++) { const p = new T.Vector3((i & 1 ? .5 : -.5) * z.x, (i & 2 ? .5 : -.5) * z.y, (i & 4 ? .5 : -.5) * z.z), f = p.dot(dir); d = Math.max(d, f + Math.abs(p.dot(der)) / ax, f + Math.abs(p.dot(arr)) / ay); }
     G.d = Math.max(d, foco ? 300 : 400); zoom = 1; if (!suave || !listo) { Object.assign(C, { az: G.az, el: G.el, d: G.d }); C.t.copy(G.t); listo = true; } sucio = 3;
@@ -169,7 +169,7 @@ export function crear(host, op = {}) {
     if (!m && rayo.ray.intersectBox(tmp.copy(ran.caja.caja), v3)) m = "caja"; return m;
   }
   let arr = null; const el = R.domElement; el.style.touchAction = "pan-y"; const dedos = new Map(); let pz = 0;
-  const baja = e => { dedos.set(e.pointerId, [e.clientX, e.clientY]); arr = { x: e.clientX, y: e.clientY, m: 0, t: performance.now() }; if (dedos.size === 2) { const [p, q] = [...dedos.values()]; pz = Math.hypot(p[0] - q[0], p[1] - q[1]); } else { try { el.setPointerCapture(e.pointerId); } catch (x) {} } };
+  const baja = e => { uso = 0; dedos.set(e.pointerId, [e.clientX, e.clientY]); arr = { x: e.clientX, y: e.clientY, m: 0, t: performance.now() }; if (dedos.size === 2) { const [p, q] = [...dedos.values()]; pz = Math.hypot(p[0] - q[0], p[1] - q[1]); } else { try { el.setPointerCapture(e.pointerId); } catch (x) {} } };
   const mueve = e => {
     if (!dedos.has(e.pointerId)) { if (e.pointerType === "mouse") pasar(quien(e)); return; }
     dedos.set(e.pointerId, [e.clientX, e.clientY]);
@@ -209,30 +209,30 @@ export function crear(host, op = {}) {
   }
 
   /* ---------- Luces ---------- */
-  function pintarLuces() { const on = !!color, c = new T.Color(color || "#000"); P.luz.emissive.copy(c); P.luz.emissiveIntensity = on ? 2.4 : 0; for (const l of [l1, l2]) { l.color.copy(c); l.intensity = on ? (b.caja || !fant ? 900 : 400) : 0; } halo.material.color.copy(c); halo.material.opacity = on ? .34 : 0; contra.color.set("#5b8dff"); sucio = 3; }
+  function pintarLuces() { const on = !!color, c = new T.Color(color || "#000"); P.luz.emissive.copy(c); P.luz.emissiveIntensity = on ? 2.4 : 0; for (const l of [l1, l2]) { l.color.copy(c); l.intensity = on ? (b.caja || !fant ? 560 : 260) : 0; } halo.material.color.copy(c); halo.material.opacity = on ? .34 : 0; contra.color.set("#5b8dff"); sucio = 3; }
 
   /* ---------- Bucle: solo dibuja si algo cambió o si se ve en pantalla ---------- */
-  let sucio = 3, visto = true, vivo = true, ult = 0, lento = 0, cuadro = 0; const suave = t => 1 - Math.pow(1 - t, 3);
+  let sucio = 3, visto = true, vivo = true, ult = 0, lento = 0, cuadro = 0, uso = 0; const suave = t => 1 - Math.pow(1 - t, 3);
   function paso(t) {
     if (!vivo) return; requestAnimationFrame(paso); if (!visto || document.hidden || !lay || W < 2) { ult = t; return; }
-    const dt = Math.min(.05, (t - ult) / 1000 || .016); cuadro++; const k = calma ? 1 : 1 - Math.exp(-dt * 6.5); let mov = false;
+    const dt = Math.min(.05, (t - ult) / 1000 || .016); cuadro++; const k = calma ? 1 : 1 - Math.exp(-dt * 6.5); let mov = false, sombra = sucio > 0;
     if (giro) { G.az += dt * .16; mov = true; } const d = G.d * zoom;
     for (const [a, z] of [["az", G.az], ["el", G.el], ["d", d]]) { const x = z - C[a]; if (Math.abs(x) > (a === "d" ? .4 : .0004)) { C[a] += x * k; mov = true; } } if (C.t.distanceToSquared(G.t) > .06) { C.t.lerp(G.t, k); mov = true; }
-    if (Math.abs(expM - exp) > .001) { exp += (expM - exp) * k; mov = true; } else exp = expM;
-    for (const c of CATS) { const s = ran[c]; if (!s.hay) continue; const q = foco && (APARTA[foco] || []).includes(c) && !expM ? 1 : 0; if (Math.abs(q - s.ap) > .002) { s.ap += (q - s.ap) * k; mov = true; } else s.ap = q; if (s.t < 1) { s.t = Math.min(1, s.t + dt / (calma ? .01 : .85)); mov = true; }
+    if (Math.abs(expM - exp) > .001) { exp += (expM - exp) * k; mov = sombra = true; } else exp = expM;
+    for (const c of CATS) { const s = ran[c]; if (!s.hay) continue; const q = foco && (APARTA[foco] || []).includes(c) && !expM ? 1 : 0; if (Math.abs(q - s.ap) > .002) { s.ap += (q - s.ap) * k; mov = sombra = true; } else s.ap = q; if (s.t < 1) { s.t = Math.min(1, s.t + dt / (calma ? .01 : .85)); mov = sombra = true; }
       const z = SALE[c], m = exp + s.ap * 1.5 + (1 - suave(s.t)) * (c === "caja" ? 0 : 1.25); if (c === "caja" && s.t < 1) s.g.scale.setScalar(.9 + .1 * suave(s.t)); else s.g.scale.setScalar(1); let dz = z[2]; if (lay.c.est === "sandwich" && c === "gpu" || lay.c.est === "doble" && c === "fuente") dz = -dz; if (c === "disipador" && b.disipador && b.disipador.rad) dz *= .5; s.g.position.set(z[0] * m, z[1] * m, dz * m); s.g.visible = s.ap < .93 && (c !== "monitor" && c !== "so" || foco === "monitor" || foco === "so"); }
     cables.visible = exp < .04 && !(foco && APARTA[foco]) && ["gpu", "fuente", "placa"].every(c => ran[c].t > .98);
-    const cg = ran.caja.g.children[0] && ran.caja.g.children[0].children[0]; if (cg && cg.userData.vidrio) { const v = cg.userData.vidrio, m = conVidrio && !foco && exp < .5 ? 0 : 1; const x = v.userData.m ?? m; const y = x + (m - x) * k; if (Math.abs(m - x) > .002) mov = true; v.userData.m = Math.abs(m - y) < .002 ? m : y; v.position.z = v.userData.m * 150; v.visible = v.userData.m < .96; v.position.y = v.userData.m * v.userData.m * 30; }
+    const cg = ran.caja.g.children[0] && ran.caja.g.children[0].children[0]; if (cg && cg.userData.vidrio) { const v = cg.userData.vidrio, m = conVidrio && !foco && exp < .5 ? 0 : 1; const x = v.userData.m ?? m; const y = x + (m - x) * k; if (Math.abs(m - x) > .002) mov = sombra = true; v.userData.m = Math.abs(m - y) < .002 ? m : y; v.position.z = v.userData.m * 150; v.visible = v.userData.m < .96; v.position.y = v.userData.m * v.userData.m * 30; }
     for (const g of marcos.children) g.position.copy(ran[g.userData.cat].g.position);
-    let gira = false; if (!calma) for (const c of CATS) { const s = ran[c]; if (s.p && s.giros.length && s.t >= 1 && s.g.visible) { gira = true; for (const g of s.giros) g.rotation.z -= dt * (c === "gpu" ? 3.2 : 4.6); } }
+    if (mov || !uso) uso = t; let gira = false; if (!calma && (!movil || t - uso < 15000)) for (const c of CATS) { const s = ran[c]; if (s.p && s.giros.length && s.t >= 1 && s.g.visible) { gira = true; for (const g of s.giros) g.rotation.z -= dt * (c === "gpu" ? 3.2 : 4.6); } }
     if (!(mov || sucio > 0 || gira && (cuadro % 2 === 0))) { ult = t; return; } if (sucio > 0) sucio--;
     const e = Math.cos(C.el); cam.position.set(C.t.x + Math.sin(C.az) * e * C.d, C.t.y + Math.sin(C.el) * C.d, C.t.z + Math.cos(C.az) * e * C.d); if (cam.position.y < 4) cam.position.y = 4; cam.lookAt(C.t); suelo.visible = halo.visible = cam.position.y > 0;
-    const s0 = performance.now(); R.render(S, cam); if (mov || sucio) rotular();
+    if (sombra) R.shadowMap.needsUpdate = true; R.render(S, cam); if (mov || sucio) rotular();
     /* Si el equipo no llega, se baja la nitidez en lugar de trabarse */
-    if (mov && t - ult > 34) lento++; else if (lento) lento -= .5; if (lento > 24 && dpr > .9) { dpr = Math.max(.85, dpr * .8); R.setPixelRatio(dpr); lento = 0; if (dpr < 1.2 && R.shadowMap.autoUpdate) { sol.shadow.mapSize.set(512, 512); if (sol.shadow.map) { sol.shadow.map.dispose(); sol.shadow.map = null; } } medir(); }
+    if (mov && t - ult > 34) lento++; else if (lento) lento -= .5; if (lento > 24 && dpr > .9) { dpr = Math.max(.85, dpr * .8); R.setPixelRatio(dpr); lento = 0; if (dpr < 1.2 && sol.shadow.mapSize.x > 512) { sol.shadow.mapSize.set(512, 512); if (sol.shadow.map) { sol.shadow.map.dispose(); sol.shadow.map = null; } } medir(); }
     ult = t;
   }
-  function medir() { const r = raiz.getBoundingClientRect(); if (r.width < 2) return; const cambio = r.width !== W || r.height !== H; W = r.width; H = r.height; ancho = W >= 680 && H >= 360; raiz.classList.toggle("ancho", ancho); R.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); if (svg) svg.setAttribute("viewBox", `0 0 ${W} ${H}`); if (cambio) encuadrar(listo); sucio = 3; }
+  function medir() { const r = raiz.getBoundingClientRect(); if (r.width < 2) return; const cambio = r.width !== W || r.height !== H; W = r.width; H = r.height; ancho = W >= 680 && H >= 360; raiz.classList.toggle("ancho", ancho); R.setSize(W, H, false); cam.aspect = W / H; cam.setViewOffset(W, H, 0, op.sube ?? 22, W, H); if (svg) svg.setAttribute("viewBox", `0 0 ${W} ${H}`); if (cambio) encuadrar(listo); sucio = 3; }
   const ro = new ResizeObserver(medir), io = new IntersectionObserver(x => { visto = x[x.length - 1].isIntersecting; sucio = 3; }); ro.observe(raiz); io.observe(raiz);
   R.domElement.addEventListener("webglcontextlost", e => { e.preventDefault(); if (op.alFallar) op.alFallar(); });
   host.append(raiz); medir(); requestAnimationFrame(paso);
@@ -245,7 +245,7 @@ export function crear(host, op = {}) {
     rotulos(v) { op.rotulos = !!(v && svg); if (svg) { capa.style.display = svg.style.display = v ? "" : "none"; } textos(); encuadrar(); },
     girar(v) { giro = !!v && !calma; sucio = 3; }, fantasmas(v) { fant = !!v; }, rueda(v) { rueda = !!v; }, girando: () => giro,
     mover(h) { if (raiz.parentNode !== h) { h.append(raiz); medir(); encuadrar(false); } },
-    captura(w, h, fondo) { const a = [W, H, dpr]; raiz.style.cssText = `position:fixed;left:0;top:0;width:${w}px;height:${h}px`; W = w; H = h; ancho = false; R.setPixelRatio(1); R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); for (const c of CATS) ran[c].t = 1; encuadrar(false); if (fondo) S.background = new T.Color(fondo); sucio = 3; return new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(() => ok(R.domElement.toDataURL("image/webp", .88))))); },
+    captura(w, h, fondo) { const a = [W, H, dpr]; raiz.style.cssText = `position:fixed;left:0;top:0;width:${w}px;height:${h}px`; W = w; H = h; ancho = false; R.setPixelRatio(1); R.setSize(w, h, false); cam.aspect = w / h; cam.clearViewOffset(); cam.updateProjectionMatrix(); for (const c of CATS) ran[c].t = 1; encuadrar(false); if (fondo) S.background = new T.Color(fondo); sucio = 3; return new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(() => ok(R.domElement.toDataURL("image/webp", .88))))); },
     puntos() { const o = {}; for (const c of CATS) { const a = ancla(c); if (a) o[c] = [Math.round((a.x + 1) * 500) / 10, Math.round((1 - a.y) * 500) / 10]; } return o; },
     destruir() { vivo = false; ro.disconnect(); io.disconnect(); R.dispose(); raiz.remove(); }, info: () => R.info.render, vista(az, e) { G.az = C.az = az; G.el = C.el = e; giro = false; sucio = 3; }
   };

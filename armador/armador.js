@@ -318,7 +318,7 @@
     const m = h.dataset.m, nuevo = m !== modo; if (escena.parentNode !== h) h.append(escena);
     escena.dataset.m = m; if (sin3d) pines();
     const l = m === "perfil" ? E.sug.lista : m === "inicio" && !elegidas().length ? DEMO : E.lista, r = M.revisar(l), malas = new Set(r.filter(x => x.nivel === "error").flatMap(x => x.cats).filter(c => l[c])), w = M.consumo(M.abrir(l)).total;
-    $("#est3").innerHTML = m === "inicio" ? "" : `<span class="${malas.size ? "mal" : "bien"}">${malas.size ? "Hay piezas que no encajan" : Object.keys(l).length > 1 ? "Todo encaja" : "Listo para empezar"}</span>${w ? `<span>${w} W</span>` : ""}`;
+    $("#est3").innerHTML = m === "inicio" ? "" : `<span class="${malas.size ? "mal" : "bien"}">${malas.size ? "Hay piezas que no encajan" : Object.keys(l).length > 1 ? "Todo encaja" : "Faltan piezas"}</span>${w ? `<span>${w} W</span>` : ""}`;
     if (pc) {
       pc.fantasmas(m !== "perfil"); pc.montar(l); pc.resaltar(null); for (const c of malas) pc.resaltar(c, "#FF5A4F");
       if (nuevo) { pc.rueda(m === "armar"); pc.rotulos(m === "armar" || m === "inicio"); E.giro = m !== "armar"; E.abierto = false; pc.separar(false); }
@@ -394,7 +394,7 @@
       elegir() {
         if ($("#dialogo").open) $("#dialogo").close();
         E.lista[d.c] = d.id; if (d.c === "gpu") E.sinGpu = false; E.guia = false; if (E.abierto) { E.abierto = false; if (pc) pc.separar(false); }
-        avisar(M.corto(M.pieza(d.c, d.id).n) + " agregado."); pintar("sig"); arriba();
+        $("#aviso").innerHTML = ""; pintar("sig"); arriba();
       },
       quitar() { const prev = respaldo(); delete E.lista[d.c]; avisar("Pieza quitada.", prev); pintar(); },
       singpu() { E.sinGpu = !E.sinGpu; const prev = respaldo(); if (E.sinGpu && E.lista.gpu) { delete E.lista.gpu; avisar("Tarjeta gráfica quitada.", prev); } pintar(); },

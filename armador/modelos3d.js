@@ -320,7 +320,7 @@ export function gabinete(p) {
   if (c.fr === "maderaTiras") for (const y of [h - 9, 24]) fr.add(caja(18, 16, w - 4, madera(), d + 2, y, Z, 3));
   if (c.fr === "madera") { const n = 9; for (let i = 0; i < n; i++) fr.add(caja(9, h - 26, 13, madera(), d + 6, Y, 16 + i * (w - 32) / (n - 1), 2.5)); fr.add(plano(w - 24, h - 30, perforada(w - 24, h - 30, 6), d, Y, Z, 0, Math.PI / 2)); for (const y of [7, h - 7]) fr.add(caja(16, 13, w - 2, met, d + 3, y, Z, 3)); fr.add(caja(30, 3, 4, MAT.oro, d - 4, h + .5, 26, 1)); }
   if (c.fr === "aluminio") { fr.add(caja(4, h - 24, w, MAT.aluminio, d, Y + 11, Z, 1.6)); fr.add(caja(6, 26, w, madera(), d, 14, Z, 2)); }
-  const vm = una("vid", () => new T.MeshPhysicalMaterial({ color: 0x9db8dc, metalness: 0, roughness: .04, transparent: true, opacity: .075, envMapIntensity: .9, clearcoat: .5, clearcoatRoughness: .03, side: T.DoubleSide, depthWrite: false }));
+  const vm = una("vid", () => new T.MeshPhysicalMaterial({ color: 0x9db8dc, metalness: 0, roughness: .04, transparent: true, opacity: .075, envMapIntensity: .9, clearcoat: .5, clearcoatRoughness: .03, depthWrite: false }));
   if (c.fr === "vidrio") { const v = new T.Mesh(gCaja(3.6, h - 10, w - 6, 1), vm); v.position.set(d + 1, Y, Z); v.renderOrder = 5; fr.add(v); if (c.est === "torre" || c.est === "doble") for (let i = 0; i < 3; i++) add(caja(4, 120, 3, MAT.negroMate, d - 30, 170 + i * 122 > h ? h - 70 : 170 + i * 122, zt, 0)); }
   /* Panel lateral: vidrio, o malla de aluminio en el Terra */
   const lat = new T.Group(); g.add(lat); g.userData.vidrio = lat;
