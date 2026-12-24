@@ -10,7 +10,8 @@
 
   /* ---------- Estado, guardado solo en este navegador ---------- */
   const CLAVE = "oc2armador";
-  const E = { lista: {}, precios: {}, guardadas: [], cat: "cpu", solo: true, filtros: {}, orden: "rec", busca: "", comp: [], sinGpu: false,
+  const E = { lista: {}, precios: {}, guardadas: [], cat: null, hecho: null, solo: true, filtros: {}, orden: "rec", busca: "", comp: [], sinGpu: false,
+    giro: true, abierto: false, vidrio: false, color: "#4D8DFF",
     perfil: { uso: "juegos", res: "1440p", costo: "1", tam: "libre", wifi: "si", marca: "libre" }, sug: null };
   try {
     const g = JSON.parse(localStorage.getItem(CLAVE)) || {};
@@ -150,15 +151,13 @@
   ];
   function vInicio() {
     const hay = elegidas().length;
-    return `<section class="ar-hero"><div class="ar-wrap"><div>
-      <h1>Armen su PC y cómprenlo donde quieran</h1>
-      <p>Escojan pieza por pieza o respondan seis preguntas. El armador revisa si todo encaja y abre cada pieza en ${D.tiendas.length} tiendas.</p>
-      <div class="actions"><a class="btn btn-primary" href="#perfil">Sugerir un PC según mi uso</a><a class="btn btn-ghost" href="#armar">${hay ? "Seguir con mi lista" : "Escoger pieza por pieza"}</a></div>
-      </div>${heroSVG()}</div></section>
+    return `<section class="ar-hero"><div class="ar-wrap ancho"><div class="ht">
+      <h1>Toquen una pieza y armen su PC</h1>
+      <p>Cada pieza se monta en el modelo 3D con sus medidas. El armador revisa si encaja y la busca en ${D.tiendas.length} tiendas.</p>
+      <div class="actions"><a class="btn btn-primary" href="#perfil">Sugerir un PC según mi uso</a><a class="btn btn-ghost" href="#armar">${hay ? "Seguir con mi PC" : "Empezar de cero"}</a></div>
+      </div><div class="hueco" data-m="inicio"></div></div></section>
     <section class="ar-sec"><div class="ar-wrap"><h2>Partir de una lista hecha</h2><p class="intro">Se cargan completas y pueden cambiar cualquier pieza.</p>
-      <div class="pre">${PRE.map((x, i) => `<article>${icono(x.i)}<h3>${x.t}</h3><p>${x.d}</p><div><button class="b2" data-a="pre" data-i="${i}" data-m="AMD">Con AMD</button><button class="b2" data-a="pre" data-i="${i}" data-m="Intel">Con Intel</button></div></article>`).join("")}</div></div></section>
-    <section class="ar-sec alt"><div class="ar-wrap"><h2>Empezar por una pieza</h2><p class="intro">Lo que elijan primero filtra lo demás.</p>
-      <div class="tiles">${D.categorias.map(c => `<a href="#armar" data-a="cat" data-c="${c.id}">${icono(c.id)}<span>${c.nombre}</span>${E.lista[c.id] ? '<em>Elegido</em>' : c.base ? "" : "<small>Opcional</small>"}</a>`).join("")}</div></div></section>
+      <div class="pre">${PRE.map((x, i) => `<article><img src="img/pre${i}.webp" width="560" height="420" alt="" loading="lazy"><h3>${x.t}</h3><p>${x.d}</p><div><button class="b2" data-a="pre" data-i="${i}" data-m="AMD">Con AMD</button><button class="b2" data-a="pre" data-i="${i}" data-m="Intel">Con Intel</button></div></article>`).join("")}</div></div></section>
     <section class="ar-sec"><div class="ar-wrap faq"><h2>Antes de comprar</h2>
       <details><summary>¿Por qué no aparecen precios?</summary><p>La RAM, los SSD y las tarjetas gráficas cambian de precio cada semana y esta página no puede consultar las tiendas en tiempo real. Un precio fijo quedaría viejo enseguida. Los signos $ indican el costo relativo dentro de cada categoría, revisado el ${D.revisado}. En la lista pueden anotar el precio que encuentren y la suma se hace sola.</p></details>
       <details><summary>¿Los enlaces garantizan que la pieza esté disponible?</summary><p>No. Cada enlace busca el modelo exacto en la tienda. Puede haber versiones parecidas, vendedores externos o que esté agotado. Comparen el nombre completo y miren quién vende y quién envía.</p></details>
@@ -167,16 +166,6 @@
       <details><summary>¿Conviene esperar a la próxima generación?</summary><p>Rumor: AMD Zen 6 e Intel Nova Lake para escritorio se esperan en 2027, según varios medios especializados. Ninguno de los dos está a la venta el ${D.revisado}. Nova Lake usaría un zócalo distinto, LGA1954. Si el PC hace falta ahora, esa espera no tiene fecha firme.</p></details>
     </div></section>`;
   }
-  function heroSVG() {
-    return `<svg class="heroimg" viewBox="0 0 420 340" aria-hidden="true"><g fill="none" stroke="#5E86C4" stroke-width="2.5" stroke-linejoin="round">
-      <rect x="60" y="12" width="300" height="306" rx="12" fill="#04224C"/><path d="M84 318v12M336 318v12M60 250h300"/>
-      <rect x="82" y="34" width="168" height="196" rx="4" fill="#0A3268"/><rect x="104" y="56" width="66" height="66" rx="4"/>
-      <g stroke="#FF7A1A">${fan(137, 89, 27)}</g><path d="M192 50v82M204 50v82M216 50v82M228 50v82" stroke="#EAF1FB" stroke-width="5"/>
-      <rect x="82" y="150" width="196" height="50" rx="6" fill="#00142D" stroke="#EAF1FB"/><g stroke="#FF7A1A">${fan(120, 175, 18)}${fan(178, 175, 18)}${fan(236, 175, 18)}</g>
-      <path d="M96 214h70M96 222h46"/>${fan(322, 62, 26)}${fan(322, 128, 26)}${fan(322, 194, 26)}
-      <rect x="82" y="264" width="108" height="42" rx="4" fill="#0A3268"/><path d="M96 276h50M96 285h50M96 294h50M220 285h70" /><circle cx="168" cy="285" r="9" stroke="#FF7A1A"/></g></svg>`;
-  }
-
   const PREG = () => [
     { k: "uso", t: "¿Para qué lo van a usar?", o: M.USOS.map(u => [u.id, u.n, u.d]) },
     { k: "res", t: "¿En qué resolución van a jugar?", ay: "A más resolución, más tarjeta gráfica. Si ya tienen monitor, elijan la suya.", si: () => M.USOS.find(u => u.id === E.perfil.uso).res, o: [["1080p", "1080p", "Full HD"], ["1440p", "1440p", "QHD"], ["4K", "4K", "Ultra HD"]] },
@@ -194,30 +183,38 @@
   function sugHTML() {
     const { lista, razones } = E.sug, rz = Object.fromEntries(razones.map(x => [x.cat, x.t]));
     return `<h2 id="h-sug" tabindex="-1">Su PC sugerido</h2>
+      <div class="hueco" data-m="perfil"></div>
       <div class="sug">${D.categorias.filter(c => lista[c.id] || rz[c.id]).map(c => { const p = lista[c.id] && M.pieza(c.id, lista[c.id]);
         return `<div>${icono(c.id)}<div><small>${c.nombre}</small><b>${p ? esc(p.n) : "No hace falta"}</b>${rz[c.id] ? `<p>${esc(rz[c.id])}</p>` : ""}</div>${p ? costo(p) : ""}</div>`; }).join("")}</div>
       <div class="panelito">${avisosHTML(M.revisar(lista))}</div>
       <div class="actions"><button class="btn btn-primary" data-a="usar" data-v="lista">Usar esta lista y ver tiendas</button><button class="btn b2" data-a="usar" data-v="armar">Cambiar piezas</button></div>`;
   }
 
-  /* Armar pieza por pieza: filtros, productos y panel */
+  /* Taller: el PC en 3D a un lado y las opciones al otro */
+  const foto = (c, p) => `<img class="foto" src="img/${p.id}.webp" width="300" height="225" alt="" loading="lazy" data-c="${c}" data-id="${p.id}">`;
   function vArmar() {
-    const c = cat(E.cat);
-    return `<div class="ar-wrap ancho"><h1 class="sr">Escoger pieza por pieza</h1>
-      <nav class="pasos" aria-label="Categorías">${D.categorias.map(x => `<button data-a="cat" data-c="${x.id}" id="p-${x.id}"${x.id === E.cat ? ' aria-current="true"' : ""} class="${E.lista[x.id] ? "si" : ""}">${icono(x.id)}<span>${x.nombre}</span>${E.lista[x.id] ? '<span class="sr">, elegido</span>' : ""}</button>`).join("")}</nav>
-      <div class="col3"><aside class="filtros" aria-label="Filtros">${filtrosHTML()}</aside>
-      <section class="prods" aria-labelledby="h-cat"><div class="guia"><h2 id="h-cat">${c.nombre}</h2><p>${c.que}</p><p><b>Qué mirar:</b> ${c.mirar}</p>${c.opcional ? `<p>${c.opcional}</p><button class="b2" data-a="singpu" id="singpu">${E.sinGpu ? "Sí quiero tarjeta gráfica" : "Seguir sin tarjeta gráfica"}</button>` : ""}</div>
-        <div class="buscar"><label class="sr" for="busca">Buscar</label><input id="busca" type="search" placeholder="Buscar por nombre" value="${esc(E.busca)}">
+    return `<h1 class="sr">Armar el PC</h1><div class="taller"><div class="hueco" data-m="armar"></div>
+      <nav class="pasos" aria-label="Piezas"></nav><section id="lateral" aria-live="off"></section></div>`;
+  }
+  const pasosHTML = () => D.categorias.map(x => `<button data-a="cat" data-c="${x.id}" id="p-${x.id}"${x.id === E.cat ? ' aria-current="true"' : ""} class="${E.lista[x.id] ? "si" : ""}">${icono(x.id)}<span>${x.nombre}</span>${E.lista[x.id] ? '<span class="sr">, elegido</span>' : ""}</button>`).join("");
+  const siguiente = () => { const i = BASE.findIndex(c => c.id === E.cat); return [...BASE.slice(i + 1), ...BASE].find(c => !E.lista[c.id] && !omitible(c) && c.id !== E.cat); };
+  function lateralHTML() {
+    if (!E.cat) return panelHTML();
+    const c = cat(E.cat), sig = siguiente(), f = Object.values(E.filtros[E.cat] || {}).flat().length, p = E.lista[E.cat] && M.pieza(E.cat, E.lista[E.cat]);
+    return `<div class="cab"><button class="lk" data-a="todo" id="todo">Ver todo el PC</button><h2 id="h-cat" tabindex="-1">${c.nombre}</h2></div>
+      ${p ? `<div class="hecho"><span><b>Montado:</b> ${esc(p.n)}</span>${sig ? `<button class="sel" data-a="cat" data-c="${sig.id}" id="sig">Sigue: ${sig.nombre}</button>` : `<a class="sel" href="#lista">Ver tiendas</a>`}</div>` : ""}
+      <details class="guia"${E.guia === false ? "" : " open"}><summary>Qué es y qué mirar</summary><p>${c.que}</p><p>${c.mirar}</p></details>
+      ${c.opcional ? `<p class="mini">${c.opcional} <button class="lk" data-a="singpu" id="singpu">${E.sinGpu ? "Sí quiero tarjeta gráfica" : "Seguir sin tarjeta gráfica"}</button></p>` : ""}
+      <div class="buscar"><label class="sr" for="busca">Buscar</label><input id="busca" type="search" placeholder="Buscar" value="${esc(E.busca)}">
         <label class="sr" for="orden">Ordenar</label><select id="orden">${[["rec", "Orden del catálogo"], ["baja", "Menor costo"], ["alta", "Mayor costo"], ["az", "Nombre"]].map(o => `<option value="${o[0]}"${E.orden === o[0] ? " selected" : ""}>${o[1]}</option>`).join("")}</select></div>
-        <div id="res">${resHTML()}</div></section>
-      <aside class="panel" aria-label="Mi lista">${panelHTML()}</aside></div></div>`;
+      ${filtrosHTML()}<div id="res">${resHTML()}</div>`;
   }
   function filtrosHTML() {
     const ps = D.piezas[E.cat], f = E.filtros[E.cat] || {}, grupos = { ...FILTRO[E.cat], Costo: p => COSTO[p.costo] || "Sin costo" };
-    return `<label class="sw"><input type="checkbox" id="solo"${E.solo ? " checked" : ""}><span><b>Solo compatibles</b><small>Con lo que ya eligieron</small></span></label>
-      <details class="fgrupos"${matchMedia("(min-width:900px)").matches || E.fab ? " open" : ""}><summary>Filtros${Object.values(f).flat().length ? ` (${Object.values(f).flat().length})` : ""}</summary>${Object.entries(grupos).map(([t, fn]) => {
+    return `<details class="fgrupos"${E.fab ? " open" : ""}><summary>Filtros${Object.values(f).flat().length ? ` (${Object.values(f).flat().length})` : ""}</summary>
+      <label class="sw"><input type="checkbox" id="solo"${E.solo ? " checked" : ""}><span><b>Solo piezas compatibles con mi lista</b></span></label><div class="fg">${Object.entries(grupos).map(([t, fn]) => {
         let v = [...new Set(ps.map(fn))]; if (t === "Costo") v = [...COSTO, "Sin costo"].filter(x => v.includes(x));
-        return v.length < 2 ? "" : `<fieldset><legend>${t}</legend>${v.map((x, i) => `<label><input type="checkbox" id="f-${esc(t.replace(/\W/g, ""))}-${i}" data-f="${esc(t)}" value="${esc(x)}"${(f[t] || []).includes(x) ? " checked" : ""}> ${esc(x)}</label>`).join("")}</fieldset>`; }).join("")}
+        return v.length < 2 ? "" : `<fieldset><legend>${t}</legend>${v.map((x, i) => `<label><input type="checkbox" id="f-${esc(t.replace(/\W/g, ""))}-${i}" data-f="${esc(t)}" value="${esc(x)}"${(f[t] || []).includes(x) ? " checked" : ""}> ${esc(x)}</label>`).join("")}</fieldset>`; }).join("")}</div>
       ${Object.values(f).flat().length ? '<button class="lk" data-a="limpiaf" id="limpiaf">Quitar filtros</button>' : ""}</details>`;
   }
   function resHTML() {
@@ -234,26 +231,27 @@
       ${v.length ? `<div class="grid">${v.map(({ p, x }) => tarjeta(p, x)).join("")}</div>` : `<p class="vacio">Ninguna pieza cumple con todo. Quiten algún filtro o cambien otra pieza de la lista.</p>`}
       ${E.comp.length ? `<div class="compbar"><span>${E.comp.length} de 3 para comparar</span><button class="b2" data-a="comparar" id="comparar"${E.comp.length < 2 ? " disabled" : ""}>Comparar</button><button class="lk" data-a="nocomp" id="nocomp">Vaciar</button></div>` : ""}`;
   }
+  const CORTO = { cpu: [0, 1, 3], placa: [0, 1, 2], ram: [1, 3, 4], gpu: [1, 2, 3], ssd: [0, 2], ssd2: [0, 1], caja: [1, 2, 4], disipador: [0, 1, 2], fuente: [0, 1, 5], vent: [0, 1], so: [0], monitor: [0, 1] };
   function tarjeta(p, x) {
-    const si = E.lista[E.cat] === p.id;
-    return `<article class="prod${si ? " si" : ""}${x.length ? " no" : ""}"><div class="arte">${dibujo(E.cat, p)}</div>
+    const si = E.lista[E.cat] === p.id, f = FICHA[E.cat](p);
+    return `<article class="prod${si ? " si" : ""}${x.length ? " no" : ""}">${foto(E.cat, p)}
       <div class="cuerpo"><h3>${esc(p.n)}</h3>${p.uso ? `<p class="uso">${esc(p.uso)}</p>` : ""}
-      <dl>${FICHA[E.cat](p).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+      <dl>${CORTO[E.cat].filter(i => f[i]).map(i => `<div><dt>${f[i][0]}</dt><dd>${esc(f[i][1])}</dd></div>`).join("")}</dl></div>
+      <div class="acc">${costo(p)}<button class="sel" id="s-${p.id}" data-a="${si ? "quitar" : "elegir"}" data-c="${E.cat}" data-id="${p.id}" aria-label="${si ? "Quitar" : "Elegir"} ${esc(p.n)}">${si ? "Quitar" : "+ Elegir"}</button></div>
       ${x.length ? `<ul class="avisos">${x.map(a => `<li class="n-error"><b>${NIVEL.error}</b> ${esc(a.texto)}</li>`).join("")}</ul>` : ""}
-      <details class="dt"><summary>Ver en tiendas</summary>${tiendas(p)}</details></div>
-      <div class="acc">${costo(p)}<button class="sel" id="s-${p.id}" data-a="${si ? "quitar" : "elegir"}" data-c="${E.cat}" data-id="${p.id}" aria-label="${si ? "Quitar" : "Elegir"} ${esc(p.n)}">${si ? "Quitar" : "+ Elegir"}</button>
-      <label class="cmp"><input type="checkbox" id="c-${p.id}" data-cmp="${p.id}"${E.comp.includes(p.id) ? " checked" : ""}${E.comp.length >= 3 && !E.comp.includes(p.id) ? " disabled" : ""}> Comparar</label></div></article>`;
+      <details class="dt"><summary>Ficha completa y tiendas</summary><dl>${f.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>${tiendas(p)}
+      <label class="cmp"><input type="checkbox" id="c-${p.id}" data-cmp="${p.id}"${E.comp.includes(p.id) ? " checked" : ""}${E.comp.length >= 3 && !E.comp.includes(p.id) ? " disabled" : ""}> Comparar con otra</label></details></article>`;
   }
   function filaPanel(c) {
     const p = E.lista[c.id] && M.pieza(c.id, E.lista[c.id]);
-    return `<li class="${p ? "si" : ""}${c.id === E.cat ? " act" : ""}">${icono(c.id)}<div><small>${c.nombre}</small>${p ? `<b>${esc(p.n)}</b>` : omitible(c) ? "<b>Sin tarjeta gráfica</b>" : ""}</div>
+    return `<li class="${p ? "si" : ""}">${p ? foto(c.id, p) : icono(c.id)}<div><small>${c.nombre}</small>${p ? `<b>${esc(p.n)}</b>` : omitible(c) ? "<b>Sin tarjeta gráfica</b>" : ""}</div>
       ${p ? `<button class="lk" data-a="cat" data-c="${c.id}" id="v-${c.id}" aria-label="Cambiar ${c.nombre}">Cambiar</button><button class="x" data-a="quitar" data-c="${c.id}" id="x-${c.id}" aria-label="Quitar ${esc(p.n)}">×</button>` : `<button class="mas" data-a="cat" data-c="${c.id}" id="v-${c.id}">+ Elegir<span class="sr"> ${c.nombre}</span></button>`}</li>`;
   }
   function panelHTML() {
     const r = M.revisar(E.lista), c = M.consumo(M.abrir(E.lista));
-    return `<div class="ph"><h2>Mi lista</h2><span>${listas()} de ${BASE.length} piezas</span></div>
-      <ul class="pl">${BASE.map(filaPanel).join("")}</ul>
-      <details class="ext"${EXTRA.some(x => E.lista[x.id]) || !BASE.find(x => x.id === E.cat) ? " open" : ""}><summary>Opcionales</summary><ul class="pl">${EXTRA.map(filaPanel).join("")}</ul></details>
+    return `<div class="ph"><h2 id="h-cat" tabindex="-1">Mi PC</h2><span>${listas()} de ${BASE.length} piezas</span></div>
+      ${elegidas().length ? "" : '<p class="toca">Toquen una parte del PC o escojan aquí por dónde empezar.</p>'}<ul class="pl">${BASE.map(filaPanel).join("")}</ul>
+      <details class="ext"${EXTRA.some(x => E.lista[x.id]) ? " open" : ""}><summary>Opcionales</summary><ul class="pl">${EXTRA.map(filaPanel).join("")}</ul></details>
       <div class="pf">${avisosHTML(r)}${medidas()}${c.total ? `<p class="mini">Consumo máximo estimado: ${c.total} W. Fuente sugerida: desde ${c.sugerida} W.</p>` : ""}
       <a class="btn btn-primary" href="#lista">Ver lista y tiendas</a>${elegidas().length ? '<button class="lk" data-a="vaciar" id="vaciar">Empezar de cero</button>' : ""}</div>`;
   }
@@ -266,9 +264,9 @@
     return `<section class="ar-sec"><div class="ar-wrap"><h1>Mi lista</h1>
       <p class="intro">Cada botón abre la búsqueda de ese modelo en la tienda. Anoten el precio que encuentren y se suma abajo.</p>
       ${faltan.length ? `<p class="falta">Faltan: ${faltan.map(c => `<button class="lk" data-a="cat" data-c="${c.id}" data-ir="1">${c.nombre}</button>`).join(", ")}.</p>` : ""}
-      <div class="panelito">${avisosHTML(M.revisar(E.lista))}${medidas()}</div>
+      <div class="dosc"><div class="hueco" data-m="lista"></div><div class="panelito">${avisosHTML(M.revisar(E.lista))}${medidas()}</div></div>
       <div class="compra">${el.map(c => { const p = M.pieza(c.id, E.lista[c.id]), pr = E.precios[p.id] || {};
-        return `<article>${icono(c.id)}<div class="nm"><small>${c.nombre}</small><h3>${esc(p.n)}</h3><button class="lk" data-a="cat" data-c="${c.id}" data-ir="1" aria-label="Cambiar ${c.nombre}">Cambiar</button> <button class="lk" data-a="quitar" data-c="${c.id}" id="q-${c.id}" aria-label="Quitar ${esc(p.n)}">Quitar</button></div>
+        return `<article>${foto(c.id, p)}<div class="nm"><small>${c.nombre}</small><h3>${esc(p.n)}</h3><button class="lk" data-a="cat" data-c="${c.id}" data-ir="1" aria-label="Cambiar ${c.nombre}">Cambiar</button> <button class="lk" data-a="quitar" data-c="${c.id}" id="q-${c.id}" aria-label="Quitar ${esc(p.n)}">Quitar</button></div>
           <div class="td">${tiendas(p)}</div>
           ${p.incluido || p.oficial ? '<div class="pr"></div>' : `<div class="pr"><label for="pr-${p.id}">Precio que encontré</label><span>$<input id="pr-${p.id}" data-p="${p.id}" inputmode="decimal" autocomplete="off" placeholder="0.00" value="${esc(pr.v || "")}"></span><label class="sr" for="ti-${p.id}">Tienda</label><select id="ti-${p.id}" data-t="${p.id}"><option value="">Tienda</option>${[...D.tiendas.map(t => t.nombre), "Otra"].map(t => `<option${pr.t === t ? " selected" : ""}>${t}</option>`).join("")}</select></div>`}</article>`; }).join("")}</div>
       <div class="suma" id="suma">${sumaHTML()}</div>
@@ -292,21 +290,63 @@
     d.showModal();
   }
 
+  const arriba = () => { const l = $("#lateral"); if (l) l.scrollTop = 0; if (window.scrollY > 90) subir(0); };
   const subir = y => window.scrollTo({ top: y, behavior: "instant" });
+
+  /* ---------- Escena 3D. Un solo lienzo que cambia de sitio según la pantalla ---------- */
+  const DEMO = { cpu: "r79800x3d", placa: "b850tomahawk", ram: "veng32d5", gpu: "rtx5080", ssd: "sn71002t", caja: "montechxr", disipador: "lf360", fuente: "rm850e" };
+  /* Posición de cada pieza en img/pc.webp, en porcentaje. Sirve si no hay 3D. */
+  const PUNTOS = { cpu: [50.5, 28], placa: [54, 63], ram: [60, 35], gpu: [33, 52], ssd: [47, 41], caja: [66, 14], disipador: [40, 30], fuente: [31, 75] };
+  const COLORES = [["#4D8DFF", "Azul"], ["#FF7A1A", "Naranja"], ["#A855F7", "Morado"], ["#22D3A6", "Verde"], ["#FFFFFF", "Blanco"], ["", "Apagadas"]];
+  const escena = document.createElement("div"); escena.id = "escena";
+  escena.innerHTML = `<div class="poster"><img src="img/pc.webp" width="1200" height="900" alt=""></div><div class="lz"></div><div class="est3" id="est3"></div>
+    <div class="her"><button data-a="giro" id="h-giro">Girar</button><button data-a="abrir3" id="h-abrir">Separar</button><button data-a="vidrio" id="h-vidrio">Vidrio</button><span class="luces" role="group" aria-label="Color de las luces">${COLORES.map(([c, n]) => `<button data-a="luz" data-v="${c}" aria-label="Luces: ${n}" title="${n}" style="--c:${c || "#26364f"}"></button>`).join("")}</span></div>`;
+  let pc = null, sin3d = false, modo = "";
+  function pines() { /* alternativa sin WebGL: la imagen con botones encima */
+    let d = escena.querySelector(".planos"); if (!d) { d = document.createElement("div"); d.className = "planos"; escena.querySelector(".poster").append(d); }
+    d.innerHTML = Object.entries(PUNTOS).map(([c, [x, y]]) => `<button class="pin${E.lista[c] ? " si" : ""}" style="left:${x}%;top:${y}%" data-a="cat" data-c="${c}" aria-label="${cat(c).nombre}"><i>${icono(c)}</i></button>`).join("");
+  }
+  import("./pc3d.js").then(m => {
+    pc = m.crear(escena.querySelector(".lz"), { rotulos: true, girar: true, rueda: "ctrl", iconos: Object.fromEntries(D.categorias.map(c => [c.id, icono(c.id)])), alTocar: tocar3, alFallar: caer });
+    if (/[?&]prueba3d/.test(location.search)) window.pc3d = pc;
+    modo = ""; situar(); escena.classList.add("lista");
+  }).catch(caer);
+  function caer() { sin3d = true; pc = null; escena.classList.remove("lista"); escena.classList.add("sin3d"); pines(); }
+  function tocar3(c) { abrirCat(c); if (vista !== "armar") ir("armar"); else pintar("h-cat"); }
+  function situar() {
+    const h = $(".hueco"); if (!h) { escena.remove(); return; }
+    const m = h.dataset.m, nuevo = m !== modo; if (escena.parentNode !== h) h.append(escena);
+    escena.dataset.m = m; if (sin3d) pines();
+    const l = m === "perfil" ? E.sug.lista : m === "inicio" && !elegidas().length ? DEMO : E.lista, r = M.revisar(l), malas = new Set(r.filter(x => x.nivel === "error").flatMap(x => x.cats).filter(c => l[c])), w = M.consumo(M.abrir(l)).total;
+    $("#est3").innerHTML = m === "inicio" ? "" : `<span class="${malas.size ? "mal" : "bien"}">${malas.size ? "Hay piezas que no encajan" : Object.keys(l).length > 1 ? "Todo encaja" : "Listo para empezar"}</span>${w ? `<span>${w} W</span>` : ""}`;
+    if (pc) {
+      pc.fantasmas(m !== "perfil"); pc.montar(l); pc.resaltar(null); for (const c of malas) pc.resaltar(c, "#FF5A4F");
+      if (nuevo) { pc.rueda(m === "armar"); pc.rotulos(m === "armar" || m === "inicio"); E.giro = m !== "armar"; E.abierto = false; pc.separar(false); }
+      pc.enfocar(m === "armar" ? E.cat : null); pc.girar(E.giro && !(m === "armar" && E.cat)); pc.vidrio(m !== "armar" || E.vidrio); pc.luces(E.color || null);
+    }
+    modo = m; botones();
+  }
+  function botones() {
+    const p = (id, v) => $("#" + id) && $("#" + id).setAttribute("aria-pressed", String(!!v)); if (!escena.isConnected) return;
+    p("h-giro", E.giro); p("h-abrir", E.abierto); p("h-vidrio", modo !== "armar" || E.vidrio); escena.querySelectorAll(".luces button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === E.color)));
+  }
 
   /* ---------- Dibujar y navegar ---------- */
   const VISTAS = { inicio: vInicio, perfil: vPerfil, armar: vArmar, lista: vLista };
-  let vista = "inicio";
+  let vista = "inicio", puesta = "";
   function pintar(foco) {
-    const a = document.activeElement, id = foco || (a && a.id), pasos = $(".pasos"), sx = pasos ? pasos.scrollLeft : null;
-    $("#vista").innerHTML = VISTAS[vista]();
+    const a = document.activeElement, id = foco || (a && a.id);
+    if (vista !== "armar" || puesta !== "armar") { escena.remove(); $("#vista").innerHTML = VISTAS[vista](); }
+    document.body.dataset.v = vista;
+    if (vista === "armar") {
+      const q = $(".pasos"), l = $("#lateral"), y = l.scrollTop, misma = l.dataset.c === String(E.cat); q.innerHTML = pasosHTML(); l.innerHTML = lateralHTML(); l.scrollTop = misma ? y : 0; l.dataset.c = E.cat;
+      const act = q.querySelector("[aria-current]"); if (act && !misma) q.scrollTo({ left: act.offsetLeft - q.clientWidth / 2 + act.offsetWidth / 2, behavior: puesta === "armar" ? "smooth" : "instant" });
+    }
+    puesta = vista;
     const n = elegidas().length;
     $("#cuenta").textContent = n;
     document.querySelectorAll(".ar-top nav a").forEach(x => x.getAttribute("href") === "#" + vista ? x.setAttribute("aria-current", "page") : x.removeAttribute("aria-current"));
-    const mal = M.revisar(E.lista).some(x => x.nivel === "error");
-    $("#barra").innerHTML = vista === "armar" ? `<div class="barra${mal ? " mal" : ""}"><span><b>${listas()} de ${BASE.length} piezas</b><small>${mal ? "Hay piezas que no encajan" : n > 1 ? "Todo encaja" : "Empiecen por el procesador"}</small></span><a class="btn btn-primary" href="#lista">Ver lista</a></div>` : "";
-    const p2 = $(".pasos");
-    if (p2) { if (sx !== null) p2.scrollLeft = sx; const act = p2.querySelector("[aria-current]"); if (act.offsetLeft < p2.scrollLeft || act.offsetLeft + act.offsetWidth > p2.scrollLeft + p2.clientWidth) p2.scrollLeft = act.offsetLeft - 40; }
+    situar();
     if (id) { const e = document.getElementById(id); if (e && e !== document.activeElement) e.focus({ preventScroll: true }); }
     guardar();
   }
@@ -317,7 +357,7 @@
       for (const x of h.split("-").slice(1)) for (const c of D.categorias) if (M.pieza(c.id, x)) l[c.id] = x;
       if (Object.keys(l).length) { const prev = respaldo(); E.lista = l; avisar("Lista compartida cargada.", prev); }
       history.replaceState(null, "", "#lista"); vista = "lista";
-    } else vista = VISTAS[h] ? h : "inicio";
+    } else { const v = VISTAS[h] ? h : "inicio"; if (v !== vista) E.giro = v !== "armar"; vista = v; }
     pintar(); subir(0);
   }
   function ir(v) { if (vista === v && location.hash === "#" + v) { pintar(); subir(0); } else location.hash = v; }
@@ -338,18 +378,23 @@
   }
   function cargar(l, v) { const prev = respaldo(); E.lista = { ...l }; E.sinGpu = !l.gpu; E.comp = []; avisar("Lista cargada.", prev); ir(v); }
   function abrirCat(id) { if (E.cat !== id) { E.cat = id; E.busca = ""; E.comp = []; E.fab = false; } }
+  document.addEventListener("error", ev => { const i = ev.target; if (i.matches && i.matches("img.foto")) { const t = document.createElement("span"); t.className = "foto"; t.innerHTML = dibujo(i.dataset.c, M.pieza(i.dataset.c, i.dataset.id)); i.replaceWith(t); } }, true);
+  document.addEventListener("toggle", ev => { if (ev.target.matches && ev.target.isConnected) { if (ev.target.matches(".guia")) E.guia = ev.target.open; if (ev.target.matches(".fgrupos")) E.fab = ev.target.open; } }, true);
 
   document.addEventListener("click", ev => {
     const b = ev.target.closest("[data-a]"); if (!b) return;
     const d = b.dataset;
     const ac = {
-      cat() { abrirCat(d.c); if (vista !== "armar") { if (b.tagName !== "A") ir("armar"); } else { pintar(b.id); const g = $(".pasos"); if (g.getBoundingClientRect().top < 0 || b.closest(".panel")) subir(g.offsetTop - 8); } },
+      cat() { abrirCat(d.c); if (vista !== "armar") ir("armar"); else { pintar("h-cat"); arriba(); } },
+      todo() { E.cat = null; pintar("h-cat"); arriba(); },
+      giro() { E.giro = !E.giro; if (pc) { pc.girar(E.giro); } botones(); },
+      abrir3() { E.abierto = !E.abierto; if (pc) { if (E.abierto && E.cat) { E.cat = null; pintar(); } pc.separar(E.abierto); } botones(); },
+      vidrio() { E.vidrio = !E.vidrio; if (pc) pc.vidrio(E.vidrio); botones(); },
+      luz() { E.color = d.v; if (pc) pc.luces(d.v || null); botones(); },
       elegir() {
         if ($("#dialogo").open) $("#dialogo").close();
-        E.lista[d.c] = d.id; if (d.c === "gpu") E.sinGpu = false;
-        const i = BASE.findIndex(c => c.id === d.c), sig = i < 0 ? null : [...BASE.slice(i + 1), ...BASE].find(c => !E.lista[c.id] && !omitible(c));
-        avisar(M.corto(M.pieza(d.c, d.id).n) + " agregado.");
-        if (sig) { abrirCat(sig.id); pintar("p-" + sig.id); subir($(".pasos").offsetTop - 8); } else pintar("s-" + d.id);
+        E.lista[d.c] = d.id; if (d.c === "gpu") E.sinGpu = false; E.guia = false; if (E.abierto) { E.abierto = false; if (pc) pc.separar(false); }
+        avisar(M.corto(M.pieza(d.c, d.id).n) + " agregado."); pintar("sig"); arriba();
       },
       quitar() { const prev = respaldo(); delete E.lista[d.c]; avisar("Pieza quitada.", prev); pintar(); },
       singpu() { E.sinGpu = !E.sinGpu; const prev = respaldo(); if (E.sinGpu && E.lista.gpu) { delete E.lista.gpu; avisar("Tarjeta gráfica quitada.", prev); } pintar(); },
@@ -358,8 +403,8 @@
       nocomp() { E.comp = []; pintar("busca"); },
       comparar, cerrar() { $("#dialogo").close(); },
       pre() { cargar(M.sugerir({ ...PRE[d.i].p, tam: "libre", wifi: "si", marca: d.m }).lista, "lista"); },
-      usar() { cargar(E.sug.lista, d.v); },
-      vaciar() { const prev = respaldo(); E.lista = {}; E.sinGpu = false; E.cat = "cpu"; avisar("Lista vacía.", prev); pintar(); },
+      usar() { E.cat = null; cargar(E.sug.lista, d.v); },
+      vaciar() { const prev = respaldo(); E.lista = {}; E.sinGpu = false; E.cat = null; avisar("Lista vacía.", prev); pintar(); },
       deshacer() { if (atras) { E.lista = atras.lista; E.sinGpu = atras.sinGpu; atras = null; $("#aviso").innerHTML = ""; pintar(); } },
       copiar() { copiar(textoLista(), "Lista copiada."); },
       compartir() { copiar(location.href.split("#")[0] + "#pc-" + elegidas().map(c => E.lista[c.id]).join("-"), "Enlace copiado."); },
@@ -395,5 +440,6 @@
     if (t.dataset.p) { (E.precios[t.dataset.p] = E.precios[t.dataset.p] || {}).v = t.value; $("#suma").innerHTML = sumaHTML(); guardar(); }
   });
   window.addEventListener("hashchange", ruta);
+  if (document.fonts && document.fonts.load) document.fonts.load("600 20px Outfit").catch(() => {});
   ruta();
 })();
