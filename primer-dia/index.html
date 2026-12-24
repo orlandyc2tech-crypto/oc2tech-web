@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Primer día: revisen su equipo nuevo | OC²Tech</title>
+<meta name="description" content="Marquen lo que estrenaron y reciban su lista de revisión, con pruebas de Hz, pantalla, teclado y altavoces, y la fecha límite para devolver.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+<link rel="stylesheet" href="primer-dia.css">
+<link rel="canonical" href="https://oc2techhub.com/primer-dia/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OC²Tech">
+<meta property="og:locale" content="es_US">
+<meta property="og:url" content="https://oc2techhub.com/primer-dia/">
+<meta property="og:title" content="Primer día: revisen su equipo nuevo | OC²Tech">
+<meta property="og:description" content="La lista de lo que conviene revisar en una PC, un monitor, una tele, una consola o un teléfono recién estrenados.">
+<meta property="og:image" content="https://oc2techhub.com/primer-dia/tarjeta.webp">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Primer día",
+ "url": "https://oc2techhub.com/primer-dia/",
+ "description": "Lista personalizada para revisar un equipo recién estrenado, con pruebas en el navegador y la fecha límite para devolverlo.",
+ "image": "https://oc2techhub.com/primer-dia/tarjeta.webp",
+ "applicationCategory": "UtilitiesApplication",
+ "operatingSystem": "Cualquiera con navegador",
+ "browserRequirements": "Necesita JavaScript",
+ "inLanguage": "es",
+ "isAccessibleForFree": true,
+ "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+ "publisher": { "@type": "Organization", "@id": "https://oc2techhub.com/#organizacion", "name": "OC²Tech", "url": "https://oc2techhub.com/" }
+}
+</script>
+<link rel="icon" href="../img/perfil.webp">
+</head>
+<body>
+<header class="ar-top">
+  <div class="ar-wrap">
+    <a class="ar-marca" href="../index.html"><img src="../img/perfil.webp" width="40" height="40" alt=""><span>OC²Tech</span></a>
+    <nav aria-label="Primer día">
+      <a href="#lista">Mi lista</a>
+      <a href="#pruebas">Pruebas</a>
+      <a href="#fecha">Devolver</a>
+    </nav>
+    <nav class="ar-sitio" aria-label="OC²Tech">
+      <a href="../index.html#articulos">Artículos</a>
+      <a href="../index.html#herramientas">Herramientas</a>
+      <a href="../sobre.html">Sobre</a>
+    </nav>
+  </div>
+</header>
+<main id="vista" tabindex="-1">
+  <section class="banda">
+    <div class="ar-wrap">
+      <h1>¿Qué estrenaron?</h1>
+      <p>Marquen todo lo que abrieron. La lista sale abajo, solo con lo que les toca.</p>
+      <noscript><p>Esta herramienta necesita JavaScript activado.</p></noscript>
+      <form id="equipos" autocomplete="off"></form>
+    </div>
+  </section>
+
+  <section class="ar-sec" id="lista" aria-labelledby="h-lista">
+    <div class="ar-wrap">
+      <div class="cab"><h2 id="h-lista">Su lista</h2><p id="avance" class="avance" role="status"></p></div>
+      <div class="barra-av" id="barra-av" aria-hidden="true"><i></i></div>
+      <div id="items"></div>
+      <div class="botones" id="acciones"></div>
+    </div>
+  </section>
+
+  <section class="ar-sec alt" id="pruebas" aria-labelledby="h-pruebas">
+    <div class="ar-wrap">
+      <h2 id="h-pruebas">Pruebas en esta página</h2>
+      <p class="intro">Ábranla en el equipo que quieren probar. Nada sale de su navegador.</p>
+      <div class="pruebas">
+        <article class="prueba" id="p-hz">
+          <h3 tabindex="-1">¿A cuántos Hz trabaja su pantalla?</h3>
+          <p>Cuenta los cuadros que pasan en 2 segundos. El resultado es aproximado.</p>
+          <div id="hz-res" role="status"></div>
+          <div class="botones"><button class="btn btn-primary" id="hz-medir" type="button">Medir</button><button class="b2" id="hz-ver" type="button" hidden>Ver la diferencia con 60</button></div>
+          <div id="hz-demo" hidden><p><span>60 Hz</span></p><div class="pista"><i id="d60"></i></div><p><span id="d-n"></span></p><div class="pista"><i id="dn"></i></div></div>
+        </article>
+        <article class="prueba" id="p-pixeles">
+          <h3 tabindex="-1">Puntos muertos</h3>
+          <p>Cinco colores a pantalla completa: negro, blanco, rojo, verde y azul. El color cambia solo cuando tocan la pantalla o la barra espaciadora. Limpien antes el polvo.</p>
+          <div class="muestras" aria-hidden="true"><i style="background:#000"></i><i style="background:#fff"></i><i style="background:#f00"></i><i style="background:#0f0"></i><i style="background:#00f"></i></div>
+          <div id="px-res" role="status"></div>
+          <div class="botones"><button class="btn btn-primary" id="px-abrir" type="button">Empezar</button></div>
+        </article>
+        <article class="prueba ancha" id="p-teclado">
+          <h3 tabindex="-1">Teclado</h3>
+          <p>Toquen todas las teclas. Cada una se ilumina cuando responde. Las grises no cuentan: las usa el sistema o no están en todos los teclados.</p>
+          <p class="solo-movil nota">Esta prueba necesita un teclado físico. Abran oc2techhub.com/primer-dia en la laptop.</p>
+          <div id="teclas" class="teclas" role="img" aria-label="Dibujo del teclado"></div>
+          <div id="tc-res" role="status"></div>
+          <div class="botones"><button class="btn btn-primary" id="tc-abrir" type="button">Empezar</button><button class="b2" id="tc-cero" type="button" hidden>Borrar y repetir</button></div>
+        </article>
+        <article class="prueba ancha" id="p-sonido">
+          <h3 tabindex="-1">Altavoces</h3>
+          <p>Un tono suave de 1 segundo por cada lado. Empiecen con el volumen bajo, sobre todo si usan audífonos.</p>
+          <div class="lados"><button class="b2" type="button" data-lado="-1">Izquierdo</button><button class="b2" type="button" data-lado="1">Derecho</button></div>
+          <div id="so-res" role="status"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="ar-sec" id="fecha" aria-labelledby="h-fecha">
+    <div class="ar-wrap dos-col">
+      <div>
+        <h2 id="h-fecha">¿Hasta cuándo pueden devolverlo?</h2>
+        <form id="f-fecha" autocomplete="off"></form>
+      </div>
+      <div class="limite" id="limite" role="status"></div>
+    </div>
+  </section>
+
+  <section class="ar-sec alt" id="dudas" aria-labelledby="h-dudas">
+    <div class="ar-wrap faq">
+      <h2 id="h-dudas">Dudas</h2>
+      <details><summary>La prueba dice 60 Hz y la caja dice más. ¿Está dañado?</summary><p>Lo más probable es que no. Primero suban la frecuencia en el menú y repitan la medición. Si el número no aparece, cambien el cable o el puerto. El ahorro de batería y algunos navegadores también limitan la medida, sobre todo en teléfonos.</p></details>
+      <details><summary>Encontré un punto que no cambia. ¿Qué hago?</summary><p>Anoten en qué lugar está y tómenle una foto con la pantalla del color donde más se nota. Si están dentro del plazo, cambiarlo en la tienda suele ser más sencillo que usar la garantía, porque cada fabricante decide cuántos puntos acepta.</p></details>
+      <details><summary>¿Qué guarda esta página?</summary><p>Los equipos que marcaron, las casillas y los datos de la compra. Se quedan en este navegador y OC²Tech no puede verlos. “Borrar mis respuestas” los elimina. La clave de Windows nunca se pide.</p></details>
+      <details><summary>¿De dónde salen los datos?</summary><p>De las páginas oficiales de cada marca y de medios que lo midieron. Consultados el <span id="revisado"></span>.</p><ul id="fuentes"></ul></details>
+    </div>
+  </section>
+</main>
+<div id="pantalla" role="dialog" aria-modal="true" aria-label="Prueba de puntos muertos" tabindex="-1" hidden><p id="px-ayuda"></p><button type="button" id="px-salir">Salir</button></div>
+<div id="aviso" role="status" aria-live="polite"></div>
+<footer class="footer"><div class="ar-wrap"><p>© 2026 OC²Tech. Las marcas y los nombres de producto pertenecen a sus dueños.</p><p><a href="../sobre.html">Sobre OC²Tech</a> · <a href="mailto:admin@oc2techhub.com">Contacto</a> · <a href="../privacidad.html">Privacidad</a> · <a href="../correcciones.html">Correcciones</a></p></div></footer>
+<script src="datos.js"></script>
+<script src="motor.js"></script>
+<script src="primer-dia.js"></script>
+</body>
+</html>

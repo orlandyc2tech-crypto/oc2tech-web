@@ -1,0 +1,22 @@
+{
+  "id": "primer-dia",
+  "url": "primer-dia/",
+  "titulo": "Primer día",
+  "corto": "Qué revisar en lo que acaban de estrenar, con pruebas en la página.",
+  "largo": "Marquen si abrieron un monitor, una PC, una laptop, una tele, una consola o un teléfono. Sale una lista con la ruta de cada menú, cuatro pruebas y la fecha límite para devolver.",
+  "imagen": "primer-dia/tarjeta.webp",
+  "imagen640": "primer-dia/tarjeta-640.webp",
+  "guarda": "Los equipos que marcaron con su marca o modelo, las casillas de la lista y los datos de la compra: tienda, producto, día y fecha límite. El botón “Borrar mis respuestas” lo elimina.",
+  "claveLocalStorage": "oc2primerdia",
+  "grupo": "Protegerse y revisar",
+  "articulo": {
+    "url": "articulos/primer-dia-tecnologia.html",
+    "titulo": "Lo que estrenaron no viene ajustado para rendir: 7 revisiones para el primer día",
+    "corto": "El monitor a 60 Hz, la RAM sin su perfil, la tele con ahorro de energía y una clave de 48 dígitos sin guardar.",
+    "meta": "Hardware, 24 de diciembre de 2026",
+    "imagen": "img/articulos/primer-dia-tecnologia.webp",
+    "imagen640": "img/articulos/primer-dia-tecnologia-640.webp",
+    "video": ""
+  },
+  "actualizado": "2026-12-24"
+}
