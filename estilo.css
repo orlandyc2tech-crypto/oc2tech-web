@@ -439,3 +439,22 @@
   .autor img { width: 180px; height: 180px; border-radius: 50%; }
   .autor blockquote { margin: 0; font-size: 1.2rem; line-height: 1.5; }
   @media (min-width: 640px) { .autor { grid-template-columns: 180px 1fr; gap: 32px; align-items: center; } }
+
+  /* Portada: el artículo más reciente va antes de las herramientas */
+  .reciente { padding-bottom: 0; }
+  .reciente h2 { margin-bottom: 20px; }
+  @media (max-width: 719px) {
+    .reciente { padding-top: 32px; }
+    .compactas { gap: 0; }
+    .compactas .card { display: grid; grid-template-columns: 116px 1fr; gap: 0 14px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); }
+    .compactas .card img { margin: 0; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
+    .compactas .card h3 { margin: 0 0 4px; font-size: 1.1rem; }
+    .compactas .card p { font-size: 0.9rem; line-height: 1.4; }
+    .compactas .card .more, .compactas .largo { display: none; }
+  }
+  @media (min-width: 720px) { .compactas .corto { display: none; } }
+  @media (max-width: 480px) {
+    .topbar nav { gap: 0 6px; font-size: 0.82rem; }
+    .topbar.inicio nav { flex-basis: 100%; }
+  }
+  @media (max-width: 345px) { .topbar nav { flex-wrap: wrap; justify-content: flex-start; gap: 0 14px; } }

@@ -35,6 +35,8 @@ button.btn-primary { border: 0; }
 .ar-top .ar-sitio { margin-left: auto; }
 @media (max-width: 760px) { .ar-top .ar-sitio { order: -1; gap: 10px; } .ar-marca { order: -2; } }
 @media (max-width: 480px) { .ar-top nav:not(.ar-sitio) { width: 100%; justify-content: space-between; } .ar-top nav { gap: 0; } .ar-top nav a { padding-inline: 2px; font-size: .86rem; white-space: nowrap; } }
+@media (max-width: 480px) { .ar-top .ar-wrap { column-gap: 8px; } .ar-marca { gap: 6px; font-size: 1.1rem; } .ar-marca img { width: 28px; height: 28px; } .ar-top .ar-sitio { gap: 6px; } .ar-top .ar-sitio a { padding-inline: 2px; font-size: .84rem; } }
+@media (max-width: 345px) { .ar-marca span { display: none; } .ar-top nav a { padding-inline: 0; font-size: .78rem; } }
 
 .ar-hero { background: radial-gradient(ellipse at 68% 45%, #0F4085 0%, #06264F 42%, #00142D 78%); color: var(--hd-fg); overflow: hidden; }
 .ar-hero .ar-wrap { display: grid; gap: 8px 24px; align-items: center; padding-block: 28px 12px; }

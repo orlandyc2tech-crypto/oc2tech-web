@@ -16,6 +16,8 @@ h3 { margin: 0; font-weight: 600; line-height: 1.25; }
 .ac-top nav { display: flex; gap: 4px; }
 .ac-top nav a { display: flex; align-items: center; min-height: 44px; padding: 6px 10px; color: var(--hd-muted); text-decoration: none; font-weight: 500; }
 .ac-top nav a:hover { color: var(--hd-fg); }
+@media (max-width: 480px) { .ac-top .ac-wrap { column-gap: 8px; } .ac-marca { gap: 6px; font-size: 1.1rem; } .ac-marca img { width: 28px; height: 28px; } .ac-top nav { gap: 6px; } .ac-top nav a { padding-inline: 2px; font-size: .84rem; } }
+@media (max-width: 345px) { .ac-marca span { display: none; } }
 
 /* El taller siempre es oscuro: es la mesa de trabajo donde está el PC abierto */
 .taller { --silk: #EAF1FB; --muted: #A9BCD6; --line: #24487F; --focus: #7FB0FF; --carta: #0A2C5A; --ok: #46C98B; --mal: #FF6B5E; --cau: #FFC24D; --duda: #9DB2CE;

@@ -77,7 +77,7 @@
 
 <header class="topbar inicio">
   <div class="wrap">
-    <nav aria-label="Principal"><a href="#articulos">Artículos</a><a href="#herramientas">Herramientas</a><a href="#por-dentro">Por dentro</a><a href="https://www.youtube.com/@oc2tech-z7y" target="_blank" rel="noopener noreferrer">YouTube</a></nav>
+    <nav aria-label="Principal"><a href="#articulos">Artículos</a><a href="#herramientas">Herramientas</a><a href="#por-dentro">Por dentro</a><a href="https://www.youtube.com/@oc2tech-z7y" target="_blank" rel="noopener noreferrer">YouTube</a><a href="sobre.html">Sobre</a></nav>
   </div>
 </header>
 
@@ -101,16 +101,33 @@
 </header>
 
 <main id="inicio">
+  <section class="section reciente" aria-labelledby="h-rec">
+    <div class="wrap">
+      <h2 id="h-rec">Lo más reciente</h2>
+      <div class="cards">
+        <a class="card destacada" href="articulos/rastreo-chips-nvidia.html">
+          <img src="img/articulos/rastreo-chips-nvidia-640.webp" srcset="img/articulos/rastreo-chips-nvidia-640.webp 640w, img/articulos/rastreo-chips-nvidia.webp 1280w" sizes="(min-width: 720px) 560px, calc(100vw - 44px)" width="1280" height="720" alt="">
+          <div>
+          <p class="meta">Hardware, 24 de diciembre de 2026</p>
+          <h3>El Congreso quiere saber dónde está cada chip de IA. El apagado remoto es otra pelea</h3>
+          <p>Nvidia exigirá verificar la ubicación de GPU alquiladas fuera de Estados Unidos y el Departamento de Comercio prepara una norma más dura. Las GeForce quedan fuera de la ley aprobada.</p>
+          <p class="more">Leer el artículo</p></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="herramientas" aria-labelledby="h-herr">
     <div class="wrap">
       <h2 id="h-herr">Herramientas</h2>
       <p class="intro">Para decidir una compra con sus propios datos.</p>
-      <div class="cards">
+      <div class="cards compactas">
         <a class="card" href="televisores/">
           <img src="img/herramientas/televisores-640.webp" srcset="img/herramientas/televisores-640.webp 640w, img/herramientas/televisores.webp 1280w" sizes="(min-width: 720px) 480px, calc(100vw - 44px)" width="1280" height="720" loading="lazy" alt="">
           <div>
             <h3>Qué televisor les conviene</h3>
-            <p>Armen su sala en 3D, vean el tamaño real de la pantalla a su distancia y reciban modelos con razones, puntos débiles y enlaces a varias tiendas.</p>
+            <p class="corto">Su sala en 3D y el tamaño de pantalla que le va.</p>
+            <p class="largo">Armen su sala en 3D, vean el tamaño real de la pantalla a su distancia y reciban modelos con razones, puntos débiles y enlaces a varias tiendas.</p>
             <p class="more">Abrir la herramienta</p>
           </div>
         </a>
@@ -118,7 +135,8 @@
           <img src="img/herramientas/actualizar-640.webp" srcset="img/herramientas/actualizar-640.webp 640w, img/herramientas/actualizar.webp 1280w" sizes="(min-width: 720px) 480px, calc(100vw - 44px)" width="1280" height="720" loading="lazy" alt="">
           <div>
             <h3>¿Qué actualizo primero?</h3>
-            <p>Digan qué PC tienen y cuánto pueden gastar, y vean en 3D qué pieza conviene cambiar primero, o si es mejor no gastar.</p>
+            <p class="corto">Qué pieza cambiar en su PC, o si es mejor no gastar.</p>
+            <p class="largo">Digan qué PC tienen y cuánto pueden gastar, y vean en 3D qué pieza conviene cambiar primero, o si es mejor no gastar.</p>
             <p class="more">Abrir la herramienta</p>
           </div>
         </a>
@@ -126,7 +144,8 @@
           <img src="img/herramientas/telefonos-640.webp" srcset="img/herramientas/telefonos-640.webp 640w, img/herramientas/telefonos.webp 1280w" sizes="(min-width: 720px) 480px, calc(100vw - 44px)" width="1280" height="720" loading="lazy" alt="">
           <div>
             <h3>Qué smartphone les conviene</h3>
-            <p>Toquen la cámara, la batería o la pantalla de un teléfono en 3D, elijan lo que necesitan y reciban modelos con razones, puntos débiles y enlaces a varias tiendas.</p>
+            <p class="corto">Modelos según lo que necesitan, con sus puntos débiles.</p>
+            <p class="largo">Toquen la cámara, la batería o la pantalla de un teléfono en 3D, elijan lo que necesitan y reciban modelos con razones, puntos débiles y enlaces a varias tiendas.</p>
             <p class="more">Abrir la herramienta</p>
           </div>
         </a>
@@ -134,7 +153,8 @@
           <img src="img/herramientas/armador-640.webp" srcset="img/herramientas/armador-640.webp 640w, img/herramientas/armador.webp 1280w" sizes="(min-width: 720px) 480px, calc(100vw - 44px)" width="1280" height="720" loading="lazy" alt="">
           <div>
             <h3>Armador de PC en 3D</h3>
-            <p>Toquen cada pieza, vean si encaja con las demás y reciban un total aproximado con enlaces a seis tiendas.</p>
+            <p class="corto">Piezas que encajan y un total aproximado.</p>
+            <p class="largo">Toquen cada pieza, vean si encaja con las demás y reciban un total aproximado con enlaces a seis tiendas.</p>
             <p class="more">Abrir la herramienta</p>
           </div>
         </a>
@@ -163,8 +183,8 @@
         <button type="button" data-filtro="software" aria-pressed="false">Software</button>
       </div>
       <div class="cards">
-        <a class="card destacada" data-tema="hardware" href="articulos/rastreo-chips-nvidia.html">
-          <img src="img/articulos/rastreo-chips-nvidia-640.webp" srcset="img/articulos/rastreo-chips-nvidia-640.webp 640w, img/articulos/rastreo-chips-nvidia.webp 1280w" sizes="(min-width: 720px) 560px, calc(100vw - 44px)" width="1280" height="720" alt="">
+        <a class="card" data-tema="hardware" href="articulos/rastreo-chips-nvidia.html">
+          <img src="img/articulos/rastreo-chips-nvidia-640.webp" srcset="img/articulos/rastreo-chips-nvidia-640.webp 640w, img/articulos/rastreo-chips-nvidia.webp 1280w" sizes="(min-width: 720px) 480px, calc(100vw - 44px)" width="1280" height="720" loading="lazy" alt="">
           <div>
           <p class="meta">Hardware, 24 de diciembre de 2026</p>
           <h3>El Congreso quiere saber dónde está cada chip de IA. El apagado remoto es otra pelea</h3>
