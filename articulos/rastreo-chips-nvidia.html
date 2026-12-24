@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El Congreso quiere saber dónde está cada chip de IA. El apagado remoto es otra pelea | OC²Tech</title>
+<meta name="description" content="La ley que espera la decisión de Trump pide comprobar que los chips no se desvíen y evita exigir un botón de apagado. El Departamento de Comercio sí lo quiere.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="El Congreso quiere saber dónde está cada chip de IA. El apagado remoto es otra pelea">
+<meta property="og:description" content="La ley que espera la decisión de Trump pide comprobar que los chips no se desvíen y evita exigir un botón de apagado. El Departamento de Comercio sí lo quiere.">
+<link rel="icon" href="../img/perfil.webp">
+</head>
+<body>
+
+<main class="article">
+  <div class="wrap">
+    <a class="back" href="../index.html#articulos">Volver a los artículos</a>
+    <p class="meta">Hardware, 24 de diciembre de 2026. Por OC²Tech</p>
+    <h1>El Congreso quiere saber dónde está cada chip de IA. El apagado remoto es otra pelea</h1>
+    <p class="standfirst">La ley que espera la decisión de Trump pide comprobar que los chips no se desvíen y evita exigir un botón de apagado. El Departamento de Comercio sí lo quiere.</p>
+
+    <p>El presidente Donald Trump tiene hasta el 1 de enero para firmar o vetar la ley S. 6088, que obligaría a asegurar los chips de inteligencia artificial exportados con un mecanismo capaz de demostrar que no terminaron en un destino prohibido. La Cámara de Representantes la aprobó <a href="https://www.nbcnews.com/business/economy/house-passes-ai-chip-export-limits-trump-nvidia-rcna615847">por 331 votos a 0</a>. Si el presidente no actúa, entra en vigor sin su firma, según <a href="https://whtc.com/2026/12/23/explainer-after-nvidia-scandal-trump-must-sign-veto-or-ignore-ai-chip-export-restrictions/">Reuters</a>.</p>
+    <p>El texto separa dos ideas que suelen mezclarse: localizar un chip y apagarlo. Solo pide la primera.</p>
+
+    <h2>Qué dice la ley</h2>
+    <p>Entre los mecanismos que acepta están las auditorías presenciales, las declaraciones de las empresas y la verificación de ubicación por ping contra un servidor de confianza. También aclara que nada en esa sección debe leerse como una orden de imponer funciones que limiten el producto, como un botón de apagado o un bloqueo geográfico. Así figura en el <a href="https://www.govinfo.gov/content/pkg/BILLS-119s6088es/xhtml/BILLS-119s6088es.html">texto aprobado por el Senado</a>.</p>
+    <p>Nada cambia de un día para otro. Comercio tendría 270 días para proponer las reglas del rastreo y un año para ponerlas en marcha.</p>
+
+    <h2>Cómo un ping mide distancia</h2>
+    <p>Un ping mide cuánto tarda un mensaje en ir y volver. La luz recorre unos 200 kilómetros por milisegundo dentro de la fibra óptica, así que cada milisegundo de respuesta equivale, como máximo, a 100 kilómetros de separación.</p>
+    <p>Ese límite juega en un solo sentido. Un retraso se puede añadir, pero no quitar. Una respuesta de 1 milisegundo a un servidor en Singapur descarta que el equipo esté en Shanghái, a unos 3,800 kilómetros: desde allí el mínimo sería de 38 milisegundos. Una respuesta lenta, en cambio, no prueba nada. Puede ser una mala conexión.</p>
+    <p>OC²Tech hizo la prueba el 23 de diciembre desde una PC en Miami, con 10 pings a cada uno de 3 centros de datos de Amazon. Ninguna media bajó del mínimo físico.</p>
+
+    <figure class="chart">
+      <figcaption>Ping desde Miami: el mínimo físico y lo que se midió</figcaption>
+      <p class="place">Virginia, 1,500 km</p>
+      <div class="bar"><span>Mínimo</span><span><i style="width:6.1%"></i></span><b>15 ms</b></div>
+      <div class="bar"><span>Medido</span><span class="real"><i style="width:12.2%"></i></span><b>30 ms</b></div>
+      <p class="place">São Paulo, 6,600 km</p>
+      <div class="bar"><span>Mínimo</span><span><i style="width:26.8%"></i></span><b>66 ms</b></div>
+      <div class="bar"><span>Medido</span><span class="real"><i style="width:52.8%"></i></span><b>130 ms</b></div>
+      <p class="place">Singapur, 17,000 km</p>
+      <div class="bar"><span>Mínimo</span><span><i style="width:69.1%"></i></span><b>170 ms</b></div>
+      <div class="bar"><span>Medido</span><span class="real"><i style="width:100%"></i></span><b>246 ms</b></div>
+      <p class="note">Media de 10 pings por destino, 23 de diciembre de 2026. Distancias aproximadas en línea recta. El mínimo es un cálculo propio con la velocidad de la luz en fibra.</p>
+    </figure>
+
+    <h2>Nvidia ya se adelantó</h2>
+    <p>El 30 de noviembre, la empresa anunció que exigirá su herramienta Fleet Intelligence a los proveedores de nube especializados en IA, conocidos como neoclouds, que operan fuera de Estados Unidos. Permite verificar la identidad y la ubicación de los equipos, y cubre más de 100,000 GPU de centros de datos, según <a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Expanded-National-Security-and-Export-Controls-Compliance-Programs/default.aspx">su comunicado</a>.</p>
+    <p>El método tiene un antecedente. En diciembre de 2025, Reuters informó que Nvidia había desarrollado un software que estima la ubicación con los tiempos de comunicación entre los equipos del cliente y sus servidores, como recogió <a href="https://www.tomshardware.com/pc-components/gpus/nvidia-develops-software-based-tracking-for-ai-gpus-to-quash-smuggling-concerns-solution-devised-to-prevent-shipments-to-nations-with-export-controls-in-place">Tom's Hardware</a>. Su precisión sería parecida a la de la geolocalización común por internet.</p>
+    <p>Queda un hueco. Saber dónde está una GPU no dice quién la usa, porque su potencia se alquila a distancia.</p>
+
+    <h2>El apagado llega por otra vía</h2>
+    <p>El secretario de Comercio, Howard Lutnick, dijo el 17 de diciembre en el Senado que prepara una norma para que el software de los chips incluya algo equivalente a un GPS y los deje inservibles si llegan a China. Calculó que se vería durante el mes siguiente, según <a href="https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china/">TechCrunch</a>.</p>
+    <p>Nvidia rechaza esa idea desde agosto de 2025. En <a href="https://blogs.nvidia.com/blog/no-backdoors-no-kill-switches-no-spyware">su blog</a> sostuvo que sus GPU no tienen puertas traseras ni botones de apagado, y que incluirlos sería un regalo para los hackers.</p>
+
+    <h2>¿Y la GeForce de su PC?</h2>
+    <p>Fuera, con el texto actual. La ley excluye los productos que no se diseñan ni se venden para centros de datos, aunque sus cifras superen los límites técnicos. Una RTX 5090 mueve 1,792 GB/s de memoria y uno de esos límites está en 1,400. Lo que la deja fuera es el uso al que está destinada.</p>
+
+    <h2>Qué se sabe y qué falta</h2>
+    <dl class="rows">
+      <div class="row"><dt>Confirmado</dt><dd>El contenido de la ley, la exigencia de Nvidia a las nubes de fuera de Estados Unidos y las declaraciones de Lutnick.</dd></div>
+      <div class="row"><dt>Inferencia</dt><dd>Un error de red podría inutilizar un equipo legal si el apagado dependiera solo del ping. Es una conclusión propia: la norma de Comercio no tiene texto conocido.</dd></div>
+      <div class="row"><dt>Por resolver</dt><dd>La decisión de Trump, el contenido de la norma de Comercio y el método exacto con que Fleet Intelligence calcula la ubicación.</dd></div>
+    </dl>
+
+    <h2>El tema en video</h2>
+    <p>El canal lo explica en 12 minutos, con la prueba del ping en pantalla.</p>
+    <a class="btn btn-primary" href="https://www.youtube.com/watch?v=U5cXAsuVs5Q" target="_blank" rel="noopener noreferrer">Ver el video en YouTube</a>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>© 2026 OC²Tech</p>
+  </div>
+</footer>
+
+</body>
+</html>
