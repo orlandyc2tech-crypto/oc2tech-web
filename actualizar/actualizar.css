@@ -26,7 +26,7 @@ h3 { margin: 0; font-weight: 600; line-height: 1.25; }
 .banco > * { min-width: 0; }
 .escena { position: relative; }
 #escena { position: relative; aspect-ratio: 620 / 600; max-height: 62svh; width: 100%; }
-#escena canvas { display: block; border-radius: 14px; }
+#escena canvas { display: block; }
 .leyenda { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; margin: 10px 0 0; padding: 0; list-style: none; font-size: .92rem; color: var(--muted); }
 .leyenda li::before, .punto { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 8px; border-radius: 50%; background: var(--n); }
 .n-mal { --n: var(--mal); } .n-regular { --n: var(--cau); } .n-bien { --n: var(--ok); } .n-duda { --n: var(--duda); }
@@ -48,6 +48,25 @@ h3 { margin: 0; font-weight: 600; line-height: 1.25; }
 .dibujo[data-mod="1"] .ram-si:nth-of-type(4) .m3 { visibility: visible; }
 .dibujo[data-gpu="no"] [data-c="gpu"] > * { opacity: .28; }
 .dibujo [data-c="disipador"] .aire { opacity: .96; }
+
+/* PC en 3D. Los rótulos (.pc3d, .pin) siguen los del armador */
+[hidden] { display: none !important; }
+.e3 { display: flex; flex-direction: column; width: 100%; height: 100%; }
+.e3-pc, .e3-plano { position: relative; flex: 1; min-height: 0; }
+.e3-plano, .e3.plano > :not(.e3-plano) { display: none; } .e3.plano .e3-plano { display: block; }
+.pc3d { position: absolute; inset: 0; } .pc3d canvas { width: 100%; height: 100%; mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent); mask-composite: intersect; }
+.pc3d-lin { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } .pc3d-lin path { fill: none; stroke: #86A9DD; stroke-width: 1.2; opacity: .55; }
+.pc3d-rot { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.pin { position: absolute; left: 0; top: 0; padding: 4px; border: 0; background: none; color: #EAF1FB; pointer-events: auto; }
+.pin i { display: grid; place-items: center; width: 36px; height: 36px; border: 2.5px solid var(--ok); border-radius: 50%; background: rgba(0, 20, 45, .88); }
+.pin.est i { border-color: var(--est); } .pin.sobre i, .pin:hover i { background: #1B4C93; } .pin span, #pin-vent { display: none; } .pin .ico { width: 21px; height: 21px; } .pin .ac { fill: currentColor; stroke: none; }
+.pc3d .pin.act { visibility: hidden; }
+.e3-que { --n: var(--line); position: absolute; top: 8px; left: 50%; z-index: 1; max-width: 94%; margin: 0; padding: 6px 16px; transform: translateX(-50%); border: 1.5px solid var(--n); border-radius: 18px; background: rgba(0, 20, 45, .86); font-size: .95rem; font-weight: 600; line-height: 1.3; text-align: center; width: max-content; pointer-events: none; }
+.n-nueva { --n: var(--accent); }
+.e3-her { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.e3-her button { min-height: 44px; padding: 6px 14px; border: 1.5px solid var(--line); border-radius: 8px; background: rgba(0, 20, 45, .45); font-weight: 500; }
+.e3-her button:hover { border-color: #7FB0FF; } .e3-her [aria-pressed="true"] { border-color: #EAF1FB; background: #EAF1FB; color: #0A1F44; }
+.e3-modo { display: flex; } .e3-modo button:first-child { border-radius: 8px 0 0 8px; } .e3-modo button:last-child { margin-left: -1.5px; border-radius: 0 8px 8px 0; }
 
 /* Selector de tipo y opciones */
 .seg { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -157,8 +176,8 @@ button.btn-primary, .btn-primary { border: 0; }
 @media (min-width: 720px) { .duo, .piezas, .gratis { grid-template-columns: 1fr 1fr; gap: 14px 36px; } .piezas { row-gap: 0; } .compra li { grid-template-columns: minmax(0, 1fr) auto; } .compra .tiendas, .compra .mio { grid-column: 1 / -1; } }
 @media (min-width: 960px) {
   .banco { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 28px; align-items: stretch; }
-  .escena { position: sticky; top: 12px; align-self: start; }
+  .escena { position: sticky; top: 12px; align-self: start; } #escena { max-height: 56svh; min-height: 440px; }
   .vd { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 48px; }
 }
-@media (max-width: 959px) { #escena { max-height: 46svh; } }
+@media (max-width: 959px) { #escena { max-height: 58svh; } .e3-her button { padding-inline: 10px; font-size: .95rem; } .leyenda { gap: 2px 12px; font-size: .84rem; } .leyenda li::before { margin-right: 5px; } }
 @media (prefers-reduced-motion: reduce) { .pz.n-mal .borde { animation: none; } .via i, .pz .borde { transition: none; } }

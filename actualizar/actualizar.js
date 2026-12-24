@@ -118,10 +118,10 @@
     escena.actualizar(D, R);
   }
   /* Escena dibujada. La versión 3D ofrece los mismos métodos. */
-  function crearDibujo() {
+  function crearDibujo(sitio) {
     let tipo = "";
     return { actualizar(D, R) {
-      const t = lap() ? "laptop" : "torre", c = $("escena");
+      const t = lap() ? "laptop" : "torre", c = sitio || $("escena");
       if (t !== tipo) { c.innerHTML = window.DIBUJO[t](); tipo = t; }
       const s = c.firstElementChild; s.dataset.mod = R.mod; s.dataset.gpu = D.E.tieneGpu ? "si" : "no";
       c.querySelectorAll(".pz").forEach(g => {
