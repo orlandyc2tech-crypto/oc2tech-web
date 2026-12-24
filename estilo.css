@@ -404,3 +404,38 @@
     .topbar nav { flex-basis: 100%; justify-content: space-between; gap: 0 8px; font-size: 0.9rem; white-space: nowrap; }
   }
   @media (max-width: 719px) { .cards .destacada > div { margin-top: 14px; } .cards .destacada img { margin: 0; } }
+
+  .oculto { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* Portada compacta: el nombre solo aparece en el banner */
+  .topbar.inicio .wrap { justify-content: flex-end; }
+  .masthead { padding-bottom: clamp(32px, 4vw, 52px); }
+  .identity { align-items: center; }
+  .identity .lead { margin: 14px 0 0; }
+  .masthead .actions { margin-top: 22px; }
+  @media (min-width: 720px) {
+    .banner img { max-height: min(50svh, 560px); object-position: 50% 42%; }
+    .identity .lead { max-width: 40ch; }
+  }
+
+  /* Calculadoras en Herramientas */
+  .sub { margin: 48px 0 16px; font-family: var(--display); font-weight: 600; font-size: 1.3rem; line-height: 1.3; }
+  .calcs { display: grid; gap: 0 32px; margin: 0; padding: 0; list-style: none; }
+  .calcs a { display: block; height: 100%; padding: 16px 0; border-top: 1px solid var(--line); color: inherit; text-decoration: none; }
+  .calcs b { display: block; font-weight: 600; }
+  .calcs span { color: var(--muted); }
+  .calcs a:hover b { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  @media (min-width: 620px) { .calcs { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 960px) { .calcs { grid-template-columns: 1fr 1fr 1fr; } }
+
+  .footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; }
+  .footer nav { display: flex; flex-wrap: wrap; gap: 0 20px; }
+  .footer a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-underline-offset: 3px; }
+  .article .rows a, .article .meta a { text-underline-offset: 3px; }
+  .article .rows + p { margin-top: 24px; }
+
+  /* Sobre OC²Tech */
+  .autor { display: grid; gap: 24px; margin: 28px 0 8px; }
+  .autor img { width: 180px; height: 180px; border-radius: 50%; }
+  .autor blockquote { margin: 0; font-size: 1.2rem; line-height: 1.5; }
+  @media (min-width: 640px) { .autor { grid-template-columns: 180px 1fr; gap: 32px; align-items: center; } }

@@ -375,3 +375,14 @@ const BLOQUES = {
 };
 
 $$('[data-bloque]').forEach((c) => BLOQUES[c.dataset.bloque]?.(c));
+
+// Los bloques de arriba cambian de altura al activarse: se vuelve a la sección pedida en el enlace
+if (location.hash.length > 1) {
+  const destino = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  let tocado = false;
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((e) => addEventListener(e, () => { tocado = true; }, { once: true, passive: true }));
+  const ir = () => { if (!tocado) destino?.scrollIntoView({ behavior: 'instant' }); };
+  ir();
+  document.fonts?.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(ir)));
+  if (document.readyState !== 'complete') addEventListener('load', () => setTimeout(ir, 60), { once: true });
+}

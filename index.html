@@ -13,18 +13,75 @@
 <meta property="og:title" content="OC²Tech">
 <meta property="og:description" content="Canal de tecnología en YouTube: hardware, software, smartphones y gaming explicados con datos.">
 <meta property="og:image" content="https://oc2techhub.com/img/banner.webp">
+<link rel="canonical" href="https://oc2techhub.com/">
+<meta property="og:url" content="https://oc2techhub.com/">
+<meta property="og:site_name" content="OC²Tech">
+<meta property="og:locale" content="es_US">
+<meta property="og:image:width" content="1800">
+<meta property="og:image:height" content="764">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://oc2techhub.com/#organizacion",
+   "name": "OC²Tech",
+   "url": "https://oc2techhub.com/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://oc2techhub.com/img/perfil.webp",
+    "width": 480,
+    "height": 480
+   },
+   "sameAs": [
+    "https://www.youtube.com/@oc2tech-z7y",
+    "https://www.instagram.com/oc2tech/",
+    "https://www.tiktok.com/@oc2tech",
+    "https://www.facebook.com/share/1eHSFD3GzX/"
+   ],
+   "description": "Canal de tecnología en español: hardware, software, smartphones y gaming.",
+   "email": "admin@oc2techhub.com",
+   "founder": {
+    "@type": "Person",
+    "@id": "https://oc2techhub.com/sobre.html#orlandy",
+    "name": "Orlandy Concepción",
+    "url": "https://oc2techhub.com/sobre.html",
+    "image": "https://oc2techhub.com/img/perfil.webp",
+    "sameAs": [
+     "https://www.youtube.com/@oc2tech-z7y",
+     "https://www.instagram.com/oc2tech/",
+     "https://www.tiktok.com/@oc2tech",
+     "https://www.facebook.com/share/1eHSFD3GzX/"
+    ]
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://oc2techhub.com/#web",
+   "url": "https://oc2techhub.com/",
+   "name": "OC²Tech",
+   "inLanguage": "es",
+   "publisher": {
+    "@id": "https://oc2techhub.com/#organizacion"
+   }
+  }
+ ]
+}
+</script>
 <link rel="icon" href="img/perfil.webp">
 </head>
 <body>
 
-<header class="topbar">
+<header class="topbar inicio">
   <div class="wrap">
-    <a class="marca" href="#inicio">OC²Tech</a>
     <nav aria-label="Principal"><a href="#articulos">Artículos</a><a href="#herramientas">Herramientas</a><a href="#por-dentro">Por dentro</a><a href="https://www.youtube.com/@oc2tech-z7y" target="_blank" rel="noopener noreferrer">YouTube</a></nav>
   </div>
 </header>
 
 <header class="masthead">
+  <h1 class="oculto">OC²Tech: tecnología a lo cubano... y más</h1>
   <div class="banner">
     <img src="img/banner.webp" width="1800" height="764" alt="Banner de OC²Tech: tecnología a lo cubano... y más">
   </div>
@@ -32,13 +89,8 @@
   <div class="wrap">
     <div class="identity">
       <img class="avatar" src="img/perfil.webp" width="480" height="480" alt="Foto de perfil de OC²Tech">
-      <div class="ident-text">
-        <h1 class="wordmark" aria-label="OC²Tech">OC<sup>2</sup>Tech</h1>
-        <p class="tagline">Tecnología a lo cubano... y más</p>
-      </div>
+      <p class="lead">Hardware, software, smartphones y gaming, explicados con cifras y sin hype.</p>
     </div>
-
-    <p class="lead">Hardware, software, smartphones y gaming, explicados con cifras y sin hype.</p>
     <div class="actions">
       <a class="btn btn-primary" href="https://www.youtube.com/@oc2tech-z7y" target="_blank" rel="noopener noreferrer">Suscribirse en YouTube</a>
       <a class="btn btn-ghost" href="#articulos">Leer los artículos</a>
@@ -61,7 +113,32 @@
             <p class="more">Abrir la herramienta</p>
           </div>
         </a>
+        <a class="card destacada" href="actualizar/">
+          <img src="img/herramientas/actualizar-640.webp" srcset="img/herramientas/actualizar-640.webp 640w, img/herramientas/actualizar.webp 1280w" sizes="(min-width: 720px) 560px, calc(100vw - 44px)" width="1280" height="720" loading="lazy" alt="">
+          <div>
+            <h3>¿Qué actualizo primero?</h3>
+            <p>Digan qué PC tienen y cuánto pueden gastar, y vean en 3D qué pieza conviene cambiar primero, o si es mejor no gastar.</p>
+            <p class="more">Abrir la herramienta</p>
+          </div>
+        </a>
+        <a class="card destacada" href="telefonos/">
+          <img src="img/herramientas/telefonos-640.webp" srcset="img/herramientas/telefonos-640.webp 640w, img/herramientas/telefonos.webp 1280w" sizes="(min-width: 720px) 560px, calc(100vw - 44px)" width="1280" height="720" loading="lazy" alt="">
+          <div>
+            <h3>Qué smartphone les conviene</h3>
+            <p>Toquen la cámara, la batería o la pantalla de un teléfono en 3D, elijan lo que necesitan y reciban modelos con razones, puntos débiles y enlaces a varias tiendas.</p>
+            <p class="more">Abrir la herramienta</p>
+          </div>
+        </a>
       </div>
+      <h3 class="sub">Calculadoras y simuladores</h3>
+      <ul class="calcs">
+        <li><a href="articulos/armar-pc-ram.html#latencia"><b>Latencia de la RAM</b><span>Los nanosegundos reales según el CL y la velocidad.</span></a></li>
+        <li><a href="articulos/cables-usb-c.html#copia"><b>Cables USB-C</b><span>Cuánto tarda cada uno en copiar el mismo archivo.</span></a></li>
+        <li><a href="articulos/monitores-oled.html#lupa"><b>Lupa de paneles OLED</b><span>Cómo dibuja las letras cada tipo de panel.</span></a></li>
+        <li><a href="articulos/ps5-o-xbox.html#costo"><b>Costo de una consola</b><span>Precio más suscripción, entre 1 y 6 años.</span></a></li>
+        <li><a href="articulos/windows-11-diciembre.html#version"><b>Versión de Windows</b><span>Qué actualización les toca y qué hacer.</span></a></li>
+        <li><a href="articulos/rastreo-chips-nvidia.html#ping"><b>Globo del ping</b><span>Hasta dónde puede estar un equipo según su respuesta.</span></a></li>
+      </ul>
     </div>
   </section>
 
@@ -243,7 +320,7 @@
     </div>
   </section>
 
-  <section class="section section-alt" aria-labelledby="h-info">
+  <section class="section section-alt" id="etiquetas" aria-labelledby="h-info">
     <div class="wrap">
       <h2 id="h-info">Cómo se etiqueta la información</h2>
       <p class="intro">Lo confirmado y lo que no lo está nunca se mezclan. Cada dato se presenta con su categoría.</p>
@@ -280,6 +357,7 @@
 <footer class="footer">
   <div class="wrap">
     <p>© 2026 OC²Tech</p>
+    <nav aria-label="Pie de página"><a href="sobre.html">Sobre OC²Tech</a><a href="mailto:admin@oc2techhub.com">Contacto</a><a href="privacidad.html">Privacidad</a><a href="correcciones.html">Correcciones</a></nav>
   </div>
 </footer>
 
