@@ -188,7 +188,7 @@
     if (D.avisos.length) cuerpo += `<div class="bloque"><h2>Sobre este equipo</h2>${D.avisos.map(t => `<p class="por">${esc(t)}</p>`).join("")}</div>`;
     cuerpo += `<div class="bloque"><h2>Gratis, antes de gastar</h2><ul class="gratis">${D.gratis.map(g => `<li><h3>${esc(g.t)}</h3><p>${esc(g.d)}</p></li>`).join("")}</ul></div>`;
     cuerpo += `<div class="bloque"><h2>Pieza por pieza</h2><ul class="piezas">${Object.entries(D.estados).map(([c, e]) => `<li class="n-${e.nivel}"><h3><i class="punto"></i>${NOMBRE[c]}<span>${NIVEL[e.nivel]}</span></h3><p>${esc(e.t)}</p></li>`).join("")}</ul></div>
-      <div class="acc"><button type="button" class="b2" id="copiar">Copiar el diagnóstico</button><button type="button" class="b2" id="cero">Empezar de cero</button><a class="btn btn-primary" href="../armador/">Armar un PC nuevo</a></div>`;
+      <div class="acc"><button type="button" class="b2" id="copiar">Copiar el diagnóstico</button><button type="button" class="b2" id="cero">Empezar de cero</button><a class="b2" href="../index.html#herramientas">Ver otras herramientas</a></div>`;
     $("resultado").innerHTML = `<div class="ac-wrap">${aviso}<div class="vd">${cab}</div>${cuerpo}</div>`;
     const t = D.veredicto === "mejora" ? [titulo(o), `${corto(o)}, ${rango(o.costo)}`] : D.veredicto === "ahorrar" ? ["Mejor esperen", `Lo que conviene cuesta ${rango(L.costo)}`] : ["No compren nada", Object.values(D.estados).some(e => e.nivel === "mal") ? "Ninguna pieza suelta resuelve lo que le falta" : "El equipo ya cubre lo que piden"];
     $("barra").innerHTML = `<span>${esc(t[0])}<small>${esc(t[1])}</small></span><em>Ver</em>`;

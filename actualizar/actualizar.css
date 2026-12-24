@@ -100,6 +100,7 @@ h3 { margin: 0; font-weight: 600; line-height: 1.25; }
 .lista p { margin: 10px 0 2px; color: var(--muted); font-size: .92rem; font-weight: 600; }
 .sig { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: auto; padding-top: 6px; }
 .b2 { min-height: 44px; padding: 8px 16px; border: 1.5px solid var(--line); border-radius: 8px; background: transparent; color: var(--silk); font-weight: 600; }
+a.b2 { display: inline-flex; align-items: center; text-decoration: none; }
 .b2:hover { border-color: var(--focus); }
 button.btn-primary, .btn-primary { border: 0; }
 .dinero { display: grid; grid-template-columns: minmax(0, 1fr) 130px; gap: 16px; align-items: center; }
