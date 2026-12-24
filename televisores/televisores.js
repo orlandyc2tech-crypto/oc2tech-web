@@ -103,7 +103,7 @@
 
   /* ---------- Ficha, precio y tiendas ---------- */
   const pesosDe = (p, s) => { const [l, v, f] = p.tam[s]; return `<p class="precio">${v != null ? `<b>${M.usd(v)}</b> <small>visto el ${f}</small>${l != null && l > v ? `<small class="lst">${M.usd(l)} de lista</small>` : ""}` : `<b>${M.usd(l)}</b> <small>de lista</small>`}</p>`; };
-  const nits = p => p.nits ? `${p.aprox ? "Unos " : ""}${p.nits.toLocaleString("en-US")} nits (${p.fuente})` : "Sin medición publicada";
+  const nits = p => p.nits ? `${p.aprox ? "Unos " : ""}${p.nits.toLocaleString("en-US")} nits (${p.fuente})` : "Sin medición confirmada";
   const FICHA = (p, s) => [["Tipo de pantalla", M.paneles[p.panel].n], ["Brillo HDR medido", nits(p)], ["Entradas a 4K y 120 Hz", p.h21 == null ? "Por confirmar" : p.h21 || "Ninguna"], ["Máximo en 4K", p.hz ? p.hz + " Hz" : "Por confirmar"], ["Dolby Vision", p.dv ? "Sí" : "No"], ["Sistema", p.sis], ["Año", p.ano], ...(s ? [["Ancho aproximado", `${Math.round(M.anchoCm(s))} cm`]] : [["Tamaños en la lista", Object.keys(p.tam).join(", ") + '"']])];
   const dl = f => `<dl class="ficha">${f.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
   const NOTAS = [["negro", "Negro"], ["brillo", "Brillo"], ["refl", "Control de reflejos"], ["lat", "Visto de lado"], ["juego", "Juegos"], ["mov", "Movimiento"]];
@@ -127,7 +127,7 @@
   function pintarRes() {
     const f = document.activeElement && document.activeElement.id, s = ult = M.elegir(E.r);
     let h = `<h2 id="h-res" tabindex="-1">${s.total ? "Sus televisores" : "Ningún modelo cumple con todo"}</h2>`;
-    if (s.total) h += `<p class="resumen">${s.total === 1 ? "Un solo modelo de la lista cumple" : `${s.total} de ${D.televisores.length} modelos cumplen`} con lo que pidieron. Cambian solos cuando mueven algo en la sala.</p>${!E.modelo && E.r.tam === "auto" && s.picks[0].s < M.tamano(E.r) - 4 ? `<p class="nota">En la sala ven ${M.tamano(E.r)} pulgadas, el tamaño ideal para su distancia. Con su presupuesto y su uso, ${s.picks[0].s} con mejor pantalla resulta más equilibrado. Si prefieren tamaño, fíjenlo en <button class="lk" data-a="zona" data-z="tele" id="fijar">Pantalla</button>.</p>` : ""}`;
+    if (s.total) h += `<p class="resumen">${s.total === 1 ? "Un solo modelo de la lista cumple" : `${s.total} de ${D.televisores.length} modelos cumplen`} con lo que pidieron. Cambian solos cuando mueven algo en la sala.</p>${!E.modelo && E.r.tam === "auto" && s.picks[0].s < M.tamano(E.r) - 4 ? `<p class="nota">En la sala ven ${M.tamano(E.r)} pulgadas, el tamaño ideal para su distancia. ${M.hayEnZona(E.r) ? `Con su presupuesto y su uso, ${s.picks[0].s} con mejor pantalla resulta más equilibrado` : `Con sus condiciones, lo más cercano que vale la pena es de ${s.picks[0].s}`}. Si prefieren tamaño, fíjenlo en <button class="lk" data-a="zona" data-z="tele" id="fijar">Pantalla</button>.</p>` : ""}`;
     else h += `<div class="panelito">${s.cambios.length ? `<p>Alcanza con soltar una de estas condiciones:</p>${s.cambios.map((c, i) => `<button class="b2" data-a="soltar" data-i="${i}" id="soltar-${i}">${esc(c.t)} (${c.n === 1 ? "queda 1 modelo" : `quedan ${c.n} modelos`})</button>`).join("")}` : "<p>Hay que cambiar más de una respuesta. Abajo están los que menos se alejan.</p>"}</div>`;
     h += s.picks.map(pick).join("") + `<div class="actions">${s.picks.length > 1 ? '<button class="btn btn-primary" data-a="compres" id="compres">Compararlos lado a lado</button>' : ""}<button class="btn b2" data-a="compartir" id="compartir">Copiar enlace de mi sala</button><button class="btn b2" data-a="cero" id="cero">Empezar de cero</button></div>
       <p class="mini pie">Datos revisados el ${D.revisado}. Los precios no se actualizan solos y en estas fechas cambian a diario: confirmen modelo, tamaño y precio en la tienda. Las notas de las barras son una valoración propia.${D.tiendas.some(t => t.afiliado) ? " Algunos enlaces son de afiliado: OC²Tech puede recibir una comisión sin costo adicional para ustedes." : ""}</p>`;
@@ -137,7 +137,7 @@
   /* ---------- Todos los modelos ---------- */
   const desde = p => Math.min(...Object.keys(p.tam).map(s => M.cuesta(p, s)));
   const FILTRO = {
-    Pantalla: [Object.values(M.paneles).map(p => p.n), (p, v) => M.paneles[p.panel].n === v], Marca: [["LG", "Samsung", "Sony", "TCL", "Hisense", "Roku"], (p, v) => p.marca === v],
+    Pantalla: [Object.values(M.paneles).map(p => p.n), (p, v) => M.paneles[p.panel].n === v], Marca: [["LG", "Samsung", "Sony", "TCL", "Hisense", "Roku", "Vizio"], (p, v) => p.marca === v],
     Tamaño: [M.TAMANOS.map(t => t + '"'), (p, v) => Object.keys(p.tam).some(s => M.clase(+s) + '"' === v)], "Que tenga": [["Dolby Vision", "Pantalla que controla reflejos", "Cuatro entradas rápidas", "Modelo de 2026"], (p, v) => ({ D: p.dv, P: p.refl >= 3.9, C: p.h21 === 4, M: p.ano === 2026 })[v[0]], true]
   };
   const ORDEN = { precio: ["Menor precio de entrada", (a, b) => desde(a) - desde(b)], nits: ["Más brillo medido", (a, b) => (b.nits || 0) - (a.nits || 0)], negro: ["Mejor negro (nota propia)", (a, b) => b.negro - a.negro || desde(a) - desde(b)], refl: ["Menos reflejos (nota propia)", (a, b) => b.refl - a.refl], juego: ["Mejor para juegos (nota propia)", (a, b) => b.juego - a.juego || desde(a) - desde(b)] };

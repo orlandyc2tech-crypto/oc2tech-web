@@ -8,6 +8,8 @@
   /* Geometría: cuánto campo visual ocupa una pantalla de s pulgadas a d metros */
   const angulo = (s, d) => 2 * Math.atan(s * PULG * ANCHO / 2 / d) / RAD;
   const pulgadas = (g, d) => 2 * d * Math.tan(g * RAD / 2) / ANCHO / PULG;
+  /* Zona recomendada: de 28 a 42 grados de la vista */
+  const enZona = (s, d) => { const g = angulo(s, d); return g >= 28 && g <= 42; };
   const anchoCm = s => s * ANCHO * 2.54;
   const TAMANOS = [32, 43, 50, 55, 65, 75, 85, 100];
   const clase = s => s <= 32 ? 32 : s <= 43 ? 43 : s <= 50 ? 50 : s <= 55 ? 55 : s <= 65 ? 65 : s <= 77 ? 75 : s <= 85 ? 85 : 100;
@@ -69,13 +71,16 @@
   function mejores(c, r) {
     return T.map(p => Object.keys(p.tam).map(Number).filter(s => c.every(x => x.ok(p, s))).map(s => ({ p, s, v: total(p, s, r) })).sort((a, b) => b.v - a.v)[0]).filter(Boolean).sort((a, b) => b.v - a.v);
   }
+  /* ¿Hay algún televisor de tamaño recomendado que cumpla con todo lo pedido? */
+  const hayEnZona = r => { const c = condiciones(r); return T.some(p => Object.keys(p.tam).some(s => enZona(+s, r.d) && c.every(x => x.ok(p, +s)))); };
   function elegir(r) {
     const c = condiciones(r), si = mejores(c, r), res = { total: si.length, picks: [], cambios: [] };
     if (si.length) {
-      const a = si[0]; res.picks.push({ rol: "El que más se ajusta", ...a });
+      /* Con el tamaño en automático, la primera opción sale solo de la zona recomendada, si hay alguna */
+      const a = (r.tam === "auto" && mejores([...c, { ok: (p, s) => enZona(s, r.d) }], r)[0]) || si[0]; res.picks.push({ rol: "El que más se ajusta", ...a });
       /* Las alternativas no pueden quedar mucho más chicas que la primera opción */
       const digno = x => encaje(x.s, r) >= encaje(a.s, r) * .72, cerca = si.filter(digno);
-      const otra = cerca.find(x => x.p.panel !== a.p.panel && x.v > a.v * .78) || cerca.find(x => x.p.marca !== a.p.marca) || si[1];
+      const otra = cerca.find(x => x.p.panel !== a.p.panel && x.v > a.v * .78) || cerca.find(x => x.p.marca !== a.p.marca) || si.find(x => x.p !== a.p);
       if (otra) res.picks.push({ rol: otra.p.panel !== a.p.panel ? "Otra tecnología" : otra.p.marca !== a.p.marca ? "Otra marca" : "Segunda opción", ...otra });
       const usados = res.picks.map(x => x.p), min = Math.min(...res.picks.map(x => cuesta(x.p, x.s)));
       const todos = T.filter(p => !usados.includes(p)).flatMap(p => Object.keys(p.tam).map(s => ({ p, s: +s, v: total(p, +s, r) }))).filter(x => c.every(y => y.ok(x.p, x.s)) && digno(x)).sort((x, y) => y.v - x.v);
@@ -92,7 +97,7 @@
 
   function razones(p, s, r) {
     const z = [p.bien], g = Math.round(angulo(s, r.d));
-    z.push(`${s} pulgadas a ${metros(r.d)} llenan ${g}° de su vista. ${g < 28 ? "Queda por debajo de los 30° recomendados, pero es lo que cabe en sus condiciones." : g <= 42 ? "Está en la zona recomendada." : "Pasa de los 40° del cine: se siente muy grande."}`);
+    z.push(`${s} pulgadas a ${metros(r.d)} llenan ${g}° de su vista. ${angulo(s, r.d) < 28 ? "Queda por debajo de los 30° recomendados" + (hayEnZona(r) ? ": es más chico que lo ideal." : ", pero es lo que cabe en sus condiciones.") : enZona(s, r.d) ? "Está en la zona recomendada." : "Pasa de los 40° del cine: se siente muy grande."}`);
     if (r.luz === "oscura" && p.negro >= 4.8) z.push("A oscuras, el negro se apaga por completo.");
     if ((r.luz === "clara" || r.luz === "frente") && p.refl >= 4) z.push("Controla bien los reflejos, justo lo que pide un cuarto con ventana.");
     if (r.uso.includes("juegos") && p.h21 >= 2) z.push(`${p.h21} entradas para consola a 4K y 120 Hz${p.hz > 120 ? `, y hasta ${p.hz} Hz desde un PC compatible` : ""}.`);
@@ -105,10 +110,10 @@
     if (r.luz === "frente" && p.refl < 3) z.unshift("Con la ventana frente a la pantalla van a ver el reflejo. Hará falta una cortina.");
     else if (r.luz === "oscura" && p.negro < 2.6) z.unshift("A oscuras notarán el negro gris.");
     if (r.lado && p.lat < 2.7) z.push("Desde los lados pierde color y contraste.");
-    if (r.uso.includes("juegos") && p.h21 === 0) z.unshift("Las consolas actuales se quedan en 60 Hz: no tiene entradas HDMI 2.1.");
+    if (r.uso.includes("juegos") && p.h21 === 0) z.unshift("Las consolas actuales se quedan en 60 Hz en 4K.");
     if (r.uso.includes("noticias") && p.panel === "oled") z.push("Un logo fijo muchas horas al día puede dejar marca en un OLED. Alternen contenidos.");
     if (p.tam[s][1] == null) z.push("No encontramos un precio reciente: el que aparece es el de lista.");
     return [...new Set(z)];
   }
-  window.MOTOR = { angulo, pulgadas, anchoCm, clase, TAMANOS, meta, sugerido, tamano, lectura, EXTRAS, elegir, razones, peros, cuesta, usd, metros, pies, paneles: P, tele: id => T.find(p => p.id === id) };
+  window.MOTOR = { hayEnZona, angulo, pulgadas, anchoCm, clase, TAMANOS, meta, sugerido, tamano, lectura, EXTRAS, elegir, razones, peros, cuesta, usd, metros, pies, paneles: P, tele: id => T.find(p => p.id === id) };
 })();

@@ -25,7 +25,7 @@ window.TVS = {
   ],
   oficial: {
     LG: "https://www.lg.com/us/tvs", Samsung: "https://www.samsung.com/us/tvs/", Sony: "https://electronics.sony.com/tv-video/televisions/c/all-tvs",
-    TCL: "https://us.tcl.com/", Hisense: "https://www.hisense-usa.com/", Roku: "https://www.roku.com/products/roku-tv"
+    TCL: "https://us.tcl.com/", Hisense: "https://www.hisense-usa.com/", Roku: "https://www.roku.com/products/roku-tv", Vizio: "https://www.vizio.com/"
   },
   paneles: {
     oled: { n: "OLED", d: "Cada punto se enciende y se apaga solo. Negro completo, sin halos." },
@@ -117,7 +117,7 @@ window.TVS = {
       ojo: ["Refleja ventanas y lámparas, sobre todo en escenas oscuras.", "En su modo de juego deja estela en lo que se mueve rápido."] },
     { id: "qm6k", n: "TCL QM6K", marca: "TCL", ano: 2025, panel: "mini", nits: 695, fuente: "Tom's Guide", h21: 2, hz: 144, dv: true, sis: "Google TV",
       negro: 3.6, brillo: 2.9, refl: 2, lat: 2.2, juego: 3.3, mov: 3,
-      tam: { 55: [649.99, 417, "15 dic"], 65: [799.99, 547.99, "24 dic"], 75: [999.99, null, null], 85: [1499.99, null, null], 98: [2299.99, null, null] },
+      tam: { 55: [599.99, 497.99, "24 dic"], 65: [799.99, 547.99, "24 dic"], 75: [999.99, null, null], 85: [1499.99, null, null], 98: [2299.99, null, null] },
       bien: "Mini LED de 144 Hz de los más baratos.",
       ojo: ["Modelo de 2025, con menos brillo que los nuevos.", "Respuesta algo más lenta en juegos: 13.1 ms."] },
     { id: "u7sg", n: "Hisense U7SG", marca: "Hisense", ano: 2026, panel: "mini", nits: 2867, fuente: "Tom's Guide, 65 pulgadas", h21: 4, hz: 165, dv: true, sis: "Google TV",
@@ -127,7 +127,7 @@ window.TVS = {
       ojo: ["Los negros son flojos para su precio, según Tom's Guide.", "Las opciones de privacidad vienen activadas a favor de la marca: revísenlas al instalar."] },
     { id: "u6sf", n: "Hisense U6SF Pro", marca: "Hisense", ano: 2026, panel: "mini", nits: 1265, fuente: "Tom's Guide", h21: 2, hz: 144, dv: true, sis: "Fire TV",
       negro: 3.6, brillo: 3.7, refl: 4, lat: 2, juego: 3.7, mov: 2.5,
-      tam: { 55: [849.99, 549.99, "3 dic"], 65: [1099.99, 649.99, "24 dic"], 75: [1399.99, 749, "15 dic"], 85: [1999.99, 1099.99, "3 dic"], 100: [3499.99, 1999.99, "3 dic"] },
+      tam: { 55: [849.99, 599.99, "24 dic"], 65: [1099.99, 649.99, "24 dic"], 75: [1399.99, 749, "15 dic"], 85: [1999.99, 1099.99, "3 dic"], 100: [3499.99, 1999.99, "3 dic"] },
       bien: "Pantalla mate y Mini LED a precio de gama baja. Es el económico preferido de RTINGS.",
       ojo: ["Halos visibles en escenas oscuras.", "Fire TV muestra bastante publicidad y va lento.", "Deja estela en deportes y juegos rápidos."] },
     { id: "qn90h", n: "Samsung QN90H", marca: "Samsung", ano: 2026, panel: "mini", nits: null, fuente: "", h21: 4, hz: 144, dv: false, sis: "Tizen",
@@ -142,9 +142,15 @@ window.TVS = {
       ojo: ["Dice Mini LED, pero atenúa por pocas franjas: el negro mejora poco.", "60 Hz y ninguna entrada HDMI 2.1.", "Sin Dolby Vision."] },
     { id: "qd7", n: "Hisense QD7", marca: "Hisense", ano: 2025, panel: "mini", nits: 659, fuente: "Tom's Guide, 65 pulgadas", h21: 0, hz: 60, dv: true, sis: "Fire TV",
       negro: 3, brillo: 2.5, refl: 1.8, lat: 2.2, juego: 2.2, mov: 2.3,
-      tam: { 55: [499.99, null, null], 65: [599.99, null, null] },
+      tam: { 55: [499.99, 449.99, "24 dic"], 65: [599.99, 569.39, "24 dic"] },
       bien: "Colores bastante fieles y mejora bien los canales de baja calidad.",
       ojo: ["Se queda corto en cuartos con mucha luz.", "60 Hz en estos tamaños.", "Fire TV tardó unos 50 segundos en arrancar en la prueba de Tom's Guide."] },
+
+    { id: "vqm", n: "Vizio Mini LED Quantum 4K", marca: "Vizio", ano: 2026, panel: "mini", nits: 781, fuente: "Tom's Guide, 65 pulgadas", h21: 0, hz: 60, dv: true, sis: "Vizio OS", tiendas: ["walmart"],
+      negro: 2.8, brillo: 2.7, refl: 1.7, lat: 3, juego: 2.4, mov: 1.9,
+      tam: { 43: [null, 228, "24 dic"], 50: [null, 248, "24 dic"], 55: [null, 248, "24 dic"], 65: [398, 358, "24 dic"], 75: [null, 498, "24 dic"], 85: [null, 768, "24 dic"] },
+      bien: "Atenúa por zonas y tiene gama amplia de color por el precio de un LED sencillo. Es el recomendado de RTINGS por menos de $300.",
+      ojo: ["Vizio OS trae mucha publicidad, y configurarlo pide una cuenta de Walmart.", "Se ven halos en los subtítulos y borroso el movimiento rápido.", "Sonido débil, casi sin graves.", "Se vende en Walmart y Sam's Club, y algunos tamaños se agotan."] },
 
     /* ---------- LED sencillo ---------- */
     { id: "b32", n: "Sony Bravia 3 II", marca: "Sony", ano: 2026, panel: "led", nits: 520, fuente: "Tom's Guide, 65 pulgadas", h21: 4, hz: 120, dv: true, sis: "Google TV",
