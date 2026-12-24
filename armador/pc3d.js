@@ -25,7 +25,7 @@ const BASE = [.56, .17];
 export function crear(host, op = {}) {
   const calma = matchMedia("(prefers-reduced-motion: reduce)").matches, movil = matchMedia("(pointer: coarse)").matches;
   const R = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance", preserveDrawingBuffer: !!op.captura });
-  R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.16; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap; R.shadowMap.autoUpdate = false;
+  R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.36; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap; R.shadowMap.autoUpdate = false;
   let dpr = Math.min(devicePixelRatio || 1, movil ? 1.75 : 2); R.setPixelRatio(dpr);
   const raiz = document.createElement("div"); raiz.className = "pc3d"; raiz.append(R.domElement);
   R.domElement.setAttribute("role", "img"); R.domElement.setAttribute("aria-label", "PC en 3D. Las piezas se eligen con los botones que lo acompañan.");
@@ -158,7 +158,7 @@ export function crear(host, op = {}) {
     const util = foco ? .74 : .8, col = ancho && op.rotulos ? Math.min(214 / W * 2, .56) : 0, tan = Math.tan(cam.fov * Math.PI / 360), ax = tan * W / H * (foco ? .82 - col * .6 : 1 - col) , ay = tan * util;
     const dir = new T.Vector3(Math.sin(G.az) * Math.cos(G.el), Math.sin(G.el), Math.cos(G.az) * Math.cos(G.el)), der = new T.Vector3(Math.cos(G.az), 0, -Math.sin(G.az)), arr = new T.Vector3().crossVectors(dir, der); let d = 0;
     for (let i = 0; i < 8; i++) { const p = new T.Vector3((i & 1 ? .5 : -.5) * z.x, (i & 2 ? .5 : -.5) * z.y, (i & 4 ? .5 : -.5) * z.z), f = p.dot(dir); d = Math.max(d, f + Math.abs(p.dot(der)) / ax, f + Math.abs(p.dot(arr)) / ay); }
-    G.d = Math.max(d, foco ? 300 : 400); zoom = 1; if (!suave || !listo) { Object.assign(C, { az: G.az, el: G.el, d: G.d }); C.t.copy(G.t); listo = true; } sucio = 3;
+    G.d = Math.max(d * (foco && !b[foco] ? 1.75 : 1), foco ? 300 : 400); zoom = 1; if (!suave || !listo) { Object.assign(C, { az: G.az, el: G.el, d: G.d }); C.t.copy(G.t); listo = true; } sucio = 3;
   }
 
   /* ---------- Tocar, arrastrar y pasar por encima ---------- */
@@ -204,7 +204,7 @@ export function crear(host, op = {}) {
     } else {
       const l = CATS.filter(c => an[c]).map(c => ({ c, x: an[c][0], y: an[c][1], ax: an[c][0], ay: an[c][1] }));
       for (let k = 0; k < 14; k++) for (let i = 0; i < l.length; i++) for (let j = i + 1; j < l.length; j++) { let dx = l[j].x - l[i].x, dy = l[j].y - l[i].y, d = Math.hypot(dx, dy) || .1; if (d < 40) { if (d < .2) { dx = .1; dy = i % 2 ? .1 : -.1; } const m = (40 - d) / 2 / d; l[i].x -= dx * m; l[i].y -= dy * m; l[j].x += dx * m; l[j].y += dy * m; } }
-      for (const c of CATS) { const q = l.find(o => o.c === c), v = q && q.ax > 0 && q.ax < W && q.ay > 0 && q.ay < H && !(foco && foco !== c); pin[c].style.display = v ? "" : "none"; if (v) { const x = Math.max(20, Math.min(W - 20, q.x)), y = Math.max(20, Math.min(H - 20, q.y)); pin[c].style.transform = `translate(${x}px,${y}px) translate(-50%,-50%)`; linea[c].setAttribute("d", Math.hypot(x - q.ax, y - q.ay) > 14 ? `M${x} ${y}L${q.ax} ${q.ay}` : ""); } else linea[c].setAttribute("d", ""); linea[c].setAttribute("class", b[c] ? "si" : ""); }
+      for (const c of CATS) { const q = l.find(o => o.c === c), v = q && q.ax > 0 && q.ax < W && q.ay > 0 && q.ay < H && !(foco && foco !== c); pin[c].style.display = v ? "" : "none"; if (v) { const x = Math.max(20, Math.min(W - 20, q.x)), y = Math.max(58, Math.min(H - 20, q.y)); pin[c].style.transform = `translate(${x}px,${y}px) translate(-50%,-50%)`; linea[c].setAttribute("d", Math.hypot(x - q.ax, y - q.ay) > 14 ? `M${x} ${y}L${q.ax} ${q.ay}` : ""); } else linea[c].setAttribute("d", ""); linea[c].setAttribute("class", b[c] ? "si" : ""); }
     }
   }
 

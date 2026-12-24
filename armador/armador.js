@@ -296,7 +296,7 @@
   /* ---------- Escena 3D. Un solo lienzo que cambia de sitio según la pantalla ---------- */
   const DEMO = { cpu: "r79800x3d", placa: "b850tomahawk", ram: "veng32d5", gpu: "rtx5080", ssd: "sn71002t", caja: "montechxr", disipador: "lf360", fuente: "rm850e" };
   /* Posición de cada pieza en img/pc.webp, en porcentaje. Sirve si no hay 3D. */
-  const PUNTOS = { cpu: [50.5, 28], placa: [54, 63], ram: [60, 35], gpu: [33, 52], ssd: [47, 41], caja: [66, 14], disipador: [40, 30], fuente: [31, 75] };
+  const PUNTOS = { cpu: [47, 31], placa: [56, 59], ram: [58, 34], gpu: [35, 51], ssd: [48, 44], caja: [64, 15], disipador: [36, 27], fuente: [33, 71] };
   const COLORES = [["#4D8DFF", "Azul"], ["#FF7A1A", "Naranja"], ["#A855F7", "Morado"], ["#22D3A6", "Verde"], ["#FFFFFF", "Blanco"], ["", "Apagadas"]];
   const escena = document.createElement("div"); escena.id = "escena";
   escena.innerHTML = `<div class="poster"><img src="img/pc.webp" width="1200" height="900" alt=""></div><div class="lz"></div><div class="est3" id="est3"></div>
@@ -318,7 +318,7 @@
     const m = h.dataset.m, nuevo = m !== modo; if (escena.parentNode !== h) h.append(escena);
     escena.dataset.m = m; if (sin3d) pines();
     const l = m === "perfil" ? E.sug.lista : m === "inicio" && !elegidas().length ? DEMO : E.lista, r = M.revisar(l), malas = new Set(r.filter(x => x.nivel === "error").flatMap(x => x.cats).filter(c => l[c])), w = M.consumo(M.abrir(l)).total;
-    $("#est3").innerHTML = m === "inicio" ? "" : `<span class="${malas.size ? "mal" : "bien"}">${malas.size ? "Hay piezas que no encajan" : Object.keys(l).length > 1 ? "Todo encaja" : "Faltan piezas"}</span>${w ? `<span>${w} W</span>` : ""}`;
+    $("#est3").innerHTML = m === "inicio" ? "" : `<span class="${malas.size ? "mal" : Object.keys(l).length > 1 ? "bien" : "falta"}">${malas.size ? "Hay piezas que no encajan" : Object.keys(l).length > 1 ? "Todo encaja" : "Faltan piezas"}</span>${w ? `<span>${w} W</span>` : ""}`;
     if (pc) {
       pc.fantasmas(m !== "perfil"); pc.montar(l); pc.resaltar(null); for (const c of malas) pc.resaltar(c, "#FF5A4F");
       if (nuevo) { pc.rueda(m === "armar"); pc.rotulos(m === "armar" || m === "inicio"); E.giro = m !== "armar"; E.abierto = false; pc.separar(false); }

@@ -32,12 +32,13 @@ button.btn-primary { border: 0; }
 .ar-top nav a[aria-current] { border-color: var(--accent); }
 .ar-top nav b { min-width: 22px; padding: 0 6px; border-radius: 11px; background: var(--accent); color: var(--btn-fg); font-size: .85rem; text-align: center; }
 
-@media (max-width: 480px) { .ar-top nav { width: 100%; justify-content: space-between; } .ar-top nav a { padding-inline: 4px; font-size: .92rem; } }
+@media (max-width: 480px) { .ar-top nav { width: 100%; justify-content: space-between; } .ar-top nav { gap: 0; } .ar-top nav a { padding-inline: 2px; font-size: .86rem; white-space: nowrap; } }
 
 .ar-hero { background: radial-gradient(ellipse at 68% 45%, #0F4085 0%, #06264F 42%, #00142D 78%); color: var(--hd-fg); overflow: hidden; }
 .ar-hero .ar-wrap { display: grid; gap: 8px 24px; align-items: center; padding-block: 28px 12px; }
 .ar-hero p { max-width: 44ch; margin: 0; color: #C3D2E8; font-size: 1.12rem; }
 .ar-hero .hueco { height: min(100vw, 58svh); min-height: 330px; margin-inline: -20px; } .ar-hero #escena { background: none; } .ar-hero .pc3d canvas { mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent), linear-gradient(to bottom, transparent, #000 10%, #000 84%, transparent); mask-composite: intersect; }
+@media (max-width: 999px) { .ar-hero .ht { display: contents; } .ar-hero .ht > h1 { order: 1; margin: 0; } .ar-hero .hueco { order: 2; } .ar-hero .ht > * { order: 3; } .ar-hero .ar-wrap { padding-block: 18px 28px; } }
 @media (min-width: 1000px) { .ar-hero .ar-wrap { grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); padding-block: 0; } .ar-hero .hueco { height: min(calc(100svh - 64px), 760px); margin: 0; } }
 .hueco[data-m=perfil] { height: min(60svh, 460px); margin: 12px 0 20px; border-radius: 14px; overflow: hidden; }
 .dosc { display: grid; gap: 18px; margin: 18px 0; } .dosc .panelito { margin: 0; } .hueco[data-m=lista] { height: 320px; border-radius: 14px; overflow: hidden; }
@@ -109,9 +110,9 @@ form fieldset { min-width: 0; margin: 0 0 26px; padding: 0; border: 0; }
 .sin3d .her, .sin3d .lz { display: none; }
 .pc3d:not(.ancho) .pin.act { visibility: hidden; }
 .est3 { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; white-space: nowrap; font-size: .9rem; font-weight: 600; pointer-events: none; }
-.est3 span { padding: 4px 12px; border-radius: 16px; background: rgba(0, 20, 45, .8); } .est3 .bien { color: #5FE0A2; } .est3 .mal { background: #B3261E; color: #fff; }
+.est3 span { padding: 4px 12px; border-radius: 16px; background: rgba(0, 20, 45, .8); } .est3 .bien { color: #5FE0A2; } .est3 .falta { color: #FFB27A; } .est3 .mal { background: #B3261E; color: #fff; }
 .her { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 26px; background: rgba(0, 20, 45, .84); }
-.her > button { min-height: 40px; padding: 4px 14px; border: 0; border-radius: 20px; background: none; font-size: .92rem; font-weight: 600; } .her > button:hover { background: rgba(134, 169, 221, .22); } .her > [aria-pressed=true] { background: #EAF1FB; color: #00142D; }
+.her > button { min-height: 40px; padding: 4px 14px; border: 0; border-radius: 20px; background: none; font-size: .92rem; font-weight: 600; } .her > button:not([aria-pressed=true]):hover { background: rgba(134, 169, 221, .22); } .her > [aria-pressed=true] { background: #EAF1FB; color: #00142D; }
 .luces { display: flex; padding-inline: 6px 8px; } .luces button { width: 28px; height: 40px; padding: 0; border: 0; background: none; } .luces button::before { content: ""; display: block; width: 18px; height: 18px; margin: auto; border: 2px solid rgba(255, 255, 255, .35); border-radius: 50%; background: var(--c); } .luces [aria-pressed=true]::before { border-color: #fff; box-shadow: 0 0 0 2px #00142D, 0 0 0 4px #fff; }
 
 @media (max-width: 600px) { .her { bottom: 8px; gap: 2px; } .her > button { min-height: 38px; padding: 4px 10px; font-size: .88rem; } .luces { padding-inline: 2px; } .luces button { width: 24px; } }
