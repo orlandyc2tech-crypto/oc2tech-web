@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Por qué carga lento? Cargador, cable o equipo | OC²Tech</title>
+<meta name="description" content="Marquen su equipo, los vatios del cargador y el cable. La herramienta dice qué pieza frena la carga, cuánta potencia esperar y si hace falta comprar algo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+<link rel="stylesheet" href="carga.css">
+<link rel="canonical" href="https://oc2techhub.com/carga/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OC²Tech">
+<meta property="og:locale" content="es_US">
+<meta property="og:url" content="https://oc2techhub.com/carga/">
+<meta property="og:title" content="¿Por qué carga lento? | OC²Tech">
+<meta property="og:description" content="Cargador, cable y equipo forman una cadena, y manda el eslabón más débil. Vean cuál es el suyo.">
+<meta property="og:image" content="https://oc2techhub.com/carga/tarjeta.webp">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="¿Por qué carga lento? | OC²Tech">
+<meta name="twitter:description" content="Cargador, cable y equipo forman una cadena, y manda el eslabón más débil. Vean cuál es el suyo.">
+<meta name="twitter:image" content="https://oc2techhub.com/carga/tarjeta.webp">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "¿Por qué carga lento?",
+ "url": "https://oc2techhub.com/carga/",
+ "description": "Diagnóstico de la carga: dice si frena el cargador, el cable o el equipo, y cuánta potencia se puede esperar.",
+ "image": "https://oc2techhub.com/carga/tarjeta.webp",
+ "applicationCategory": "UtilitiesApplication",
+ "operatingSystem": "Cualquiera con navegador",
+ "browserRequirements": "Necesita JavaScript",
+ "inLanguage": "es",
+ "isAccessibleForFree": true,
+ "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+ "publisher": { "@type": "Organization", "@id": "https://oc2techhub.com/#organizacion", "name": "OC²Tech", "url": "https://oc2techhub.com/" }
+}
+</script>
+<link rel="icon" href="../img/perfil.webp">
+</head>
+<body>
+<header class="ar-top">
+  <div class="ar-wrap">
+    <a class="ar-marca" href="../index.html"><img src="../img/perfil.webp" width="40" height="40" alt=""><span>OC²Tech</span></a>
+    <nav aria-label="Carga lenta">
+      <a href="#cadena">Mi cadena</a>
+      <a href="#resultado">Resultado</a>
+      <a href="#dudas">Dudas</a>
+    </nav>
+    <nav class="ar-sitio" aria-label="OC²Tech">
+      <a href="../index.html#articulos">Artículos</a>
+      <a href="../index.html#herramientas">Herramientas</a>
+      <a href="../sobre.html">Sobre</a>
+    </nav>
+  </div>
+</header>
+<main id="vista" tabindex="-1">
+  <section class="banda" id="cadena">
+    <div class="ar-wrap">
+      <h1>¿Por qué carga lento?</h1>
+      <p>Cargador, cable y equipo forman una cadena. Manda el eslabón más débil.</p>
+      <noscript><p>Esta herramienta necesita JavaScript activado.</p></noscript>
+    </div>
+    <div class="ar-wrap taller">
+      <div class="escena">
+        <div class="marco3d" id="marco3d"><div id="plano"></div></div>
+        <div class="eslabones" id="eslabones"></div>
+        <button type="button" class="ver3d" id="ver3d" hidden></button>
+      </div>
+      <div class="mandos">
+        <div class="tabs" id="tabs" role="tablist" aria-label="Pasos"></div>
+        <div class="panel" id="panel" role="tabpanel" tabindex="-1"></div>
+      </div>
+    </div>
+  </section>
+  <section class="ar-sec" id="resultado" aria-labelledby="h-res"><div class="ar-wrap" id="res"></div></section>
+  <section class="ar-sec alt" id="dudas" aria-labelledby="h-dudas">
+    <div class="ar-wrap faq">
+      <h2 id="h-dudas">Dudas</h2>
+      <details><summary>¿Un cargador más potente daña el equipo?</summary><p>No. El equipo pide la potencia que necesita y el cargador se la da. Uno de 100 W carga unos audífonos sin problema. Lo que sí hay que evitar es un cargador dañado o que se calienta demasiado.</p></details>
+      <details><summary>¿Por qué un cable carga rápido y copia lento?</summary><p>Porque son dos cosas distintas. La carga usa los hilos de energía. Los datos rápidos necesitan otros hilos que muchos cables de carga no traen. El cable de 60 W de Apple, por ejemplo, copia a velocidad USB 2. <a href="../articulos/cables-usb-c.html">Aquí está la explicación completa, con el cable abierto en 3D.</a></p></details>
+      <details><summary>¿Por qué no dice cuántos minutos tarda?</summary><p>Porque la potencia cambia durante la carga: es alta al principio y baja al final. Solo aparece un tiempo cuando la marca lo publicó para ese modelo con ese cargador.</p></details>
+      <details><summary>¿Qué guarda esta página?</summary><p>El equipo, el cargador, el cable y lo que marcaron. Se queda en este navegador y OC²Tech no puede verlo. “Borrar mis respuestas” lo elimina.</p></details>
+      <details><summary>¿De dónde salen los datos?</summary><p>De las fichas de cada marca y, donde la marca no publica el dato, de mediciones de medios. Consultados el <span id="revisado"></span>.</p><ul id="fuentes"></ul></details>
+    </div>
+  </section>
+</main>
+<div id="aviso" role="status" aria-live="polite"></div>
+<footer class="footer"><div class="ar-wrap"><p>© 2026 OC²Tech. Las marcas y los nombres de producto pertenecen a sus dueños.</p><p><a href="../sobre.html">Sobre OC²Tech</a> · <a href="mailto:admin@oc2techhub.com">Contacto</a> · <a href="../privacidad.html">Privacidad</a> · <a href="../correcciones.html">Correcciones</a></p></div></footer>
+<script src="datos.js"></script>
+<script src="motor.js"></script>
+<script src="carga.js"></script>
+</body>
+</html>
