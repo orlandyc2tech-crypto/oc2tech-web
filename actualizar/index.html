@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Qué actualizo primero? | OC²Tech</title>
+<meta name="description" content="Digan qué PC tienen, para qué lo usan y cuánto pueden gastar. La herramienta señala la pieza que más les conviene cambiar, o les dice que no gasten.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+<link rel="stylesheet" href="actualizar.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="¿Qué actualizo primero? | OC²Tech">
+<meta property="og:description" content="La pieza que más les conviene cambiar en su PC, explicada y con enlaces a varias tiendas.">
+<link rel="icon" href="../img/perfil.webp">
+</head>
+<body>
+<header class="ac-top">
+  <div class="ac-wrap">
+    <a class="ac-marca" href="../"><img src="../img/perfil.webp" width="40" height="40" alt=""><span>OC²Tech</span></a>
+    <nav aria-label="Herramientas"><a href="../armador/">Armador de PC</a><a href="../telefonos/">Smartphones</a></nav>
+  </div>
+</header>
+<main>
+  <section class="taller" aria-labelledby="titulo">
+    <div class="ac-wrap">
+      <div class="cabeza">
+        <h1 id="titulo">¿Qué actualizo primero?</h1>
+        <p>Toquen cada pieza del PC y digan qué tienen. El diagnóstico cambia al instante.</p>
+      </div>
+      <div id="tipo" class="seg" role="radiogroup" aria-label="Tipo de equipo"></div>
+      <div class="banco">
+        <div class="escena">
+          <div id="escena"></div>
+          <ul class="leyenda" aria-label="Colores"><li class="n-mal">Frena el equipo</li><li class="n-regular">Se puede mejorar</li><li class="n-bien">Está bien</li></ul>
+        </div>
+        <div class="ficha">
+          <div id="pasos" class="pasos" role="tablist" aria-label="Partes del equipo"></div>
+          <div id="editor" role="tabpanel" tabindex="-1"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="resultado" class="resultado" aria-labelledby="h-res" tabindex="-1"></section>
+  <section class="metodo" aria-labelledby="h-met">
+    <div class="ac-wrap">
+      <h2 id="h-met">Cómo se calcula</h2>
+      <div id="metodo"></div>
+    </div>
+  </section>
+  <noscript><p class="ac-wrap">Esta herramienta necesita JavaScript activado.</p></noscript>
+</main>
+<a id="barra" href="#resultado"></a>
+<div id="aviso" role="status" aria-live="polite"></div>
+<footer class="footer"><div class="ac-wrap"><p>© 2026 OC²Tech. Las marcas y los nombres de producto pertenecen a sus dueños. OC²Tech no vende estas piezas.</p></div></footer>
+<script src="../armador/piezas.js"></script>
+<script src="datos.js"></script>
+<script src="motor.js"></script>
+<script src="dibujo.js"></script>
+<script src="actualizar.js"></script>
+</body>
+</html>
