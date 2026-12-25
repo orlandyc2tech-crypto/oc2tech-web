@@ -18,7 +18,7 @@ El grupo acordado para cada repaso semanal, desde el 2 de enero de 2027: 6 gráf
    - `m2: [5, 4, 3]` es la generación de cada ranura. `wifi: 0` si no trae. `flash: 1` solo si el fabricante lo anuncia.
    - Si `actualizar/datos.js` ya tiene ese procesador o gráfica, usar el mismo `id`.
 4. **Gráficas:** poner `[grosor, alto]` en la tabla `GR` de `modelos3d.js`.
-5. **Precio** en `precios.js`, como `[mínimo, máximo]`, y la fecha y la fuente en su comentario. Si el precio ya está en `actualizar/datos.js`, se cambia allí.
+5. **Precio** en `precios.js`, como `[mínimo, máximo]`, y la fecha y la fuente en su comentario. Si el precio ya está en `actualizar/datos.js`, se cambia allí. Después se anota en el historial, con su tienda: `node datos/historial.mjs faltan > /tmp/filas.csv`, se completan la tienda y de dónde se leyó, y `node datos/historial.mjs anotar /tmp/filas.csv`.
 6. **Fechas:** `revisado` en `piezas.js` y `FECHA` en `armador.js`.
 7. **Imagen y revisión:**
    ```

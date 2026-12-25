@@ -1,0 +1,2 @@
+# Si 2 tareas anotan precios a la vez, se conservan las filas de las 2
+datos/historial-precios.csv merge=union

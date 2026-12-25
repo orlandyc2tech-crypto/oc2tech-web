@@ -119,7 +119,7 @@ async function programas() {
   };
   const antes = opcion("antes");
   const motores = antes && existsSync(antes) ? ["comparar", antes] : ["guardar", path.join(os.tmpdir(), "foto-motores.json")];
-  await Promise.all([correr("Selectores", "datos/probar-motores.mjs", ...motores), correr("Índice del asistente", "asistente/crear-indice.js", "--revisar"), correr("Respuestas del asistente", "asistente/probar.js")]);
+  await Promise.all([correr("Selectores", "datos/probar-motores.mjs", ...motores), correr("Índice del asistente", "asistente/crear-indice.js", "--revisar"), correr("Respuestas del asistente", "asistente/probar.js"), correr("Historial de precios", "datos/historial.mjs", "revisar")]);
 }
 
 /* ---------- Pruebas con navegador ---------- */
