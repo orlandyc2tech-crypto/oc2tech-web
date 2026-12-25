@@ -42,7 +42,7 @@
   function pintarSala() {
     const s = pulg();
     etiquetas.tele.innerHTML = `<b>${s}"</b>`; etiquetas.sofa.innerHTML = `<b>${M.metros(E.r.d)}</b>`; etiquetas.ventana.textContent = "Luz"; etiquetas.uso.textContent = "Uso";
-    Object.entries(ETQ).forEach(([k, n]) => { etiquetas[k].setAttribute("aria-label", "Cambiar " + n.toLowerCase()); etiquetas[k].classList.toggle("on", E.zona === k); });
+    Object.entries(ETQ).forEach(([k, n]) => { etiquetas[k].setAttribute("aria-label", etiquetas[k].textContent + ", cambiar " + n.toLowerCase()); etiquetas[k].classList.toggle("on", E.zona === k); });
     if (sala) sala.poner({ d: E.r.d, s, lado: E.r.lado, luz: E.r.luz, que: E.que, panel: panel(), contorno: E.contorno });
     if (plano) { $("#cargando").hidden = true; let p = $("#plano"); if (!p) { p = document.createElement("div"); p.id = "plano"; $("#marco3d").append(p); } p.innerHTML = dibujoPlano(s); } else { const p = $("#plano"); if (p) p.remove(); }
     const g = Math.round(M.angulo(s, E.r.d)); $("#lectura") && ($("#lectura").innerHTML = lectura(s, g));

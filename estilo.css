@@ -471,3 +471,44 @@
     .masthead .btn-primary { flex-basis: 100%; }
     .masthead .btn-ghost { flex: 1; padding-inline: 8px; font-size: 0.95rem; white-space: nowrap; }
   }
+
+  /* Pestaña de OC2 Tech Hub: botón en computadora, franja sobre el menú en celular */
+  .tab-hub { display: inline-flex; align-items: center; min-height: 44px; margin-left: 12px; padding: 0 14px; border: 1.5px solid var(--hd-muted); border-radius: 8px; color: var(--hd-fg); font-size: 0.92rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .tab-hub:hover { border-color: var(--accent); }
+  .topbar .wrap { padding-block: 6px; }
+  .topbar:not(.inicio) .tab-hub { margin-left: 0; }
+  .topbar:not(.inicio) nav { margin-left: auto; }
+  .ac-top nav { margin-left: auto; }
+  @media (max-width: 760px) {
+    .topbar .wrap { padding-block: 0; }
+    .topbar .wrap, .ar-top .ar-wrap, .ac-top .ac-wrap { flex-wrap: wrap; }
+    .topbar .tab-hub, .ar-top .tab-hub, .ac-top .tab-hub { order: -3; flex: 0 0 100%; justify-content: flex-end; margin: 0; padding: 0; border: 0; border-bottom: 1px solid #1B3B6E; border-radius: 0; font-size: 0.84rem; }
+    header.ar-top .ar-wrap, header.ac-top .ac-wrap { padding-top: 0; }
+  }
+
+  /* Portada con cuatro herramientas y enlace a todas */
+  .ver-todas { margin: 32px 0 0; }
+  @media (min-width: 720px) { .con-estreno .compactas { grid-template-columns: 1fr 1fr 1fr; } .con-estreno .compactas .card h3 { font-size: 1.3rem; } }
+  @media (max-width: 719px) { .masthead { padding-bottom: 22px; } .masthead .actions { margin-top: 16px; } .reciente { padding-top: 22px; } .reciente h2 { margin-bottom: 14px; } }
+
+  /* Página de herramientas */
+  .todas h1 { margin: 0 0 12px; font-family: var(--display); font-weight: 700; font-size: clamp(2rem, 6.4vw, 3.1rem); line-height: 1.08; letter-spacing: -0.015em; }
+  .todas { padding-top: clamp(28px, 5vw, 56px); }
+  .todas .intro { margin-bottom: 24px; }
+  .buscar label { display: block; margin-bottom: 8px; font-weight: 600; }
+  .buscar input { width: 100%; max-width: 460px; min-height: 48px; padding: 10px 14px; border: 1.5px solid var(--muted); border-radius: 8px; background: var(--bg); color: var(--silk); font: 500 1rem var(--body); }
+  .buscar input::placeholder { color: var(--muted); opacity: 1; }
+  .buscar p { min-height: 1.6em; margin: 8px 0 0; color: var(--muted); }
+  .grupo { margin-top: 40px; }
+  .buscar + .grupo { margin-top: 12px; }
+  .grupo h2 { margin-bottom: 20px; font-size: clamp(1.4rem, 4vw, 1.9rem); }
+  @media (min-width: 960px) { .grupo .cards { grid-template-columns: repeat(4, 1fr); gap: 32px 24px; } .grupo .card h3 { font-size: 1.2rem; } .grupo .card p { font-size: 0.98rem; } }
+
+  /* Enlaces entre artículos y herramientas */
+  .con-herr { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-top: 48px; padding: 20px 22px; border-radius: 10px; background: var(--bg-alt); }
+  .article .con-herr p { flex: 1 1 260px; margin: 0; }
+  .con-herr b { display: block; font-family: var(--display); font-weight: 600; font-size: 1.15rem; }
+  .relacionado { padding-block: 20px; border-top: 1px solid var(--line); }
+  .relacionado p { margin: 0; }
+  .relacionado a { display: inline-block; padding-block: 10px; color: inherit; font-weight: 600; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .ar-marca, .ac-marca { min-height: 44px; }

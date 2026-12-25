@@ -144,7 +144,7 @@ option { background: var(--bg); color: var(--silk); }
 @media print {
   :root, :root[data-theme], :root:not([data-theme="dark"]) { --bg: #fff; --silk: #000; --muted: #333; --line: #999; --tinta-acento: #000; --mal: #000; }
   html, body { background: #fff; color: #000; font-size: 11pt; }
-  .ar-top, .banda, #pruebas, #dudas, #fecha, .botones, .ir, .rev summary, .rev .f, .footer, #aviso, .barra-av { display: none !important; }
+  .ar-top, .banda, #pruebas, #dudas, #fecha, .botones, .ir, .rev summary, .rev .f, .footer, .relacionado, #aviso, .barra-av { display: none !important; }
   .rev { break-inside: avoid; } .ar-sec { padding: 0; }
   #lista::after { content: "oc2techhub.com/primer-dia"; display: block; margin: 12px 20px; }
 }

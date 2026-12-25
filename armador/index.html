@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Armador de PC en 3D | OC²Tech</title>
-<meta name="description" content="Armen un PC en 3D: toquen cada pieza, vean si encaja con las demás y encuentren enlaces de compra en varias tiendas.">
+<meta name="description" content="Armen un PC en 3D: toquen cada pieza, vean si encaja con las demás y reciban un total aproximado con enlaces a varias tiendas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -16,12 +16,38 @@
 <meta property="og:locale" content="es_US">
 <meta property="og:url" content="https://oc2techhub.com/armador/">
 <meta property="og:title" content="Armador de PC en 3D | OC²Tech">
-<meta property="og:description" content="Armen un PC en 3D: toquen cada pieza, vean si encaja con las demás y encuentren enlaces de compra en varias tiendas.">
+<meta property="og:description" content="Armen un PC en 3D: toquen cada pieza, vean si encaja con las demás y reciban un total aproximado con enlaces a varias tiendas.">
 <meta property="og:image" content="https://oc2techhub.com/img/herramientas/armador.webp">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../img/perfil.webp">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Armador de PC en 3D",
+ "url": "https://oc2techhub.com/armador/",
+ "description": "Armen un PC en 3D: toquen cada pieza, vean si encaja con las demás y reciban un total aproximado con enlaces a varias tiendas.",
+ "image": "https://oc2techhub.com/img/herramientas/armador.webp",
+ "applicationCategory": "ShoppingApplication",
+ "operatingSystem": "Cualquiera con navegador",
+ "browserRequirements": "Necesita JavaScript",
+ "inLanguage": "es",
+ "isAccessibleForFree": true,
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://oc2techhub.com/#organizacion",
+  "name": "OC²Tech",
+  "url": "https://oc2techhub.com/"
+ }
+}
+</script>
 </head>
 <body>
 <header class="ar-top">
@@ -35,19 +61,22 @@
     </nav>
     <nav class="ar-sitio" aria-label="OC²Tech">
       <a href="../index.html#articulos">Artículos</a>
-      <a href="../index.html#herramientas">Herramientas</a>
+      <a href="../herramientas/">Herramientas</a>
       <a href="../sobre.html">Sobre</a>
     </nav>
+    <a class="tab-hub" href="../hub/">OC2 Tech Hub</a>
   </div>
 </header>
 <main id="vista" tabindex="-1"><noscript><p class="ar-wrap">El armador necesita JavaScript activado.</p></noscript></main>
 <dialog id="dialogo" aria-label="Comparar piezas"></dialog>
 <div id="aviso" role="status" aria-live="polite"></div>
-<footer class="footer"><div class="ar-wrap"><p>© 2026 OC²Tech. Las marcas y los nombres de producto pertenecen a sus dueños. OC²Tech no vende estas piezas.</p><p><a href="../sobre.html">Sobre OC²Tech</a> · <a href="mailto:admin@oc2techhub.com">Contacto</a> · <a href="../privacidad.html">Privacidad</a> · <a href="../correcciones.html">Correcciones</a></p></div></footer>
+<aside class="relacionado" aria-label="Artículo relacionado"><div class="ar-wrap"><p>Para leer: <a href="../articulos/armar-pc-ram.html">Qué comprar si van a armar un PC con la RAM a este precio</a></p></div></aside>
+<footer class="footer"><div class="ar-wrap"><p>© 2026 OC²Tech. Las marcas y los nombres de producto pertenecen a sus dueños. OC²Tech no vende estas piezas.</p><p><a href="../sobre.html">Sobre OC²Tech</a> · <a href="mailto:admin@oc2techhub.com">Contacto</a> · <a href="../privacidad.html">Privacidad</a> · <a href="../correcciones.html">Correcciones</a> · <a href="../hub/">OC2 Tech Hub</a></p></div></footer>
 <script src="piezas.js"></script>
 <script src="../actualizar/datos.js"></script>
 <script src="precios.js"></script>
 <script src="motor.js"></script>
 <script src="armador.js"></script>
+<script src="../asistente/boton.js" defer></script>
 </body>
 </html>

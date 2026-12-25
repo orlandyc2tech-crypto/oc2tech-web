@@ -22,12 +22,39 @@
 <meta property="og:image:height" content="720">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../img/perfil.webp">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "¿Qué actualizo primero?",
+ "url": "https://oc2techhub.com/actualizar/",
+ "description": "Digan qué PC tienen, para qué lo usan y cuánto pueden gastar. La herramienta señala la pieza que más les conviene cambiar, o les dice que no gasten.",
+ "image": "https://oc2techhub.com/img/herramientas/actualizar.webp",
+ "applicationCategory": "UtilitiesApplication",
+ "operatingSystem": "Cualquiera con navegador",
+ "browserRequirements": "Necesita JavaScript",
+ "inLanguage": "es",
+ "isAccessibleForFree": true,
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://oc2techhub.com/#organizacion",
+  "name": "OC²Tech",
+  "url": "https://oc2techhub.com/"
+ }
+}
+</script>
 </head>
 <body>
 <header class="ac-top">
   <div class="ac-wrap">
     <a class="ac-marca" href="../"><img src="../img/perfil.webp" width="40" height="40" alt=""><span>OC²Tech</span></a>
-    <nav aria-label="Principal"><a href="../index.html#articulos">Artículos</a><a href="../index.html#herramientas">Herramientas</a><a href="../sobre.html">Sobre</a></nav>
+    <nav aria-label="Principal"><a href="../index.html#articulos">Artículos</a><a href="../herramientas/">Herramientas</a><a href="../sobre.html">Sobre</a></nav>
+    <a class="tab-hub" href="../hub/">OC2 Tech Hub</a>
   </div>
 </header>
 <main>
@@ -59,14 +86,16 @@
   </section>
   <noscript><p class="ac-wrap">Esta herramienta necesita JavaScript activado.</p></noscript>
 </main>
-<a id="barra" href="#resultado"></a>
+<nav class="nav-barra" aria-label="Ir al resultado"><a id="barra" href="#resultado"></a></nav>
 <div id="aviso" role="status" aria-live="polite"></div>
-<footer class="footer"><div class="ac-wrap"><p>© 2026 OC²Tech. Las marcas y los nombres de producto pertenecen a sus dueños. OC²Tech no vende estas piezas.</p><p><a href="../sobre.html">Sobre OC²Tech</a> <a href="mailto:admin@oc2techhub.com">Contacto</a> <a href="../privacidad.html">Privacidad</a> <a href="../correcciones.html">Correcciones</a></p></div></footer>
+<aside class="relacionado" aria-label="Artículo relacionado"><div class="ac-wrap"><p>Para leer: <a href="../articulos/armar-pc-ram.html">Por qué la RAM cuesta seis veces su mínimo histórico</a></p></div></aside>
+<footer class="footer"><div class="ac-wrap"><p>© 2026 OC²Tech. Las marcas y los nombres de producto pertenecen a sus dueños. OC²Tech no vende estas piezas.</p><p><a href="../sobre.html">Sobre OC²Tech</a> <a href="mailto:admin@oc2techhub.com">Contacto</a> <a href="../privacidad.html">Privacidad</a> <a href="../correcciones.html">Correcciones</a> <a href="../hub/">OC2 Tech Hub</a></p></div></footer>
 <script src="../armador/piezas.js"></script>
 <script src="datos.js"></script>
 <script src="motor.js"></script>
 <script src="dibujo.js"></script>
 <script src="actualizar.js"></script>
 <script type="module" src="escena3d.js"></script>
+<script src="../asistente/boton.js" defer></script>
 </body>
 </html>
