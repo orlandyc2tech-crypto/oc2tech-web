@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Por qué un disco de 1 TB marca 931 GB en Windows | OC²Tech</title>
+<meta name="description" content="El disco está completo: fabricante y Windows cuentan distinto. Tabla con lo que debe marcar cada tamaño y cuándo sí hay que revisar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Un disco de 1 TB marca 931 GB en Windows y no le falta ni un byte">
+<meta property="og:description" content="El disco está completo: fabricante y Windows cuentan distinto. Tabla con lo que debe marcar cada tamaño y cuándo sí hay que revisar.">
+<meta property="og:image" content="https://oc2techhub.com/img/articulos/disco-1tb-931gb.webp">
+<link rel="canonical" href="https://oc2techhub.com/articulos/disco-1tb-931gb.html">
+<meta property="og:url" content="https://oc2techhub.com/articulos/disco-1tb-931gb.html">
+<meta property="og:site_name" content="OC²Tech">
+<meta property="og:locale" content="es_US">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:modified_time" content="2026-12-24">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Un disco de 1 TB marca 931 GB en Windows y no le falta ni un byte",
+ "description": "El disco está completo: fabricante y Windows cuentan distinto. Tabla con lo que debe marcar cada tamaño y cuándo sí hay que revisar.",
+ "image": [
+  "https://oc2techhub.com/img/articulos/disco-1tb-931gb.webp"
+ ],
+ "datePublished": "2026-12-24",
+ "dateModified": "2026-12-24",
+ "inLanguage": "es",
+ "mainEntityOfPage": "https://oc2techhub.com/articulos/disco-1tb-931gb.html",
+ "author": {
+  "@type": "Person",
+  "@id": "https://oc2techhub.com/sobre.html#orlandy",
+  "name": "Orlandy Concepción",
+  "url": "https://oc2techhub.com/sobre.html",
+  "image": "https://oc2techhub.com/img/perfil.webp",
+  "sameAs": [
+   "https://www.youtube.com/@oc2tech-z7y",
+   "https://www.instagram.com/oc2tech/",
+   "https://www.tiktok.com/@oc2tech",
+   "https://www.facebook.com/profile.php?id=61575388315237"
+  ]
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://oc2techhub.com/#organizacion",
+  "name": "OC²Tech",
+  "url": "https://oc2techhub.com/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://oc2techhub.com/img/perfil.webp",
+   "width": 480,
+   "height": 480
+  },
+  "sameAs": [
+   "https://www.youtube.com/@oc2tech-z7y",
+   "https://www.instagram.com/oc2tech/",
+   "https://www.tiktok.com/@oc2tech",
+   "https://www.facebook.com/profile.php?id=61575388315237"
+  ],
+  "email": "admin@oc2techhub.com"
+ }
+}
+</script>
+<link rel="icon" href="../img/perfil.webp">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="marca" href="../index.html">OC²Tech</a>
+    <nav aria-label="Principal"><a href="../index.html#articulos">Artículos</a><a href="../herramientas/">Herramientas</a><a href="../index.html#por-dentro">Por dentro</a><a href="https://www.youtube.com/@oc2tech-z7y" target="_blank" rel="noopener noreferrer">YouTube</a><a href="../sobre.html">Sobre</a></nav>
+    <a class="tab-hub" href="../hub/">OC2 Tech Hub</a>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap">
+    <a class="back" href="../index.html#articulos">Volver a los artículos</a>
+    <p class="meta">Hardware, 24 de diciembre de 2026. Por <a href="../sobre.html">Orlandy Concepción</a></p>
+    <h1>Un disco de 1 TB marca 931 GB en Windows y no le falta ni un byte</h1>
+    <p class="standfirst">El fabricante cuenta de 1,000 en 1,000 y Windows, de 1,024 en 1,024. Aquí está lo que debe marcar cada tamaño.</p>
+    <button type="button" class="video" data-yt="GhJJZ2doCd4" data-titulo="Un disco de 1 TB marca 931 GB en Windows y no le falta ni un byte"><img class="hero" src="../img/articulos/disco-1tb-931gb.webp" srcset="../img/articulos/disco-1tb-931gb-640.webp 640w, ../img/articulos/disco-1tb-931gb.webp 1280w" sizes="(min-width: 764px) 720px, calc(100vw - 44px)" width="1280" height="720" alt="Miniatura del video: un disco duro abierto al que parece faltarle un trozo y la pregunta ¿Y los 69 GB?"><span>Ver el video aquí</span></button>
+    <p>931 GB. Eso marca Windows al conectar un disco de 1 TB, sea SSD o disco duro. No es una estafa ni lo ocupó el sistema: el disco trae un billón de bytes, un 1 con 12 ceros, justo lo que promete la caja.</p>
+    <p>Lo que cambia es la regla con que se mide.</p>
+    <h2>Dos formas de contar</h2>
+    <p>Los fabricantes usan el sistema decimal: 1 GB son 1,000 millones de bytes. Windows usa el binario, donde cada escalón vale 1,024, así que su «GB» son 1,073,741,824 bytes. Lo explican <a href="https://support.wdc.com/knowledgebase/answer.aspx?ID=615">Western Digital</a> y <a href="https://support.apple.com/102119">Apple</a> en sus páginas de ayuda. <a href="https://www.seagate.com/support/kb/storage-capacity-measurement-standards-194563en/">Seagate</a> también tiene una guía sobre cómo se mide la capacidad.</p>
+    <p>La cuenta se puede repetir en casa. Un billón entre 1,024, tres veces seguidas: 931.</p>
+    <h2>Cuánto debe marcar el suyo</h2>
+    <div class="tabla"><table>
+      <thead><tr><th>En la caja</th><th>En Windows</th></tr></thead>
+      <tbody>
+        <tr><td>500 GB</td><td>465 GB</td></tr>
+        <tr><td>1 TB</td><td>931 GB</td></tr>
+        <tr><td>2 TB</td><td>1.81 TB</td></tr>
+        <tr><td>4 TB</td><td>3.63 TB</td></tr>
+        <tr><td>8 TB</td><td>7.27 TB</td></tr>
+      </tbody>
+    </table></div>
+    <p>Cálculo propio a partir de los bytes de cada tamaño. Puede variar un poco según el modelo y las particiones que ya traiga.</p>
+    <h2>Por qué antes no se notaba</h2>
+    <figure class="chart">
+      <figcaption>Cuánto más grande es la unidad binaria que la decimal</figcaption>
+      <div class="hbar"><span>Kilobyte</span><b>2.4%</b><i style="width:24%"></i></div>
+      <div class="hbar"><span>Megabyte</span><b>4.9%</b><i style="width:49%"></i></div>
+      <div class="hbar"><span>Gigabyte</span><b>7.4%</b><i style="width:74%"></i></div>
+      <div class="hbar real"><span>Terabyte</span><b>10%</b><i style="width:100%"></i></div>
+      <p class="note">Cálculo propio: 1,024 frente a 1,000, acumulado en cada escalón.</p>
+    </figure>
+    <p>La diferencia crece con cada escalón. En la época de los disquetes era mínima. Con discos de varios terabytes, ya son cientos de gigabytes.</p>
+    <h2>¿Y en una Mac?</h2>
+    <p>El mismo disco marca 1 TB. macOS cuenta en decimal, igual que el fabricante. El disco es idéntico y los archivos ocupan los mismos bytes.</p>
+    <p>Existe un nombre para evitar la confusión. Una norma internacional publicada en <a href="https://en.wikipedia.org/wiki/Gibi">enero de 1999</a> llama gibibyte (GiB) a la unidad binaria. Lo exacto sería que Windows dijera 931 GiB, pero sigue escribiendo GB.</p>
+    <p>Con la RAM no ocurre. Se fabrica en tamaños binarios y se anuncia igual: un kit de 16 GB aparece como 16 GB.</p>
+    <h2>Cuándo sí hay que revisar</h2>
+    <p>Si un disco vacío de 1 TB marca mucho menos de 931 GB, busquen el espacio que falta. Clic derecho en el botón Inicio, Administración de discos. Si aparece un bloque «No asignado», esa parte existe y está sin usar.</p>
+    <p>No borren particiones para recuperarla si el disco tiene archivos. Primero, una copia.</p>
+    <h2>Qué se sabe y qué falta</h2>
+    <dl class="rows">
+      <div class="row"><dt>Confirmado</dt><dd>Las dos formas de contar y la capacidad que muestran Windows y macOS.</dd></div>
+      <div class="row"><dt>Cálculo propio</dt><dd>La tabla por tamaños y los porcentajes. Salen de dividir los bytes, no de medir cada disco.</dd></div>
+    </dl>
+
+    <h2>El tema en video</h2>
+    <p>El canal lo explica en un Short de dos minutos y medio.</p>
+    <a class="btn btn-primary" href="https://www.youtube.com/watch?v=GhJJZ2doCd4" target="_blank" rel="noopener noreferrer">Ver el video en YouTube</a>
+    <aside class="con-herr" aria-label="Herramienta relacionada">
+      <p><b>Primer día.</b> Qué revisar y ajustar en un equipo recién estrenado.</p>
+      <a class="btn btn-primary" href="../primer-dia/">Abrir la herramienta</a>
+    </aside>
+
+    <section class="seguir" aria-labelledby="h-seguir">
+      <h2 id="h-seguir">Sigan leyendo</h2>
+      <div class="cards">
+        <a class="card" href="driver-nvme-windows-11.html">
+          <img src="../img/articulos/driver-nvme-windows-11-640.webp" width="640" height="360" loading="lazy" alt="">
+          <p class="meta">Software, 24 de diciembre de 2026</p>
+          <h3>Windows 11 tendrá un controlador nuevo para los SSD NVMe. Todavía no se puede instalar</h3>
+          <p>Microsoft lo confirmó sin fecha de llegada. El 34% que circula se midió en un servidor con cuatro SSD, no en una PC de casa.</p>
+          <p class="more">Leer el artículo</p>
+        </a>
+        <a class="card" href="cables-usb-c.html">
+          <img src="../img/articulos/cables-usb-c-640.webp" width="640" height="360" loading="lazy" alt="">
+          <p class="meta">Hardware, 24 de diciembre de 2026</p>
+          <h3>Dos cables USB-C idénticos por fuera: uno copia en 20 segundos y el otro tarda 28 minutos</h3>
+          <p>El conector solo define la forma. Qué cambia por dentro y cómo reconocer un cable rápido antes de comprarlo.</p>
+          <p class="more">Leer el artículo</p>
+        </a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>© 2026 OC²Tech</p>
+    <nav aria-label="Pie de página"><a href="../sobre.html">Sobre OC²Tech</a><a href="mailto:admin@oc2techhub.com">Contacto</a><a href="../privacidad.html">Privacidad</a><a href="../correcciones.html">Correcciones</a><a href="../hub/">OC2 Tech Hub</a></nav>
+  </div>
+</footer>
+
+<script type="module" src="../js/interactivos.js"></script>
+<script src="../asistente/boton.js" defer></script>
+</body>
+</html>

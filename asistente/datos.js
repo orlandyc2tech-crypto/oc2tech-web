@@ -84,6 +84,9 @@ export const REGLAS = [
   { u: "articulos/ps5-o-xbox.html", compra: true, si: /\b(consola|consolas|ps5|playstation|xbox)\b/, no: /\b(ps6|helix|portatil)\b/ },
   { u: "articulos/monitores-oled.html", compra: true, si: /\bmonitor(es)?\b/ },
   { u: "articulos/cables-usb-c.html", compra: true, si: /\bcables?\b/ },
+  { u: "articulos/tiktok-scroll-infinito.html", si: /\btiktok\b.*\b(scroll|multa\w*|europa|adictiv\w*|apagar|apela\w*)\b|\b(scroll infinito|multa\w*)\b.*\btiktok\b|\bscroll infinito\b/ },
+  { u: "articulos/driver-nvme-windows-11.html", si: /\b(driver|controlador)\b.*\bnvme\b|\bnvme\b.*\b(nativo|driver|controlador|windows)\b/ },
+  { u: "articulos/disco-1tb-931gb.html", si: /\b931\b|\bgibibytes?\b|\b(disco|ssd)\b.*\b(marca|muestra|aparece|falta|faltan|sale)\b.*\b(gb|tb|gigas|menos|espacio|capacidad)\b/ },
   { u: "hub/my-craft-house/", si: /\b(sticker|stickers|calcomanias?|pegatinas?|tazas?|toppers?|manualidad\w*|baby shower|souvenirs?|recuerdos? (para|de)|my craft house|craft house|recordatorios?|decoracion)\b/ },
   { u: "hub/servicios/", trozo: "Cómo trabajamos", si: /\b(cobran|cuesta|cuestan|precio|precios|tarifas?|vale)\b.*\b(paginas? web|sitios? web|comercial(es)?|logos?|volantes?|servicios|aplicacion a medida)\b/ },
   { u: "hub/servicios/", si: /\b(mi|un|para) negocio\b|\b(hacen|hacer|hagan|crear|quiero|necesito|cobran|cuesta)\b.*\b(paginas? web|sitios? web|comercial(es)?|anuncios?|logos?|volantes?|aplicacion(es)?|apps?)\b|\b(sus|los) servicios\b|\bque servicios\b/ },
@@ -117,5 +120,8 @@ export const EJEMPLOS = {
   "articulos/armar-pc-ram.html": ["¿Por qué está tan cara la RAM?", "Quiero armar un PC para jugar", "¿Conviene un PC armado o prearmado?", "¿Qué actualizo primero en mi PC?"],
   "articulos/rastreo-chips-nvidia.html": ["¿Qué dice la ley S. 6088?", "¿Pueden apagar mi GeForce?", "¿Qué es Fleet Intelligence?", "¿Cómo un ping mide distancia?"],
   "articulos/telefonos-baratos.html": ["¿Qué miro si compro un teléfono barato?", "¿Por qué subió Xiaomi sus precios?", "¿Qué celular me conviene?", "¿Y Xiaomi, OnePlus o Honor?"],
+  "articulos/driver-nvme-windows-11.html": ["¿Ya puedo instalar el controlador NVMe nativo?", "¿Por qué mi disco de 1 TB marca 931 GB?", "¿Qué trae la KB5135566?", "¿Qué actualizo primero en mi PC?"],
+  "articulos/tiktok-scroll-infinito.html": ["¿Van a quitar el scroll infinito de TikTok?", "¿Cuánto es la multa a TikTok?", "¿Qué celular me conviene?", "Me llegó un mensaje raro del banco"],
+  "articulos/disco-1tb-931gb.html": ["¿Por qué mi disco de 1 TB marca 931 GB?", "¿Qué es un gibibyte?", "¿Ya puedo instalar el controlador NVMe nativo?", "¿Por qué un cable carga rápido y copia lento?"],
   "articulos/windows-11-diciembre.html": ["¿Qué trae la KB5135566?", "¿Ya salió el buscador nuevo en español?", "¿Cómo guardo la clave de Windows?", "¿Qué actualizo primero en mi PC?"]
 };

@@ -9,7 +9,10 @@
     { "id": "monitores-oled", "ultimo": "2026-12-24", "proximo": "2027-01-08", "cada_dias": 14, "vigilar": ["Precio del Acer X27 V1 ($500) y del MSI Pro Max 271QPX14G ($320)", "Monitores OLED nuevos de CES", "Llegada del ASUS PG27UCWM, en preventa a $1,200"] },
     { "id": "primer-dia-tecnologia", "ultimo": "2026-12-24", "proximo": "2026-12-26", "cada_dias": 30, "vigilar": ["Enlace del video «¿Estrenaste PC, TV o consola? 7 cosas que revisar hoy» cuando esté publicado (25 de diciembre, 8:00 PM)", "Plazos de devolución de la temporada: caducan el 31 de enero de 2027"] },
     { "id": "telefonos-baratos", "ultimo": "2026-12-24", "proximo": "2027-01-15", "cada_dias": 21, "vigilar": ["Informes del cuarto trimestre de Omdia, IDC y Counterpoint", "Peso de la memoria en el costo de la gama baja (54% en noviembre)"] },
-    { "id": "cables-usb-c", "ultimo": "2026-12-24", "proximo": "2027-02-24", "cada_dias": 60, "vigilar": ["Cambios en los logotipos y los nombres de USB-IF", "Que los enlaces sigan abiertos"] }
+    { "id": "cables-usb-c", "ultimo": "2026-12-24", "proximo": "2027-02-24", "cada_dias": 60, "vigilar": ["Cambios en los logotipos y los nombres de USB-IF", "Que los enlaces sigan abiertos"] },
+    { "id": "driver-nvme-windows-11", "ultimo": "2026-12-24", "proximo": "2027-01-08", "cada_dias": 14, "vigilar": ["Llegada del controlador NVMe nativo a Insider o a Windows 11 estable", "Mediciones en PC de casa", "Que ya se pueda instalar: cambia el título, así que se pregunta"] },
+    { "id": "tiktok-scroll-infinito", "ultimo": "2026-12-24", "proximo": "2027-01-15", "cada_dias": 21, "vigilar": ["Apelación de TikTok", "Plan de cambios, con plazo a finales de mayo de 2027", "Cambios fuera de la Unión Europea. Es un tema legal: se pregunta antes de cambiar"] },
+    { "id": "disco-1tb-931gb", "ultimo": "2026-12-24", "proximo": "2027-06-24", "cada_dias": 180, "vigilar": ["Que los enlaces sigan abiertos", "Que Windows siga mostrando la cuenta binaria como GB"] }
   ],
   "otros": [
     { "id": "conviene-esperar", "ultimo": "2026-12-24", "proximo": "2027-01-10", "cada_dias": 30, "vigilar": ["CES 2027 termina el 9 de enero: poner al día «¿Conviene esperar?» en televisores/televisores.js, telefonos/telefonos.js, laptops/laptops.js y armador/armador.js con lo que se anunció, su fuente y su fecha"] }
