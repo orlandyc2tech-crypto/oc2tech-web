@@ -379,7 +379,7 @@
     if (gpu) {
       if (gpu.mm) z.push(`Midan el gabinete: la tarjeta de referencia mide ${gpu.mm} mm de largo.${gpu.id === "rtx3050lp" ? " Confirmen que traiga el soporte corto para perfil bajo." : ""}`);
       if (gpu.w <= 75) z.push("Se alimenta de la ranura, sin cable de la fuente.");
-      else if (gpu.h) z.push(`Usa el conector 12V-2x6. ${tiene("fuente") ? "La fuente de la lista ya lo trae." : `Si su fuente no lo tiene, el adaptador de la tarjeta ocupa ${gpu.adapt} cables PCIe de 8 pines.`}`);
+      else if (gpu.h) z.push(`Usa el conector 12V-2x6. ${tiene("fuente") ? "La fuente de la lista ya lo trae." : gpu.adapt ? `Si su fuente no lo tiene, el adaptador de la tarjeta ocupa ${gpu.adapt} cables PCIe de 8 pines.` : "Si su fuente no lo tiene, confirmen con el fabricante cuántos cables PCIe de 8 pines ocupa el adaptador."}`);
       else z.push(`Necesita ${gpu.p8 === 1 ? "un cable PCIe de 8 pines" : gpu.p8 + " cables PCIe de 8 pines"} de la fuente. No es el mismo cable del procesador.`);
       if (o.motivo === "corta") z.push(`Su fuente actual da ${E.w} W y el fabricante pide ${gpu.psu} W. Por eso va una fuente en la lista.`);
       if (o.motivo === "duda") z.push(`No sabemos la potencia de su fuente. Si la etiqueta marca ${gpu.psu} W o más y no pasa de diez años, quiten la fuente de la lista y ahorran esa parte.`);

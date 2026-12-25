@@ -28,7 +28,7 @@ for (const [k, p] of todas) {
   if (!/^[a-z0-9]+$/.test(p.id)) mal.push(`${p.id}: el id solo lleva letras minúsculas y números`);
   if (vistos.has(p.id)) mal.push(`${p.id}: id repetido`); vistos.add(p.id);
   for (const q of ["n", "costo", ...PIDE[k]]) if (p[q] === undefined) mal.push(`${p.id}: falta ${q}`);
-  if (k === "gpu" && p.h && !p.adapt) mal.push(`${p.id}: falta adapt (cables de 8 pines que usa el adaptador)`);
+  if (k === "gpu" && p.h && !p.adapt && p.adapt !== null) mal.push(`${p.id}: falta adapt (cables de 8 pines que usa el adaptador; null si el fabricante no lo dice)`);
   if (k === "gpu" && !p.h && p.p8 === undefined) mal.push(`${p.id}: falta p8 o h`);
   if (k === "gpu" && !new RegExp(`\\b${p.id}: \\[`).test(modelos)) mal.push(`${p.id}: falta su grosor y alto en GR (modelos3d.js)`);
   if (k === "caja" && !new RegExp(`\\b${p.id}: \\{`).test(modelos)) mal.push(`${p.id}: falta su forma en CAJA (modelos3d.js)`);

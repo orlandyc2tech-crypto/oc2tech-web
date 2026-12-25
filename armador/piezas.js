@@ -134,7 +134,7 @@ window.OC2 = {
       { id: "rtx5060tigb", n: "Gigabyte GeForce RTX 5060 Ti WINDFORCE OC 16G", costo: 2, marca: "NVIDIA", chip: "RTX 5060 Ti", vram: 16, mm: 208, w: 180, psu: 650, p8: 1, res: "1440p", fans: 2 },
       { id: "rx9070", n: "Sapphire Pulse Radeon RX 9070 16GB", costo: 3, marca: "AMD", chip: "RX 9070", vram: 16, mm: 280, w: 220, psu: 650, p8: 2, res: "1440p", fans: 2 },
       { id: "rtx5070", n: "ASUS Prime GeForce RTX 5070 12GB", costo: 3, marca: "NVIDIA", chip: "RTX 5070", vram: 12, mm: 304, w: 250, psu: 750, h: 1, adapt: 2, res: "1440p", fans: 3 },
-      { id: "rtx5070msi", n: "MSI GeForce RTX 5070 12G VENTUS 3X OC", costo: 3, marca: "NVIDIA", chip: "RTX 5070", vram: 12, mm: 302, w: 250, psu: 650, h: 1, adapt: 2, res: "1440p", fans: 3 },
+      { id: "rtx5070msi", n: "MSI GeForce RTX 5070 12G VENTUS 3X OC", costo: 3, marca: "NVIDIA", chip: "RTX 5070", vram: 12, mm: 302, w: 250, psu: 650, h: 1, adapt: null, res: "1440p", fans: 3 },
       { id: "rx9070xt", n: "Sapphire Pulse Radeon RX 9070 XT 16GB", costo: 3, marca: "AMD", chip: "RX 9070 XT", vram: 16, mm: 320, w: 304, psu: 750, p8: 2, res: "4K", fans: 3 },
       { id: "rx9070xtas", n: "ASRock Radeon RX 9070 XT Steel Legend 16GB", costo: 3, marca: "AMD", chip: "RX 9070 XT", vram: 16, mm: 298, w: 304, psu: 800, p8: 2, res: "4K", fans: 3 },
       { id: "rtx5070ti", n: "ASUS Prime GeForce RTX 5070 Ti 16GB", costo: 4, marca: "NVIDIA", chip: "RTX 5070 Ti", vram: 16, mm: 304, w: 300, psu: 750, h: 1, adapt: 2, res: "4K", fans: 3 },
