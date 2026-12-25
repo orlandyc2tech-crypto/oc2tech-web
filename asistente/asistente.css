@@ -1,0 +1,77 @@
+/* Estilos del botón y la ventana. Viven dentro de un shadow DOM: ni tocan la
+   página ni la página los toca. Los colores salen de las variables de estilo.css. */
+:host { --f: var(--bg, #00142D); --f2: var(--bg-alt, #041F44); --t: var(--silk, #EAF1FB); --t2: var(--muted, #9DB2CE); --l: var(--line, #1B3B6E); --a: var(--focus, #4D8DFF); }
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+button, input { font: inherit; }
+h1, h2, h3, p, ul, blockquote { margin: 0; padding: 0; }
+:focus-visible { outline: 3px solid var(--a); outline-offset: 2px; }
+
+.pregunten, dialog, .panel { font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 1rem; line-height: 1.5; }
+
+.pregunten {
+  position: fixed; z-index: 7; right: calc(16px + env(safe-area-inset-right, 0px));
+  bottom: calc(16px + max(var(--subir, 0px), env(safe-area-inset-bottom, 0px)));
+  display: inline-flex; align-items: center; gap: 8px; min-height: 50px; padding: 10px 20px 10px 16px;
+  border: 2px solid #00142D; border-radius: 25px; background: #FF7A1A; color: #1B0D00;
+  font-weight: 600; text-decoration: none; cursor: pointer; box-shadow: 0 4px 14px rgba(0, 10, 25, .35);
+  transition: bottom .2s ease, background-color .15s ease;
+}
+.pregunten:hover { background: #FF9440; }
+.pregunten[aria-busy] { cursor: progress; }
+
+.ventana {
+  position: fixed; inset: auto 0 var(--teclado, 0px) 0; width: 100%; max-width: none; margin: 0; padding: 0;
+  height: min(calc(var(--visible, 100dvh) - 12px), 720px); max-height: none;
+  border: 1px solid var(--l); border-bottom: 0; border-radius: 16px 16px 0 0; background: var(--f); color: var(--t); overflow: hidden;
+}
+.ventana[open] { display: flex; flex-direction: column; animation: subir .2s ease-out; }
+.ventana::backdrop { background: rgba(0, 10, 25, .6); }
+@keyframes subir { from { transform: translateY(24px); opacity: 0; } }
+.cabeza { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 18px; background: #00142D; color: #EAF1FB; border-bottom: 1px solid var(--l); }
+.cabeza h1 { font: 600 1.15rem/1.2 "Outfit", "Segoe UI", system-ui, sans-serif; outline: none; }
+.cerrar { min-width: 44px; min-height: 44px; padding: 8px 14px; border: 0; border-radius: 8px; background: none; color: #EAF1FB; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.cerrar:hover { background: #0A2A57; }
+@media (min-width: 700px) {
+  .ventana { inset: 0 0 0 auto; width: 440px; height: 100%; border-width: 0 0 0 1px; border-radius: 0; }
+  @keyframes subir { from { transform: translateX(32px); opacity: 0; } }
+}
+
+.panel { display: flex; flex-direction: column; height: min(720px, 78vh); min-height: 460px; border: 1px solid var(--l); border-radius: 14px; background: var(--f); color: var(--t); overflow: hidden; }
+
+.charla { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 18px; overflow-wrap: anywhere; }
+.charla:focus-visible { outline-offset: -3px; }
+.charla a { color: var(--a); text-underline-offset: 3px; }
+.saludo { color: var(--t2); }
+.ejemplos { display: grid; gap: 8px; margin-top: 18px; }
+.ejemplos > p { font-weight: 600; }
+.ejemplo { width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid var(--l); border-radius: 10px; background: var(--f2); color: var(--t); text-align: left; cursor: pointer; }
+.ejemplo:hover { border-color: var(--a); }
+
+.turno { margin-top: 26px; }
+.suya { width: fit-content; max-width: 88%; margin-left: auto; padding: 10px 14px; border-radius: 14px 14px 3px 14px; background: var(--l); color: var(--t); font: 500 1rem/1.4 "IBM Plex Sans", system-ui, sans-serif; }
+.respuesta { display: grid; gap: 18px; margin-top: 14px; }
+h3 { font: 600 1.08rem/1.3 "Outfit", "Segoe UI", system-ui, sans-serif; }
+.herramienta { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px; border: 1.5px solid var(--a); border-radius: 12px; background: var(--f2); }
+.herramienta p { margin-top: 3px; font-size: .95rem; }
+.charla .abrir { flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 18px; border-radius: 8px; background: #FF7A1A; color: #1B0D00; font-weight: 600; text-decoration: none; }
+.charla .abrir:hover { background: #FF9440; }
+.cita { display: grid; gap: 8px; margin-top: 8px; padding-left: 14px; border-left: 3px solid var(--l); }
+.fuente { margin-top: 10px; font-size: .95rem; }
+.fuente a { display: inline-block; padding: 10px 0 4px; font-weight: 600; }
+.fecha { display: block; color: var(--t2); font-size: .875rem; }
+.otros ul { list-style: none; margin-top: 4px; }
+.otros li { padding: 4px 0; }
+.otros li + li { border-top: 1px solid var(--l); }
+.otros a { display: block; padding: 8px 0 2px; }
+
+form { flex: none; padding: 12px 18px calc(10px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--l); background: var(--f2); }
+label { display: block; margin-bottom: 4px; font-weight: 600; font-size: .95rem; }
+.fila { display: flex; gap: 8px; }
+input { flex: 1; min-width: 0; min-height: 48px; padding: 10px 12px; border: 1.5px solid var(--t2); border-radius: 8px; background: var(--f); color: var(--t); }
+.enviar { min-height: 48px; padding: 10px 18px; border: 0; border-radius: 8px; background: #FF7A1A; color: #1B0D00; font-weight: 600; cursor: pointer; }
+.enviar:hover { background: #FF9440; }
+.nota { margin-top: 6px; color: var(--t2); font-size: .875rem; }
+
+@media (prefers-reduced-motion: reduce) { .pregunten, .ventana[open] { transition: none; animation: none; } }
+@media print { :host { display: none; } }

@@ -1,0 +1,114 @@
+/* Lo que el asistente sabe antes de buscar: sinónimos, a qué herramienta va cada
+   pregunta y las preguntas de ejemplo. Todo se escribe en minúsculas y sin acentos,
+   salvo los ejemplos, que se leen en pantalla. */
+
+/* Palabras que significan lo mismo. Con escribir una, busca las demás. */
+export const SINONIMOS = [
+  "tv tele teles televisor televisores television televisiones",
+  "telefono celular celulares cel movil moviles smartphone smartphones telefonos",
+  "laptop laptops portatil portatiles notebook",
+  "pc computadora computador ordenador compu computadoras",
+  "precio precios cuesta cuestan costo coste costaria costara vale valen valor cobran cobra",
+  "barato barata baratos baratas economico economica",
+  "caro cara caros caras subio subieron subida encarecio encarecieron",
+  "baja bajan bajara bajaran bajada bajadas",
+  "pesa pesan peso",
+  "megas mega mbps velocidad",
+  "fps cuadros fotogramas",
+  "reconocer reconozco reconocerlo identificar identifico distinguir",
+  "monitor monitores",
+  "wifi wi-fi inalambrico inalambrica",
+  "internet conexion",
+  "grafica graficas gpu video-card",
+  "procesador procesadores cpu micro",
+  "ram memoria",
+  "ssd disco almacenamiento",
+  "lento lenta lentos despacio tarda demora",
+  "bateria baterias pila autonomia",
+  "estafa estafas fraude fraudes engano timo phishing estafaron estafador",
+  "devolver devuelvo devolucion devoluciones reembolso retorno",
+  "audifonos auriculares cascos airpods",
+  "cargador cargadores",
+  "carga cargar cargan cargando",
+  "quemado quemar quema quemarse quemadura burn-in retencion",
+  "consola consolas",
+  "ps5 playstation play",
+  "ps6 playstation6",
+  "helix project-helix xbox-nueva",
+  "correo email mail contacto contactar escribirles contactarlos",
+  "reacondicionada reacondicionadas reacondicionado reacondicionados usada usado usadas usados refurbished",
+  "actualizar actualizacion actualizaciones parche",
+  "juegos jugar gaming juego gamer",
+  "ley leyes congreso",
+  "aguantar aguanta dura duran durar duracion",
+  "camara camaras",
+  "router enrutador modem",
+  "denunciar denuncia reportar reporte",
+  "taza tazas", "sticker stickers calcomania calcomanias pegatina pegatinas",
+  "guardan guarda guardar almacenan", "privacidad datos-personales",
+  "rapido rapida rapidos rapidas",
+  "error errores fallo fallos correccion correcciones",
+  "soldada soldado"
+];
+
+/* No dicen de qué trata la pregunta */
+export const VACIAS = `a al algo alguien algun alguna ante aqui asi aun bien bueno buena cada como con cosa cosas cual cuales cuando cuanto cuanta cuantos cuantas
+  da dan de debe debo deberia decir del desde dice dime diganme donde dos el ella ellos en entre era eres es esa ese eso esta estan estas este esto estos estoy existe explica explicame favor fue gracias ha hacer hace haces hacen hago han hasta hay hola
+  ir la las le les lo los mas me mi mis mucho muy nada necesito necesita ni no nos o otra otro para pasa pasar pero poco por porque pregunta puede pueden puedo pues que quien quiero quisiera quiere
+  sabe saber se sea segun ser si sin sirve sobre solo son su sus tal tambien tan te tener tengo ti tiene tienen todo todos trae traen tu tus un una uno unos unas usa usar uso va van vas ver y ya yo
+  buenas buenos dias tardes noches ustedes saben the is of recomiendan recomienda recomiendas recomendacion mejor mejores compro comprar compra comprarme conviene elegir elijo escoger busco buscando
+  funciona funcionan significa sale llega llego hacerlo haria siempre ahora hoy realmente verdad verdadero cierto real tema informacion info articulo hora sirven
+  pongo poner pone hacia creen opinan mira miro mirar quito quitar grande`.split(/\s+/);
+
+/* Suena a compra. No cuenta si pregunta por qué, cómo, cuándo o dónde */
+const COMPRA = /\b(compr\w*|conviene\w*|recomiend\w*|recomendacion\w*|mejor(es)?|elegir|elijo|escoger|busco|buscando|quiero|necesito|regal\w*|presupuesto|barat\w*|economic\w*|que \w+ (me )?(sirve|vale la pena)|para (mi|un|una|el|la|los|jugar|ver|estudiar|trabajar|editar|universidad|escuela)|cual|para|con|tamano)\b/;
+
+/* Cada regla: a dónde lleva, si es de compra, y las expresiones que la activan.
+   Una regla solo funciona si su página está en el índice. */
+export const REGLAS = [
+  { u: "estafa/", h: "ya", si: /\bya (pague|di|deposite|transferi|envie|mande|puse|compre las tarjetas)|\bme (estafaron|robaron|enganaron|timaron)|\b(di|puse|entregue) (mis|los|el|la) (datos|clave|contrasena|tarjeta|codigo)|\bcai en (una|la) (estafa|trampa)/ },
+  { u: "estafa/", si: /\b(estafa|fraude|phishing|timo|engano|sospechos\w*)\b|\b(mensaje|correo|sms|texto|llamada|enlace|link|whatsapp)\b.*\b(raro|rara|extrano|falso|falsa|sospech\w*|confiable|segur\w*|verdad\w*|real)\b|\bme (escribio|llamo|escriben|llaman|escribieron|llamaron|llego)\b.*\b(banco|premio|paquete|codigo|dinero|multa|familiar|hijo|nieto)\b|\b(paquete) (retenido|detenido)|\bpiden? (un|el|mi) codigo\b|\bpid(en|io|ieron|iendo) (un|el|mi) codigo\b|\btarjetas? de regalo\b/ },
+  { u: "carga/", si: /\b(carga|cargan|cargar|cargando|cargador)\b.*\b(lento|lenta|despacio|tarda|demora|no carga|mucho|horas)\b|\b(lento|lenta|despacio|tarda|demora)\b.*\b(carga|cargar|cargando|cargador)\b|\bno (me )?carga\b|\b(que|cual) (cargador|cable)\b/, no: /\b(pagina|web|video|juego|copiar|copia|ssd|datos|externo|hdmi)\b/ },
+  { u: "internet/", si: /\b(internet|wifi|router|conexion|red)\b.*\b(lento|lenta|lentos|malo|mala|mal|corta|cae|falla|debil|no llega|no funciona|despacio|velocidad|senal|cobertura|poner|pongo|colocar|ubicar|mejorar|arreglar)\b|\b(lento|lenta|mejorar|arreglar|donde|velocidad|senal|cobertura|cuantos megas|megas)\b.*\b(internet|wifi|router|conexion|red)\b|\b(ping|lag)\b.*\b(alto|juegos?|jugar|bajar)\b|\bse (me )?(cae|corta) (el|la) (internet|wifi|conexion)/ },
+  { u: "primer-dia/", si: /\b(devolver|devolucion)\b|\b(acabo de|recien) (comprar|estrenar|abrir|recibir|comprad[oa])|\b(estrene|estrenar|estreno|me regalaron|primer dia)\b|\b(que|como) (reviso|revisar|configurar|configuro|ajustar|ajusto)\b.*\b(tele|tv|televisor|monitor|consola|pc|laptop|telefono|celular)\b|\b(pixel|pixeles) muertos?\b/ },
+  { u: "actualizar/", si: /\b(actualiz\w*|mejor(ar|o|arle)|ampliar|cambi(o|ar|arle)|upgrade|renovar)\b.*\b(pc|computadora|compu|ordenador|computador|equipo|grafica|procesador|cpu|gpu|pieza|ram|memoria)\b|\b(pc|computadora|compu|ordenador|computador)\b.*\b(lent[oa]|vieja|viejo|antigu[oa]|actualizar|mejorar)\b|\bque (actualizo|cambio|mejoro|pieza)\b/, no: /\b(windows|bios|telefono|laptop nueva)\b/ },
+  { u: "armador/", si: /\b(armar|armo|armado|ensamblar|montar|construir|build)\b.*\b(pc|computadora|compu|ordenador|computador|equipo|gamer)\b|\b(pc|computadora|ordenador|compu) (gamer|gaming|por piezas|para (jugar|editar|juegos|trabajar|streaming|disenar))\b|\b(que|cual) (pc|computadora|ordenador|compu|procesador|grafica|gpu|cpu|fuente|placa|gabinete|disipador)\b|\bcompatib\w*\b.*\b(placa|procesador|ram|grafica|caja|gabinete)\b/, },
+  { u: "laptops/", compra: true, si: /\b(laptop|laptops|notebook|macbook|chromebook|portatil|portatiles)\b/, no: /\bconsolas? portatil|\b(cargador|cable)\b/ },
+  { u: "televisores/", si: /\bpantalla para (la |el |mi |un )?(sala|cuarto|habitacion)|\btamano de (la )?(tele|tv|televisor)/ },
+  { u: "televisores/", compra: true, si: /\b(tv|tele|teles|televisor|televisores|television|televisiones)\b/ },
+  { u: "telefonos/", compra: true, si: /\b(telefono|telefonos|celular|celulares|cel|movil|moviles|smartphone|smartphones|iphone|android)\b/, no: /\b(cargador|cable)\b/ },
+  { u: "articulos/ps5-o-xbox.html", compra: true, si: /\b(consola|consolas|ps5|playstation|xbox)\b/, no: /\b(ps6|helix|portatil)\b/ },
+  { u: "articulos/monitores-oled.html", compra: true, si: /\bmonitor(es)?\b/ },
+  { u: "articulos/cables-usb-c.html", compra: true, si: /\bcables?\b/ },
+  { u: "hub/my-craft-house/", si: /\b(sticker|stickers|calcomanias?|pegatinas?|tazas?|toppers?|manualidad\w*|baby shower|souvenirs?|recuerdos? (para|de)|my craft house|craft house|recordatorios?|decoracion)\b/ },
+  { u: "hub/servicios/", trozo: "Cómo trabajamos", si: /\b(cobran|cuesta|cuestan|precio|precios|tarifas?|vale)\b.*\b(paginas? web|sitios? web|comercial(es)?|logos?|volantes?|servicios|aplicacion a medida)\b/ },
+  { u: "hub/servicios/", si: /\b(mi|un|para) negocio\b|\b(hacen|hacer|hagan|crear|quiero|necesito|cobran|cuesta)\b.*\b(paginas? web|sitios? web|comercial(es)?|anuncios?|logos?|volantes?|aplicacion(es)?|apps?)\b|\b(sus|los) servicios\b|\bque servicios\b/ },
+  { u: "sobre.html", trozo: "Sobre OC²Tech", si: /\b(quien (es|esta|eres|hace|hizo|lleva)|quienes son)\b|\borlandy\b/, no: /\btrump\b/ },
+  { u: "sobre.html", h: "contacto", si: /\b(contact\w*|escribir(les)?|correo|email|redes sociales|instagram|tiktok|facebook)\b/, no: /\b(raro|falso|sospechos\w*|estafa|servicio|negocio|taza|sticker|llego)\b/ }
+];
+/* Preguntan por el asistente, o solo saludan */
+export const IDENTIDAD = /^(hola|buenas|buenos dias|buenas (tardes|noches)|saludos|hey|gracias|muchas gracias)$|\b(eres|son|es) (una? )?(persona|humano|robot|bot|ia|inteligencia artificial|chatgpt|claude|gemini)\b|\beres orlandy\b|^(quien|que) eres\b|\bcomo te llamas\b|^(que|en que) (puedes hacer|sabes|me puedes ayudar)/;
+export const COMPRAR = COMPRA;
+
+/* 4 preguntas por página. La clave es la carpeta o la página; "" es la portada y todo lo demás. */
+export const EJEMPLOS = {
+  "": ["¿Qué tele compro para un cuarto pequeño?", "¿Por qué va lento mi internet?", "Me llegó un mensaje raro del banco", "¿Los monitores OLED se queman?"],
+  "televisores/": ["¿Qué es HDMI 2.1?", "¿El OLED se quema?", "¿Conviene esperar a los modelos de 2027?", "¿Cómo quito el suavizado de movimiento?"],
+  "telefonos/": ["¿Qué es eSIM?", "¿Qué cargador necesita el Galaxy S26 Ultra?", "¿Cuánta batería tiene el iPhone 17?", "¿Qué miro si compro un teléfono barato?"],
+  "laptops/": ["¿Alcanza con 8 GB de RAM?", "¿Qué es RAM soldada?", "¿Qué pasa con las laptops Snapdragon?", "¿Qué cargador necesita una MacBook Air?"],
+  "armador/": ["¿Por qué está tan cara la RAM?", "¿Cuánto cuesta la RTX 5070?", "¿Conviene esperar a la próxima generación?", "¿Conviene un PC armado o prearmado?"],
+  "actualizar/": ["¿Por qué está tan cara la RAM?", "¿Cuánto cuesta la RTX 5060?", "¿Cómo activo el perfil XMP?", "Quiero armar un PC desde cero"],
+  "internet/": ["¿Cuánta velocidad necesita Netflix en 4K?", "¿Qué diferencia hay entre 2.4 y 5 GHz?", "¿Dónde pongo el router?", "No tengo cómo conectar un cable"],
+  "carga/": ["¿Un cargador más potente daña el equipo?", "¿Por qué un cable carga rápido y copia lento?", "¿Qué cargador necesita la Switch 2?", "¿Cómo reconozco un cable USB-C rápido?"],
+  "primer-dia/": ["¿Hasta cuándo puedo devolver en Best Buy?", "¿Cómo activo 120 Hz en la PS5?", "Encontré un punto que no cambia", "¿Cómo guardo la clave de Windows?"],
+  "estafa/": ["Ya pagué, ¿qué hago?", "¿Dónde denuncio una estafa en México?", "Me pidieron un código", "¿Cómo leo un enlace?"],
+  "hub/": ["¿Qué servicios tienen para negocios?", "¿Hacen páginas web?", "Quiero stickers para un cumpleaños", "¿Cómo trabajan?"],
+  "articulos/ps5-o-xbox.html": ["¿Cuánto cuesta la PS5 digital?", "¿Qué se sabe de la PS6?", "¿Cómo activo 120 Hz en la Xbox?", "¿Fortnite necesita suscripción?"],
+  "articulos/ps6-project-helix.html": ["¿Cuándo sale la PS6?", "¿Cuánto costaría Project Helix?", "¿PS5 o Xbox?", "¿Qué es Project Amethyst?"],
+  "articulos/monitores-oled.html": ["¿Cuánto cuesta un monitor OLED?", "¿Los monitores OLED se queman?", "¿Cómo pongo mi monitor a 180 Hz?", "¿Cómo busco un pixel muerto?"],
+  "articulos/cables-usb-c.html": ["¿Cómo reconozco un cable USB-C rápido?", "¿Un cargador más potente daña el equipo?", "¿Por qué carga lento mi teléfono?", "¿Qué es el e-marker?"],
+  "articulos/armar-pc-ram.html": ["¿Por qué está tan cara la RAM?", "Quiero armar un PC para jugar", "¿Conviene un PC armado o prearmado?", "¿Qué actualizo primero en mi PC?"],
+  "articulos/rastreo-chips-nvidia.html": ["¿Qué dice la ley S. 6088?", "¿Pueden apagar mi GeForce?", "¿Qué es Fleet Intelligence?", "¿Cómo un ping mide distancia?"],
+  "articulos/telefonos-baratos.html": ["¿Qué miro si compro un teléfono barato?", "¿Por qué subió Xiaomi sus precios?", "¿Qué celular me conviene?", "¿Y Xiaomi, OnePlus o Honor?"],
+  "articulos/windows-11-diciembre.html": ["¿Qué trae la KB5135566?", "¿Ya salió el buscador nuevo en español?", "¿Cómo guardo la clave de Windows?", "¿Qué actualizo primero en mi PC?"]
+};
