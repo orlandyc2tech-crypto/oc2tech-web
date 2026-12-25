@@ -168,6 +168,10 @@ input[type=checkbox] { width: 20px; height: 20px; flex: none; accent-color: var(
 .x { width: 40px; height: 40px; padding: 0; border: 0; background: none; font-size: 1.4rem; line-height: 1; color: var(--muted); }
 .ext summary { padding: 14px 0; font-weight: 600; cursor: pointer; } .pf { display: grid; gap: 12px; padding-top: 16px; } .pf .medidas { margin: 0; }
 
+.otras { margin-top: 20px; padding: 16px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--bg-alt); } .otras .mini { margin: 4px 0 12px; } #vista .otras .tiendas + h3 { margin-top: 20px; }
+#vista .sep { margin: 14px 0 8px; font-size: 1.05rem; } .montada { grid-column: 1 / -1; } .edita { margin: 10px 0 0; } .edita .lk { margin-right: 14px; }
+#fpropia { display: grid; gap: 14px; margin-top: 16px; } #fpropia > label:not(.sw) { display: block; font-weight: 600; font-size: .95rem; } #fpropia small { color: var(--muted); font-weight: 400; }
+#fpropia label:not(.sw) :is(input, select) { display: block; width: 100%; min-height: 46px; margin-top: 4px; padding: 8px 12px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--carta); font-size: 1rem; font-weight: 400; } #fpropia .actions { margin: 4px 0 0; }
 .falta { font-weight: 500; }
 .compra .foto { width: 76px; height: 60px; }
 .compra article { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 10px 16px; padding: 18px 0; border-top: 1px solid var(--line); }

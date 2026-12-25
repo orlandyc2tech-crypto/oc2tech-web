@@ -1,7 +1,8 @@
 /* Catálogo del armador de PC de OC²Tech.
    Medidas y límites tomados de las fichas de los fabricantes.
    Para agregar una pieza: copiar una línea de su categoría, darle un id nuevo
-   (solo letras minúsculas y números) y cambiar los datos.
+   (solo letras minúsculas y números) y cambiar los datos. Otra versión del mismo
+   modelo aparece sola dentro de él. El nombre empieza por la marca.
    costo: 1 a 5, relativo a las demás piezas de la misma categoría. No es un precio. */
 window.OC2 = {
   revisado: "24 de diciembre de 2026",
@@ -56,6 +57,19 @@ window.OC2 = {
       que: "Su resolución decide cuánta tarjeta gráfica hace falta.",
       mirar: "Resolución, frecuencia y tipo de panel. Aquí se busca por características, no por un modelo concreto." }
   ],
+
+  /* Primero se elige el modelo y después la marca y la versión. Cada función dice a qué
+     modelo pertenece una pieza: k agrupa, n es el nombre que se ve y q lo que se busca en
+     las tiendas. Una pieza nueva entra sola en su modelo por sus datos (chip, vram, w...).
+     Las categorías que no están aquí se muestran pieza por pieza. */
+  modelo: {
+    gpu: p => ({ k: p.chip + p.vram, n: `${p.chip} de ${p.vram} GB`, q: `${p.chip} ${p.vram}GB graphics card` }),
+    placa: p => ({ k: p.chip + p.ram, n: `${p.chip} para ${p.socket}${p.socket === "LGA1700" ? ` con ${p.ram}` : ""}`, q: `${p.chip} ${p.socket}${p.socket === "LGA1700" ? " " + p.ram : ""} motherboard` }),
+    ram: p => ({ k: [p.tipo, p.gb, p.mhz].join(), n: `${p.gb} GB ${p.tipo}-${p.mhz}`, q: `${p.gb}GB (${p.mod}x${p.gb / p.mod}GB) ${p.tipo}-${p.mhz} desktop memory` }),
+    ssd: p => ({ k: p.tb + "," + p.gen, n: `${p.tb} TB NVMe Gen${p.gen}`, q: `${p.tb}TB NVMe Gen${p.gen} M.2 SSD` }),
+    ssd2: p => p.gen ? { k: p.tb + "," + p.gen, n: `${p.tb} TB NVMe Gen${p.gen}`, q: `${p.tb}TB NVMe Gen${p.gen} M.2 SSD` } : { k: p.tb + "hdd", n: `Disco duro de ${p.tb} TB`, q: `${p.tb}TB 3.5 inch SATA hard drive` },
+    fuente: p => ({ k: p.w + p.ff, n: `${p.w} W ${p.ff}`, q: `${p.w}W ${p.ff} power supply 80 Plus` })
+  },
 
   piezas: {
     cpu: [

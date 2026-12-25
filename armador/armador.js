@@ -1,6 +1,6 @@
 /* Pantallas del armador de PC. Los datos están en piezas.js y las reglas en motor.js. */
 (function () {
-  const D = window.OC2, M = window.MOTOR;
+  const D = window.OC2, M = window.MOTOR, P = window.PROPIAS;
   const $ = s => document.querySelector(s);
   const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const cat = id => D.categorias.find(c => c.id === id);
@@ -10,17 +10,28 @@
 
   /* ---------- Estado, guardado solo en este navegador ---------- */
   const CLAVE = "oc2armador";
-  const E = { lista: {}, precios: {}, guardadas: [], cat: null, hecho: null, solo: true, filtros: {}, orden: "rec", busca: "", comp: [], sinGpu: false,
+  const E = { mias: {}, mod: null, forma: null, lista: {}, precios: {}, guardadas: [], cat: null, hecho: null, solo: true, filtros: {}, orden: "rec", busca: "", comp: [], sinGpu: false,
     giro: true, abierto: false, vidrio: false, color: "#4D8DFF",
     perfil: { uso: "juegos", res: "1440p", costo: "1", tam: "libre", wifi: "si", marca: "libre" }, sug: null };
   try {
     const g = JSON.parse(localStorage.getItem(CLAVE)) || {};
     for (const k of ["lista", "precios", "guardadas", "perfil", "sinGpu"]) if (g[k] !== undefined) E[k] = g[k];
+    const enUso = new Set([E.lista, ...E.guardadas.map(x => x.lista)].flatMap(Object.values));
+    for (const c in g.mias || {}) for (const x of g.mias[c]) { const p = sumar(c, x); if (p && x.oculta) { p.oculta = 1; if (!enUso.has(p.id)) sacar(c, p.id); } }
     limpiar(E.lista);
   } catch (e) { /* sin almacenamiento, funciona igual */ }
+  /* Piezas propias: D.mias tiene las piezas armadas; en el navegador se guardan los datos escritos */
+  function sumar(c, x) {
+    const p = cat(c) && P.armar(c, x); if (!p) return null;
+    const l = D.mias[c] = D.mias[c] || [], ya = l.find(o => o.id === p.id); if (ya) return ya;
+    if (l.length >= P.MAX) return null;
+    l.push(p); return p;
+  }
+  function sacar(c, id) { D.mias[c] = (D.mias[c] || []).filter(p => p.id !== id); }
+  const mias = c => (D.mias[c] || []).filter(p => !p.oculta);
   function limpiar(l) { for (const k in l) if (!cat(k) || !M.pieza(k, l[k])) delete l[k]; return l; }
   function guardar() {
-    try { localStorage.setItem(CLAVE, JSON.stringify({ lista: E.lista, precios: E.precios, guardadas: E.guardadas, perfil: E.perfil, sinGpu: E.sinGpu })); } catch (e) {}
+    try { localStorage.setItem(CLAVE, JSON.stringify({ mias: Object.fromEntries(Object.entries(D.mias).map(([c, l]) => [c, l.map(p => p.oculta ? { ...p.crudo, oculta: 1 } : p.crudo)])), lista: E.lista, precios: E.precios, guardadas: E.guardadas, perfil: E.perfil, sinGpu: E.sinGpu })); } catch (e) {}
   }
 
   /* ---------- Dibujos ---------- */
@@ -45,7 +56,7 @@
 
   /* Dibujo propio a escala aproximada, según las medidas de cada pieza. */
   function dibujo(c, p) {
-    let g = "";
+    let g = ""; p = P.para3d(c, p);
     if (c === "gpu") {
       const w = p.mm * .36, x = 70 - w / 2, r = p.fans === 3 ? Math.min(w / 7, 17) : Math.min(w / 5, 17);
       g = `<path d="M${x} 20v52"/><rect x="${x}" y="25" width="${w}" height="42" rx="4"/>`;
@@ -82,37 +93,40 @@
   }
 
   /* ---------- Fichas, filtros y enlaces ---------- */
-  const m2txt = m => m.map(g => "Gen" + g).join(", ");
+  const m2txt = m => m[0] === "?" ? `${m.length}` : m.map(g => "Gen" + g).join(", "), con = (v, u) => v === undefined ? v : v + u;
   const FICHA = {
-    cpu: p => [["Zócalo", p.socket], ["Núcleos / hilos", `${p.nuc} / ${p.hil}`], ["Frecuencia máxima", p.ghz.toFixed(1) + " GHz"], ["Consumo máximo", p.w + " W"], ["Gráficos integrados", p.igpu === "básicos" ? "Sí, básicos" : p.igpu || "No"], ["Disipador incluido", p.stock === 1 ? "Sí" : p.stock ? "Por confirmar" : "No"], ["RAM", p.ram.join(" o ")]],
-    placa: p => [["Zócalo", p.socket], ["Tamaño", M.FF[p.ff]], ["RAM", `${p.ram}, ${p.slots} ranuras, ${p.max} GB`], ["Ranuras M.2", m2txt(p.m2)], ["Puertos SATA", p.sata], ["Wi-Fi", p.wifi || "No"], ["Chipset", p.chip]],
-    ram: p => [["Tipo", p.tipo], ["Capacidad", p.gb + " GB"], ["Módulos", `${p.mod} de ${p.gb / p.mod} GB`], ["Velocidad", p.mhz + " MT/s"], ["Latencia", "CL" + p.cl]],
-    gpu: p => [["Chip", p.chip], ["VRAM", p.vram + " GB"], ["Largo", p.mm + " mm"], ["Consumo", p.w + " W"], ["Fuente que pide", p.psu + " W"], ["Conector", p.h ? "12V-2x6" : `${p.p8} de 8 pines`], ["Orientada a", p.res]],
+    cpu: p => [["Zócalo", p.socket], ["Núcleos / hilos", p.nuc && `${p.nuc} / ${p.hil}`], ["Frecuencia máxima", p.ghz && p.ghz.toFixed(1) + " GHz"], ["Consumo máximo", con(p.w, " W")], ["Gráficos integrados", p.igpu === "básicos" ? "Sí, básicos" : p.igpu || "No"], ["Disipador incluido", p.stock === 1 ? "Sí" : p.stock ? "Por confirmar" : "No"], ["RAM", p.ram.join(" o ")]],
+    placa: p => [["Zócalo", p.socket], ["Tamaño", M.FF[p.ff]], ["RAM", `${p.ram}, ${p.slots} ranuras${p.max ? `, ${p.max} GB` : ""}`], ["Ranuras M.2", m2txt(p.m2)], ["Puertos SATA", p.sata], ["Wi-Fi", p.wifi || "No"], ["Chipset", p.chip]],
+    ram: p => [["Tipo", p.tipo], ["Capacidad", p.gb + " GB"], ["Módulos", `${p.mod} de ${p.gb / p.mod} GB`], ["Velocidad", con(p.mhz, " MT/s")], ["Latencia", p.cl && "CL" + p.cl]],
+    gpu: p => [["Chip", p.chip], ["VRAM", con(p.vram, " GB")], ["Largo", con(p.mm, " mm")], ["Consumo", con(p.w, " W")], ["Fuente que pide", con(p.psu, " W")], ["Conector", p.h ? "12V-2x6" : p.p8 === undefined ? p.p8 : p.p8 ? `${p.p8} de 8 pines` : "No lleva"], ["Orientada a", p.res]],
     ssd: p => [["Capacidad", p.tb + " TB"], ["Tipo", p.tipo], ...(p.gen ? [["Interfaz", "PCIe Gen" + p.gen]] : [])],
-    caja: p => [["Placas", p.ff.map(f => M.FF[f]).join(", ")], ["Tarjeta gráfica", `hasta ${p.gpu} mm`], ["Disipador", `hasta ${p.alt} mm`], ["Radiador mayor", Math.max(...Object.values(p.rad).flat()) + " mm"], ["Ventiladores", p.fans || "No incluye"], ["Fuente", p.psu.join(" o ")], ["Bahías de 3.5\"", p.bah]],
-    disipador: p => [["Tipo", p.tipo], [p.rad ? "Radiador" : "Altura", p.incluido ? "Según procesador" : (p.rad || p.alt) + " mm"], ["Rinde bien hasta", `${p.cap} W (estimado)`], ...(p.incluido ? [] : [["Zócalos", "AM4, AM5, LGA1700, LGA1851"]])],
-    fuente: p => [["Potencia", p.w + " W"], ["Formato", p.ff], ["Largo", p.mm + " mm"], ["Conector 12V-2x6", p.h || "No"], ["Conectores de 8 pines", p.p8a ? `${p.p8} más ${p.p8a} con adaptador` : p.p8], ["Certificación", "80 Plus " + p.ef]],
+    caja: p => [["Placas", p.ff.map(f => M.FF[f]).join(", ")], ["Tarjeta gráfica", p.gpu && `hasta ${p.gpu} mm`], ["Disipador", p.alt && `hasta ${p.alt} mm`], ["Radiador mayor", p.rad && (Object.values(p.rad).flat().length ? Math.max(...Object.values(p.rad).flat()) + " mm" : "Ninguno")], ["Ventiladores", p.fans === undefined ? p.fans : p.fans || "No incluye"], ["Fuente", p.psu && p.psu.join(" o ")], ["Bahías de 3.5\"", p.bah]],
+    disipador: p => [["Tipo", p.tipo], [p.rad ? "Radiador" : "Altura", p.incluido ? "Según procesador" : con(p.rad || p.alt, " mm")], ["Rinde bien hasta", p.cap && `${p.cap} W (estimado)`], ...(p.incluido || p.propia ? [] : [["Zócalos", "AM4, AM5, LGA1700, LGA1851"]])],
+    fuente: p => [["Potencia", p.w + " W"], ["Formato", p.ff], ["Largo", con(p.mm, " mm")], ["Conector 12V-2x6", p.h === undefined ? p.h : p.h ? p.propia ? "Sí" : p.h : "No"], ["Conectores de 8 pines", p.p8a ? `${p.p8} más ${p.p8a} con adaptador` : p.p8], ["Certificación", p.ef && "80 Plus " + p.ef]],
     vent: p => [["Cantidad", p.cant], ["Tamaño", p.mm + " mm"]],
     so: p => [["Licencia", p.lic]],
     monitor: p => [["Resolución", p.res], ["Frecuencia", (p.hz === 60 ? "" : "desde ") + p.hz + " Hz"]]
   };
   FICHA.ssd2 = FICHA.ssd;
+  /* Lo que no se sabe de una pieza propia no se muestra */
+  const ficha = (c, p) => FICHA[c](p).filter(x => x[1] !== undefined && x[1] !== null);
+  const marca = p => (p.n.match(/^(Cooler Master|Fractal Design|Lian Li|be quiet!|\S+)/) || [""])[0];
   const COSTO = ["", "Muy bajo", "Bajo", "Medio", "Alto", "Muy alto"];
   const FILTRO = {
     cpu: { Marca: p => p.n.split(" ")[0], Zócalo: p => p.socket, "Gráficos integrados": p => p.igpu ? "Sí" : "No" },
-    placa: { Zócalo: p => p.socket, Tamaño: p => M.FF[p.ff], RAM: p => p.ram, "Wi-Fi": p => p.wifi ? "Sí" : "No" },
-    ram: { Tipo: p => p.tipo, Capacidad: p => p.gb + " GB" },
-    gpu: { "Marca del chip": p => p.marca, VRAM: p => p.vram + " GB", "Orientada a": p => p.res },
-    ssd: { Capacidad: p => p.tb + " TB", Interfaz: p => "Gen" + p.gen },
+    placa: { Marca: marca, Zócalo: p => p.socket, Tamaño: p => M.FF[p.ff], RAM: p => p.ram, "Wi-Fi": p => p.wifi ? "Sí" : "No" },
+    ram: { Marca: marca, Tipo: p => p.tipo, Capacidad: p => p.gb + " GB" },
+    gpu: { Marca: marca, "Marca del chip": p => p.marca, VRAM: p => p.vram + " GB", "Orientada a": p => p.res },
+    ssd: { Marca: marca, Capacidad: p => p.tb + " TB", Interfaz: p => "Gen" + p.gen },
     ssd2: { Tipo: p => p.tipo, Capacidad: p => p.tb + " TB" },
-    caja: { Tamaño: p => M.FF[p.tam], Ventiladores: p => p.fans ? "Incluidos" : "No incluye" },
-    disipador: { Tipo: p => p.tipo },
-    fuente: { Potencia: p => p.w + " W", Formato: p => p.ff },
+    caja: { Marca: marca, Tamaño: p => M.FF[p.tam], Ventiladores: p => p.fans ? "Incluidos" : "No incluye" },
+    disipador: { Marca: p => p.incluido ? "Incluido" : marca(p), Tipo: p => p.tipo },
+    fuente: { Marca: marca, Potencia: p => p.w + " W", Formato: p => p.ff },
     vent: { Tamaño: p => p.mm + " mm" }, so: {}, monitor: { Resolución: p => p.res }
   };
-  const costo = p => p.costo ? `<span class="costo" title="Costo relativo dentro de su categoría" aria-label="Costo relativo: ${COSTO[p.costo]}">${"$".repeat(p.costo)}<i>${"$".repeat(5 - p.costo)}</i></span>` : `<span class="costo">${p.incluido ? "Incluido" : "Gratis"}</span>`;
+  const costo = p => p.costo ? `<span class="costo" title="Costo relativo dentro de su categoría" aria-label="Costo relativo: ${COSTO[p.costo]}">${"$".repeat(p.costo)}<i>${"$".repeat(5 - p.costo)}</i></span>` : `<span class="costo">${p.propia ? p.tengo ? "Ya la tienen" : "Agregada por ustedes" : p.incluido ? "Incluido" : "Gratis"}</span>`;
   const enlace = (t, p) => t.url.replace("{q}", encodeURIComponent(p.q || p.n)) + t.afiliado;
-  const tiendas = p => p.incluido ? '<p class="mini">No se compra aparte.</p>' : p.oficial ? `<div class="tiendas"><a href="${p.oficial}" target="_blank" rel="noopener noreferrer">${p.oficialN}</a></div>`
+  const tiendas = p => p.tengo ? '<p class="mini">Marcada como pieza que ya tienen.</p>' : p.incluido ? '<p class="mini">No se compra aparte.</p>' : p.oficial ? `<div class="tiendas"><a href="${p.oficial}" target="_blank" rel="noopener noreferrer">${p.oficialN}</a></div>`
     : `<div class="tiendas">${D.tiendas.map(t => `<a href="${esc(enlace(t, p))}" target="_blank" rel="noopener noreferrer${t.afiliado ? " sponsored" : ""}">${t.nombre}<span class="sr"> (busca ${esc(p.n)}, se abre en otra pestaña)</span></a>`).join("")}</div>`;
   const dinero = n => "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const leerPrecio = v => { const n = parseFloat(String(v || "").replace(/[^0-9.]/g, "")); return isFinite(n) && n > 0 ? n : 0; };
@@ -136,23 +150,23 @@
     const barra = (t, v, max, u) => f.push(`<div class="med${v > max ? " mal" : ""}"><span>${t}</span><b>${v} de ${max} ${u}</b><i><u style="width:${Math.min(100, v / max * 100)}%"></u></i></div>`);
     const c = M.consumo(b);
     if (b.fuente && c.total) barra("Consumo máximo estimado", c.total, b.fuente.w, "W");
-    if (b.gpu && b.caja) barra("Largo de la tarjeta gráfica", b.gpu.mm, b.caja.gpu, "mm");
-    if (b.disipador && b.caja && b.disipador.alt && !b.disipador.incluido) barra("Altura del disipador", b.disipador.alt, b.caja.alt, "mm");
+    if (b.gpu && b.caja && b.gpu.mm && b.caja.gpu) barra("Largo de la tarjeta gráfica", b.gpu.mm, b.caja.gpu, "mm");
+    if (b.disipador && b.caja && b.disipador.alt && b.caja.alt && !b.disipador.incluido) barra("Altura del disipador", b.disipador.alt, b.caja.alt, "mm");
     return f.length ? `<div class="medidas">${f.join("")}</div>` : "";
   }
   /* Precio de referencia [bajo, alto, estimado]. Un NVMe cuesta lo mismo como disco principal o como segundo */
   const TABLA = { ...((window.ACT || {}).precios || {}), ...D.precios };
   const FECHA = "24 de diciembre de 2026";
-  const ref = p => { if (p.incluido || p.oficial) return [0, 0]; const v = TABLA[p.id] || TABLA[p.id.replace(/^x2/, "")]; return v ? [v[0], v[1], v.length > 3 ? v[4] : v[2]] : null; };
+  const ref = p => { if (p.incluido || p.oficial || p.tengo) return [0, 0]; const v = TABLA[p.id] || TABLA[p.id.replace(/^x2/, "")]; return v ? [v[0], v[1], v.length > 3 ? v[4] : v[2]] : null; };
   const usd = n => "$" + Math.round(n).toLocaleString("en-US");
   const rango = (a, b) => b - a < 1 ? usd(a) : `${usd(a)} a ${usd(b)}`;
   /* Suma: manda el precio anotado; si no hay, el de referencia. Lo que no tiene precio se nombra, no se suma como cero */
   function total(lista = E.lista, propios = true) {
-    const t = { bajo: 0, alto: 0, mios: 0, est: 0, sin: [], n: 0 };
+    const t = { bajo: 0, alto: 0, mios: 0, est: 0, sin: [], mia: [], tengo: 0, n: 0 };
     for (const c of D.categorias) {
       const p = lista[c.id] && M.pieza(c.id, lista[c.id]); if (!p) continue;
-      const v = propios ? leerPrecio((E.precios[p.id] || {}).v) : 0, q = ref(p); t.n++;
-      if (v) { t.bajo += v; t.alto += v; t.mios++; } else if (q) { t.bajo += q[0]; t.alto += q[1]; if (q[2]) t.est++; } else t.sin.push(M.corto(p.n));
+      const v = propios ? leerPrecio((E.precios[p.id] || {}).v) : 0, q = ref(p); t.n++; if (p.tengo) { t.tengo++; continue; }
+      if (v) { t.bajo += v; t.alto += v; t.mios++; } else if (q) { t.bajo += q[0]; t.alto += q[1]; if (q[2]) t.est++; } else (p.propia ? t.mia : t.sin).push(M.corto(p.n));
     }
     return t;
   }
@@ -162,6 +176,8 @@
     const ex = [lista.monitor && "monitor", lista.so && lista.so !== "linux" && "Windows"].filter(Boolean); if (ex.length) z.push(`Incluye ${ex.join(" y ")}.`);
     if (t.mios) z.push(t.mios === 1 ? "Usa 1 precio anotado por ustedes." : `Usa ${t.mios} precios anotados por ustedes.`);
     if (t.est) z.push(t.est === 1 ? "Una pieza va con precio estimado." : `${t.est} piezas van con precio estimado.`);
+    if (t.tengo) z.push(t.tengo === 1 ? "Una pieza ya la tienen y no suma." : `${t.tengo} piezas ya las tienen y no suman.`);
+    if (t.mia.length) z.push(`No incluye ${esc(t.mia.join(", "))}: anoten su precio en la lista.`);
     if (t.sin.length) z.push(`No incluye ${esc(t.sin.join(", "))}: no encontramos un precio fiable.`);
     return `<span>Total aproximado<small>Precios de Estados Unidos al ${FECHA}, sin impuestos ni envío.${z.length ? " " + z.join(" ") : ""}</small></span><b>${rango(t.bajo, t.alto)}</b>`;
   }
@@ -185,6 +201,7 @@
     <section class="ar-sec"><div class="ar-wrap faq"><h2>Antes de comprar</h2>
       <details><summary>¿Qué tan exacto es el total?</summary><p>Es una referencia, no una cotización. Usa precios vistos en tiendas de Estados Unidos hasta el ${FECHA}; unos pocos son de octubre y noviembre. La página no consulta las tiendas en tiempo real, y la RAM, los SSD y las tarjetas gráficas cambian cada semana. Donde no apareció el modelo exacto a buen precio, el valor se estimó con piezas equivalentes y se indica. En la lista pueden anotar el precio que encuentren y el total lo usa. Los signos $ solo comparan piezas de la misma categoría.</p></details>
       <details><summary>¿Los enlaces garantizan que la pieza esté disponible?</summary><p>No. Cada enlace busca el modelo exacto en la tienda. Puede haber versiones parecidas, vendedores externos o que esté agotado. Comparen el nombre completo y miren quién vende y quién envía.</p></details>
+      <details><summary>¿Por qué no aparece la versión que buscan?</summary><p>El catálogo se llena a mano, con piezas cuya ficha del fabricante revisamos. Primero se escoge el modelo y después la marca y la versión. Para ver las demás, cada modelo tiene “Ver todas en la tienda”. Si la suya no está, “La mía no está en la lista” permite agregarla con sus medidas y conectores. También sirve para una pieza que ya tienen: no suma al total.</p></details>
       <details><summary>¿Qué revisa el armador?</summary><p>Zócalo, tipo y cantidad de RAM, tamaño de la placa, largo de la tarjeta gráfica, altura del disipador, radiadores, formato y potencia de la fuente, conectores de energía, ranuras M.2 y versiones de BIOS que pueden dar problemas.</p></details>
       <details><summary>¿De dónde salen los datos?</summary><p>Las medidas y los límites principales salen de las fichas de los fabricantes. Algunos datos de disipadores y memorias se tomaron de tiendas y catálogos. La capacidad de los disipadores en vatios es una estimación propia. Antes de pagar, confirmen el modelo exacto en la página del fabricante.</p></details>
       <details><summary>¿Conviene esperar a la próxima generación?</summary><p>Rumor: AMD Zen 6 e Intel Nova Lake para escritorio se esperan en 2027, según varios medios especializados. Ninguno de los dos está a la venta el ${D.revisado}. Nova Lake usaría un zócalo distinto, LGA1954. Si el PC hace falta ahora, esa espera no tiene fecha firme.</p></details>
@@ -216,23 +233,80 @@
   }
 
   /* Taller: el PC en 3D a un lado y las opciones al otro */
-  const foto = (c, p) => `<img class="foto" src="img/${p.id}.webp" width="300" height="225" alt="" loading="lazy" data-c="${c}" data-id="${p.id}">`;
+  const foto = (c, p) => p.propia ? `<span class="foto">${dibujo(c, p)}</span>` : `<img class="foto" src="img/${p.id}.webp" width="300" height="225" alt="" loading="lazy" data-c="${c}" data-id="${p.id}">`;
   function vArmar() {
     return `<h1 class="sr">Armar el PC</h1><div class="taller"><div class="hueco" data-m="armar"></div>
       <nav class="pasos" aria-label="Piezas"></nav><section id="lateral" aria-live="off"></section></div>`;
   }
   const pasosHTML = () => D.categorias.map(x => `<button data-a="cat" data-c="${x.id}" id="p-${x.id}"${x.id === E.cat ? ' aria-current="true"' : ""} class="${E.lista[x.id] ? "si" : ""}">${icono(x.id)}<span>${x.nombre}</span>${E.lista[x.id] ? '<span class="sr">, elegido</span>' : ""}</button>`).join("");
   const siguiente = () => { const i = BASE.findIndex(c => c.id === E.cat); return [...BASE.slice(i + 1), ...BASE].find(c => !E.lista[c.id] && !omitible(c) && c.id !== E.cat); };
+  /* Textos de cada categoría para "Ver todas en la tienda" y "La mía no está en la lista".
+     q es la búsqueda general; si ya hay piezas elegidas, se afina con ellas. */
+  const OTRAS = {
+    cpu: { todas: "todos los procesadores", mia: "El mío no está en la lista", su: "su procesador", q: l => (l.placa ? l.placa.socket + " " : "") + "desktop processor" },
+    placa: { todas: "todas las placas madre", mia: "La mía no está en la lista", su: "su placa madre", q: l => (l.cpu ? l.cpu.socket + " " : "") + "motherboard" },
+    ram: { todas: "todas las memorias", mia: "La mía no está en la lista", su: "su memoria RAM", q: l => (l.placa ? l.placa.ram + " " : "") + "desktop memory kit" },
+    gpu: { todas: "todas las tarjetas gráficas", mia: "La mía no está en la lista", su: "su tarjeta gráfica", q: () => "graphics card" },
+    ssd: { todas: "todos los SSD", mia: "El mío no está en la lista", su: "su SSD", q: () => "NVMe M.2 SSD" },
+    ssd2: { todas: "todos los discos", mia: "El mío no está en la lista", su: "su segundo disco", q: () => "internal hard drive" },
+    caja: { todas: "todos los gabinetes", mia: "El mío no está en la lista", su: "su gabinete", q: l => (l.placa ? { ATX: "ATX", mATX: "micro ATX", ITX: "mini ITX" }[l.placa.ff] : "ATX") + " PC case" },
+    disipador: { todas: "todos los disipadores", mia: "El mío no está en la lista", su: "su disipador", q: l => "CPU cooler" + (l.cpu ? " " + l.cpu.socket : "") },
+    fuente: { todas: "todas las fuentes", mia: "La mía no está en la lista", su: "su fuente", q: l => (l.caja && l.caja.psu && !l.caja.psu.includes("ATX") ? "SFX" : "ATX") + " power supply 80 Plus Gold" },
+    vent: { todas: "todos los ventiladores", mia: "Los míos no están en la lista", su: "sus ventiladores", q: () => "120mm PC case fan" }
+  };
+  const PASO2 = {
+    gpu: "El chip es el mismo. Cambian el largo, los conectores, el ruido y el precio.",
+    placa: "El chipset es el mismo. Cambian el tamaño, las ranuras M.2, el Wi-Fi y los puertos.",
+    ram: "La capacidad y la velocidad son las mismas. Cambian la latencia, la altura y el precio.",
+    ssd: "La capacidad y la interfaz son las mismas. Cambian la velocidad, la garantía y el precio.",
+    ssd2: "La capacidad es la misma. Cambian la velocidad, la garantía y el precio.",
+    fuente: "La potencia es la misma. Cambian los conectores, el largo, la eficiencia y el precio."
+  };
+  const modelo = p => p.propia || !D.modelo[E.cat] ? null : D.modelo[E.cat](p);
+  const enModelo = () => E.mod && D.modelo[E.cat] ? D.piezas[E.cat].filter(p => modelo(p).k === E.mod) : [];
+  /* Lo que hay que mirar en una versión que no está aquí, según lo ya elegido */
+  function limiteHTML() {
+    const b = M.abrir(E.lista), t = [];
+    if (E.cat === "gpu" && b.caja && b.caja.gpu) t.push(`En su gabinete caben tarjetas de hasta ${b.caja.gpu} mm de largo.`);
+    if (E.cat === "gpu" && b.fuente) t.push(`Su fuente es de ${b.fuente.w} W.`);
+    if (E.cat === "placa" && b.caja && b.caja.ff) t.push(`Su gabinete acepta placas ${b.caja.ff.map(f => M.FF[f]).join(", ").replace(/, ([^,]*)$/, " o $1")}.`);
+    if (E.cat === "ram" && b.placa) t.push(`Su placa madre usa ${b.placa.ram}.`);
+    if (E.cat === "fuente" && b.caja && b.caja.psu) t.push(`Su gabinete acepta fuentes ${b.caja.psu.join(" o ")}${b.caja.psuMm ? ` de hasta ${b.caja.psuMm} mm de largo` : ""}.`);
+    if (E.cat === "disipador" && b.caja && b.caja.alt) t.push(`En su gabinete caben disipadores de hasta ${b.caja.alt} mm de alto.`);
+    if (E.cat === "caja" && b.gpu && b.gpu.mm) t.push(`Su tarjeta gráfica mide ${b.gpu.mm} mm de largo.`);
+    return t.join(" ");
+  }
+  function otrasHTML(m) {
+    const o = OTRAS[E.cat]; if (!o) return "";
+    const lim = limiteHTML(), q = m ? { n: m.n, q: m.q } : { n: o.todas, q: o.q(M.abrir(E.lista)) };
+    return `<div class="otras"><h3>Ver todas en la tienda</h3><p class="mini">${m ? `Aquí van las versiones que revisamos. Cada tienda muestra las demás de ${esc(m.n)}, con precio y disponibilidad del día.` : `Aquí van piezas revisadas a mano. Cada tienda muestra ${o.todas}.`}${lim ? ` ${lim}` : ""}</p>${tiendas(q)}
+      <h3>${o.mia}</h3><p class="mini">Agreguen ${o.su} con los datos de su ficha y revisamos si encaja con el resto.</p><button class="b2" data-a="propia" id="propia">${o.mia}</button></div>`;
+  }
+  function formaHTML() {
+    const f = E.forma, o = OTRAS[E.cat], v = f.v || {};
+    return `<div class="cab"><button class="lk" data-a="nopropia" id="nopropia">Volver</button><h2 id="h-cat" tabindex="-1">${f.id ? "Cambiar" : "Agregar"} ${o.su}</h2></div>
+      <p class="mini">${f.m ? `Los datos vienen llenos con lo habitual en ${esc(f.m)}. Compárenlos con la ficha de la suya y corrijan lo que cambie.` : "Los datos están en la ficha del fabricante o en la página de la tienda."} Lo que dejen vacío queda sin revisar.</p>
+      <form id="fpropia"><label>Marca y modelo<input name="n" id="fp-n" maxlength="80" required autocomplete="off" value="${esc(v.n || "")}"></label>
+      ${P.CAMPOS[E.cat].map(q => `<label>${q.t}${q.u ? ` (${q.u})` : ""}${q.req ? "" : " <small>opcional</small>"}${q.op ? `<select name="${q.k}" id="fp-${q.k}"${q.req ? " required" : ""}>${q.req && !v[q.k] ? '<option value="">Elijan</option>' : ""}${q.op.map(([a, t]) => `<option value="${a}"${String(v[q.k] === undefined ? (q.req ? "?" : "") : v[q.k]) === a ? " selected" : ""}>${t}</option>`).join("")}</select>`
+        : `<input name="${q.k}" id="fp-${q.k}" type="number" inputmode="decimal" min="${q.min}" max="${q.max}" step="${q.k === "tb" ? "any" : 1}"${q.req ? " required" : ""} value="${esc(v[q.k] === undefined ? "" : v[q.k])}">`}</label>`).join("")}
+      <label>Precio que encontraron ($) <small>opcional</small><input name="precio" id="fp-precio" inputmode="decimal" autocomplete="off" value="${esc(f.precio || "")}"></label>
+      <label class="sw"><input type="checkbox" name="tengo" id="fp-tengo"${v.tengo ? " checked" : ""}><span>Ya la tenemos: no se compra ni suma al total</span></label>
+      <div class="actions"><button class="btn btn-primary">${f.id ? "Guardar cambios" : "Agregar a mi PC"}</button></div><p class="mini">Queda solo en este navegador.</p></form>`;
+  }
   function lateralHTML() {
     if (!E.cat) return panelHTML();
-    const c = cat(E.cat), sig = siguiente(), f = Object.values(E.filtros[E.cat] || {}).flat().length, p = E.lista[E.cat] && M.pieza(E.cat, E.lista[E.cat]);
+    if (E.forma) return formaHTML();
+    const c = cat(E.cat), sig = siguiente(), p = E.lista[E.cat] && M.pieza(E.cat, E.lista[E.cat]), vs = enModelo(), m = vs.length ? modelo(vs[0]) : null;
+    const hecho = p ? `<div class="hecho"><span><b>Montado:</b> ${esc(p.n)}</span>${sig ? `<button class="sel" data-a="cat" data-c="${sig.id}" id="sig">Sigue: ${sig.nombre}</button>` : `<a class="sel" href="#lista">Ver tiendas</a>`}</div>` : "";
+    if (m) return `<div class="cab"><button class="lk" data-a="modelos" id="modelos">Ver todos los modelos</button><h2 id="h-cat" tabindex="-1">${esc(m.n)}</h2></div>${hecho}
+      <p class="mini">Paso 2 de 2: escojan marca y versión. ${PASO2[E.cat]}</p><div id="res">${resHTML()}</div>${otrasHTML(m)}`;
     return `<div class="cab"><button class="lk" data-a="todo" id="todo">Ver todo el PC</button><h2 id="h-cat" tabindex="-1">${c.nombre}</h2></div>
-      ${p ? `<div class="hecho"><span><b>Montado:</b> ${esc(p.n)}</span>${sig ? `<button class="sel" data-a="cat" data-c="${sig.id}" id="sig">Sigue: ${sig.nombre}</button>` : `<a class="sel" href="#lista">Ver tiendas</a>`}</div>` : ""}
+      ${hecho}
       <details class="guia"${E.guia === false ? "" : " open"}><summary>Qué es y qué mirar</summary><p>${c.que}</p><p>${c.mirar}</p></details>
       ${c.opcional ? `<p class="mini">${c.opcional} <button class="lk" data-a="singpu" id="singpu">${E.sinGpu ? "Sí quiero tarjeta gráfica" : "Seguir sin tarjeta gráfica"}</button></p>` : ""}
       <div class="buscar"><label class="sr" for="busca">Buscar</label><input id="busca" type="search" placeholder="Buscar" value="${esc(E.busca)}">
         <label class="sr" for="orden">Ordenar</label><select id="orden">${[["rec", "Orden del catálogo"], ["baja", "Menor costo"], ["alta", "Mayor costo"], ["az", "Nombre"]].map(o => `<option value="${o[0]}"${E.orden === o[0] ? " selected" : ""}>${o[1]}</option>`).join("")}</select></div>
-      ${filtrosHTML()}<div id="res">${resHTML()}</div>`;
+      ${filtrosHTML()}<div id="res">${resHTML()}</div>${otrasHTML()}`;
   }
   function filtrosHTML() {
     const ps = D.piezas[E.cat], f = E.filtros[E.cat] || {}, grupos = { ...FILTRO[E.cat], Costo: p => COSTO[p.costo] || "Sin costo" };
@@ -242,29 +316,55 @@
         return v.length < 2 ? "" : `<fieldset><legend>${t}</legend>${v.map((x, i) => `<label><input type="checkbox" id="f-${esc(t.replace(/\W/g, ""))}-${i}" data-f="${esc(t)}" value="${esc(x)}"${(f[t] || []).includes(x) ? " checked" : ""}> ${esc(x)}</label>`).join("")}</fieldset>`; }).join("")}</div>
       ${Object.values(f).flat().length ? '<button class="lk" data-a="limpiaf" id="limpiaf">Quitar filtros</button>' : ""}</details>`;
   }
+  const ORDEN = { baja: (a, b) => a.p.costo - b.p.costo, alta: (a, b) => b.p.costo - a.p.costo, az: (a, b) => a.p.n.localeCompare(b.p.n) };
+  const mirada = p => ({ p, x: M.choques(E.lista, E.cat, p.id) });
+  const compbar = () => E.comp.length ? `<div class="compbar"><span>${E.comp.length} de 3 para comparar</span><button class="b2" data-a="comparar" id="comparar"${E.comp.length < 2 ? " disabled" : ""}>Comparar</button><button class="lk" data-a="nocomp" id="nocomp">Vaciar</button></div>` : "";
+  const cuenta = (bien, fuera, que) => `<p class="cuenta">${bien === 1 ? `1 ${que[0]} compatible` : `${bien} ${que[1]} compatibles`}${fuera ? `. ${fuera === 1 ? "1 no encaja" : fuera + " no encajan"} con su lista. <button class="lk" data-a="solo" id="versolo">${E.solo ? "Ver también y el motivo" : "Ocultar"}</button>` : ""}</p>`;
   function resHTML() {
     const f = E.filtros[E.cat] || {}, grupos = { ...FILTRO[E.cat], Costo: p => COSTO[p.costo] || "Sin costo" };
-    const q = E.busca.toLowerCase().split(/\s+/).filter(Boolean);
-    const todo = D.piezas[E.cat].filter(p => Object.entries(f).every(([t, v]) => !v.length || v.includes(grupos[t](p))) && q.every(w => p.n.toLowerCase().includes(w)))
-      .map(p => ({ p, x: M.choques(E.lista, E.cat, p.id) }));
-    const buenas = todo.filter(o => !o.x.length), fuera = todo.length - buenas.length;
-    let v = E.solo ? todo.filter(o => !o.x.length || E.lista[E.cat] === o.p.id) : [...buenas, ...todo.filter(o => o.x.length)];
-    const s = { baja: (a, b) => a.p.costo - b.p.costo, alta: (a, b) => b.p.costo - a.p.costo, az: (a, b) => a.p.n.localeCompare(b.p.n) }[E.orden];
-    if (s) v.sort(s);
+    const q = E.busca.toLowerCase().split(/\s+/).filter(Boolean), propias = mias(E.cat).map(mirada);
+    const pasa = p => Object.entries(f).every(([t, v]) => !v.length || v.includes(grupos[t](p))) && q.every(w => (p.n + (modelo(p) ? " " + modelo(p).n : "")).toLowerCase().includes(w));
+    const base = E.mod ? enModelo() : D.piezas[E.cat], todo = base.filter(pasa).map(mirada), quedan = base.length - todo.length;
+    const suyas = propias.length && !E.mod ? `<h3 class="sep">${propias.length === 1 ? "Agregada por ustedes" : "Agregadas por ustedes"}</h3><div class="grid">${propias.map(({ p, x }) => tarjeta(p, x)).join("")}</div>` : "";
+    const vacio = '<p class="vacio">Ninguna pieza cumple con todo. Quiten algún filtro o cambien otra pieza de la lista.</p>';
+    if (D.modelo[E.cat] && !E.mod) {
+      const g = new Map(); for (const o of todo) { const m = modelo(o.p); g.has(m.k) || g.set(m.k, { m, l: [] }); g.get(m.k).l.push(o); }
+      const l = [...g.values()].map(o => ({ ...o, bien: o.l.filter(v => !v.x.length), si: o.l.some(v => v.p.id === E.lista[E.cat]) })), bien = l.filter(o => o.bien.length);
+      let v = E.solo ? l.filter(o => o.bien.length || o.si) : [...bien, ...l.filter(o => !o.bien.length)];
+      if (ORDEN[E.orden]) v.sort((a, b) => ORDEN[E.orden]({ p: { n: a.m.n, costo: a.l[0].p.costo } }, { p: { n: b.m.n, costo: b.l[0].p.costo } }));
+      v.sort((a, b) => b.si - a.si);
+      return `${suyas}${cuenta(bien.length, l.length - bien.length, ["modelo", "modelos"])}${v.length ? `<div class="grid">${v.map(tarjetaModelo).join("")}</div>` : vacio}${compbar()}`;
+    }
+    const buenas = todo.filter(o => !o.x.length);
+    const v = E.solo ? todo.filter(o => !o.x.length || E.lista[E.cat] === o.p.id) : [...buenas, ...todo.filter(o => o.x.length)];
+    if (ORDEN[E.orden]) v.sort(ORDEN[E.orden]);
     v.sort((x, y) => (y.p.id === E.lista[E.cat]) - (x.p.id === E.lista[E.cat]));
-    return `<p class="cuenta">${buenas.length === 1 ? "1 pieza compatible" : buenas.length + " piezas compatibles"}${fuera ? `. ${fuera === 1 ? "1 no encaja" : fuera + " no encajan"} con su lista. <button class="lk" data-a="solo" id="versolo">${E.solo ? "Ver también esas y el motivo" : "Ocultarlas"}</button>` : ""}</p>
-      ${v.length ? `<div class="grid">${v.map(({ p, x }) => tarjeta(p, x)).join("")}</div>` : `<p class="vacio">Ninguna pieza cumple con todo. Quiten algún filtro o cambien otra pieza de la lista.</p>`}
-      ${E.comp.length ? `<div class="compbar"><span>${E.comp.length} de 3 para comparar</span><button class="b2" data-a="comparar" id="comparar"${E.comp.length < 2 ? " disabled" : ""}>Comparar</button><button class="lk" data-a="nocomp" id="nocomp">Vaciar</button></div>` : ""}`;
+    return `${suyas}${cuenta(buenas.length, todo.length - buenas.length, E.mod ? ["versión", "versiones"] : ["pieza", "piezas"])}
+      ${E.mod && quedan ? `<p class="mini">Los filtros o la búsqueda ocultan ${quedan === 1 ? "1 versión" : quedan + " versiones"}. <button class="lk" data-a="sinfiltro" id="sinfiltro">Mostrar</button></p>` : ""}
+      ${v.length ? `<div class="grid">${v.map(({ p, x }) => tarjeta(p, x)).join("")}</div>` : vacio}${compbar()}`;
+  }
+  /* Tarjeta de un modelo: resume sus versiones y abre la lista de marcas */
+  const RESUMEN = { gpu: ["VRAM", "Consumo", "Orientada a"], placa: ["RAM", "Tamaño"], ram: ["Módulos", "Latencia"], ssd: ["Capacidad", "Interfaz"], ssd2: ["Tipo"], fuente: ["Formato", "Certificación"] };
+  const unir = l => l.length < 2 ? l.join("") : l.slice(0, -1).join(", ") + " y " + l[l.length - 1];
+  function tarjetaModelo({ m, l, bien, si }) {
+    const us = bien.length ? bien : l, p = (us.find(o => o.p.id === E.lista[E.cat]) || us[0]).p, pr = us.map(o => ref(o.p)).filter(Boolean);
+    const datos = RESUMEN[E.cat].map(k => [k, [...new Set(us.map(o => (ficha(E.cat, o.p).find(x => x[0] === k) || [])[1]).filter(Boolean).map(x => k === "RAM" ? String(x).split(",")[0] : String(x)))]]).filter(x => x[1].length);
+    return `<article class="prod mod${si ? " si" : ""}${bien.length ? "" : " no"}">${foto(E.cat, p)}
+      <div class="cuerpo"><h3>${esc(m.n)}</h3><p class="uso">${l.length === 1 ? "1 versión" : l.length + " versiones"}: ${esc(unir([...new Set(l.map(o => marca(o.p)))]))}</p>
+      <dl>${datos.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v.length > 2 ? `${v.length} opciones` : v.join(" o "))}</dd></div>`).join("")}</dl></div>
+      <div class="acc"><span class="pc">${pr.length ? `<b>${rango(Math.min(...pr.map(x => x[0])), Math.max(...pr.map(x => x[1])))}</b>` : ""}${costo(p)}</span><button class="sel" id="g-${p.id}" data-a="modelo" data-k="${esc(m.k)}" aria-label="Ver marcas y versiones de ${esc(m.n)}">Ver versiones</button></div>
+      ${si ? `<p class="mini montada">Montada: ${esc(M.pieza(E.cat, E.lista[E.cat]).n)}</p>` : ""}
+      ${bien.length ? "" : `<ul class="avisos">${l[0].x.map(a => `<li class="n-error"><b>${NIVEL.error}</b> ${esc(a.texto)}</li>`).join("")}</ul>`}</article>`;
   }
   const CORTO = { cpu: [0, 1, 3], placa: [0, 1, 2], ram: [1, 3, 4], gpu: [1, 2, 3], ssd: [0, 2], ssd2: [0, 1], caja: [1, 2, 4], disipador: [0, 1, 2], fuente: [0, 1, 5], vent: [0, 1], so: [0], monitor: [0, 1] };
   function tarjeta(p, x) {
-    const si = E.lista[E.cat] === p.id, f = FICHA[E.cat](p);
+    const si = E.lista[E.cat] === p.id, f = FICHA[E.cat](p), hay = x => x && x[1] !== undefined && x[1] !== null;
     return `<article class="prod${si ? " si" : ""}${x.length ? " no" : ""}">${foto(E.cat, p)}
       <div class="cuerpo"><h3>${esc(p.n)}</h3>${p.uso ? `<p class="uso">${esc(p.uso)}</p>` : ""}
-      <dl>${CORTO[E.cat].filter(i => f[i]).map(i => `<div><dt>${f[i][0]}</dt><dd>${esc(f[i][1])}</dd></div>`).join("")}</dl></div>
+      <dl>${CORTO[E.cat].filter(i => hay(f[i])).map(i => `<div><dt>${f[i][0]}</dt><dd>${esc(f[i][1])}</dd></div>`).join("")}</dl></div>
       <div class="acc"><span class="pc">${ref(p) && ref(p)[1] ? `<b>${rango(...ref(p))}</b>` : ""}${costo(p)}</span><button class="sel" id="s-${p.id}" data-a="${si ? "quitar" : "elegir"}" data-c="${E.cat}" data-id="${p.id}" aria-label="${si ? "Quitar" : "Elegir"} ${esc(p.n)}">${si ? "Quitar" : "+ Elegir"}</button></div>
       ${x.length ? `<ul class="avisos">${x.map(a => `<li class="n-error"><b>${NIVEL.error}</b> ${esc(a.texto)}</li>`).join("")}</ul>` : ""}
-      <details class="dt"><summary>Ficha completa y tiendas</summary><dl>${f.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>${tiendas(p)}
+      <details class="dt"><summary>Ficha completa y tiendas</summary><dl>${f.filter(hay).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>${tiendas(p)}${p.propia ? `<p class="edita"><button class="lk" data-a="editar" data-id="${p.id}" id="e-${p.id}">Cambiar datos</button> <button class="lk" data-a="borrar" data-id="${p.id}" id="b-${p.id}">Borrar de mis piezas</button></p>` : ""}
       <label class="cmp"><input type="checkbox" id="c-${p.id}" data-cmp="${p.id}"${E.comp.includes(p.id) ? " checked" : ""}${E.comp.length >= 3 && !E.comp.includes(p.id) ? " disabled" : ""}> Comparar con otra</label></details></article>`;
   }
   function filaPanel(c) {
@@ -282,7 +382,7 @@
   }
 
   /* Lista final */
-  const refHTML = p => { const q = ref(p); return p.incluido || p.oficial ? "" : `<p class="ref">${q ? `${q[2] ? "Estimado" : "Referencia"}: ${rango(q[0], q[1])}` : "Sin precio de referencia"}</p>`; };
+  const refHTML = p => { const q = ref(p); return p.incluido || p.oficial || p.tengo ? "" : `<p class="ref">${q ? `${q[2] ? "Estimado" : "Referencia"}: ${rango(q[0], q[1])}` : p.propia ? "Agregada por ustedes, sin precio de referencia" : "Sin precio de referencia"}</p>`; };
   function vLista() {
     const el = elegidas(), faltan = BASE.filter(c => !E.lista[c.id] && !omitible(c));
     const guard = E.guardadas.length ? `<div class="guardadas"><h2>Listas guardadas</h2><ul>${E.guardadas.map((g, i) => `<li><b>${esc(g.nombre)}</b><span>${Object.keys(g.lista).length} piezas</span><button class="b2" data-a="abrirg" data-i="${i}">Abrir</button><button class="lk" data-a="borrarg" data-i="${i}" aria-label="Borrar ${esc(g.nombre)}">Borrar</button></li>`).join("")}</ul></div>` : "";
@@ -294,7 +394,7 @@
       <div class="compra">${el.map(c => { const p = M.pieza(c.id, E.lista[c.id]), pr = E.precios[p.id] || {};
         return `<article>${foto(c.id, p)}<div class="nm"><small>${c.nombre}</small><h3>${esc(p.n)}</h3><button class="lk" data-a="cat" data-c="${c.id}" data-ir="1" aria-label="Cambiar ${c.nombre}">Cambiar</button> <button class="lk" data-a="quitar" data-c="${c.id}" id="q-${c.id}" aria-label="Quitar ${esc(p.n)}">Quitar</button>${refHTML(p)}</div>
           <div class="td">${tiendas(p)}</div>
-          ${p.incluido || p.oficial ? '<div class="pr"></div>' : `<div class="pr"><label for="pr-${p.id}">Precio que encontré</label><span>$<input id="pr-${p.id}" data-p="${p.id}" inputmode="decimal" autocomplete="off" placeholder="0.00" value="${esc(pr.v || "")}"></span><label class="sr" for="ti-${p.id}">Tienda</label><select id="ti-${p.id}" data-t="${p.id}"><option value="">Tienda</option>${[...D.tiendas.map(t => t.nombre), "Otra"].map(t => `<option${pr.t === t ? " selected" : ""}>${t}</option>`).join("")}</select></div>`}</article>`; }).join("")}</div>
+          ${p.incluido || p.oficial || p.tengo ? '<div class="pr"></div>' : `<div class="pr"><label for="pr-${p.id}">Precio que encontré</label><span>$<input id="pr-${p.id}" data-p="${p.id}" inputmode="decimal" autocomplete="off" placeholder="0.00" value="${esc(pr.v || "")}"></span><label class="sr" for="ti-${p.id}">Tienda</label><select id="ti-${p.id}" data-t="${p.id}"><option value="">Tienda</option>${[...D.tiendas.map(t => t.nombre), "Otra"].map(t => `<option${pr.t === t ? " selected" : ""}>${t}</option>`).join("")}</select></div>`}</article>`; }).join("")}</div>
       <div class="suma" id="suma">${sumaHTML()}</div>
       <div class="actions"><button class="btn btn-primary" data-a="copiar">Copiar la lista</button>${enMarco ? "" : '<button class="btn b2" data-a="compartir">Copiar enlace para compartir</button><button class="btn b2" data-a="imprimir">Imprimir o guardar en PDF</button>'}<button class="btn b2" data-a="vaciar" id="vaciar2">Empezar de cero</button></div>
       <form id="fguardar"><label for="nombre">Guardar esta lista con un nombre</label><div><input id="nombre" maxlength="40" required placeholder="PC para la tienda"><button class="b2">Guardar</button></div><p class="mini">Queda solo en este navegador.</p></form>
@@ -303,10 +403,10 @@
   }
   const sumaHTML = () => totalHTML(E.lista);
   function comparar() {
-    const ps = E.comp.map(id => M.pieza(E.cat, id)), ks = [...new Set(ps.flatMap(p => FICHA[E.cat](p).map(x => x[0])))];
+    const ps = E.comp.map(id => M.pieza(E.cat, id)), ks = [...new Set(ps.flatMap(p => ficha(E.cat, p).map(x => x[0])))];
     const d = $("#dialogo");
     d.innerHTML = `<div class="dh"><h2>Comparar: ${cat(E.cat).nombre}</h2><button class="x" data-a="cerrar" aria-label="Cerrar">×</button></div><div class="tabla"><table><thead><tr><th></th>${ps.map(p => `<th scope="col">${esc(p.n)}</th>`).join("")}</tr></thead><tbody>
-      ${ks.map(k => { const v = ps.map(p => (FICHA[E.cat](p).find(x => x[0] === k) || [0, "-"])[1]); return `<tr${new Set(v.map(String)).size > 1 ? ' class="dif"' : ""}><th scope="row">${k}</th>${v.map(x => `<td>${esc(x)}</td>`).join("")}</tr>`; }).join("")}
+      ${ks.map(k => { const v = ps.map(p => (ficha(E.cat, p).find(x => x[0] === k) || [0, "-"])[1]); return `<tr${new Set(v.map(String)).size > 1 ? ' class="dif"' : ""}><th scope="row">${k}</th>${v.map(x => `<td>${esc(x)}</td>`).join("")}</tr>`; }).join("")}
       <tr><th scope="row">Costo relativo</th>${ps.map(p => `<td>${costo(p)}</td>`).join("")}</tr>
       <tr><th scope="row"><span class="sr">Elegir</span></th>${ps.map(p => `<td>${M.choques(E.lista, E.cat, p.id).length ? "No encaja con su lista" : `<button class="sel" data-a="elegir" data-c="${E.cat}" data-id="${p.id}">+ Elegir</button>`}</td>`).join("")}</tr></tbody></table></div>`;
     d.showModal();
@@ -342,7 +442,7 @@
     const l = m === "perfil" ? E.sug.lista : m === "inicio" && !elegidas().length ? DEMO : E.lista, r = M.revisar(l), malas = new Set(r.filter(x => x.nivel === "error").flatMap(x => x.cats).filter(c => l[c])), w = M.consumo(M.abrir(l)).total;
     $("#est3").innerHTML = m === "inicio" ? "" : `<span class="${malas.size ? "mal" : Object.keys(l).length > 1 ? "bien" : "falta"}">${malas.size ? "Hay piezas que no encajan" : Object.keys(l).length > 1 ? "Todo encaja" : "Faltan piezas"}</span>${w ? `<span>${w} W</span>` : ""}`;
     if (pc) {
-      pc.fantasmas(m !== "perfil"); pc.montar(l); pc.resaltar(null); for (const c of malas) pc.resaltar(c, "#FF5A4F");
+      pc.fantasmas(m !== "perfil"); pc.montar(Object.fromEntries(Object.entries(l).map(([c, id]) => { const p = M.pieza(c, id); return [c, p && p.propia ? P.para3d(c, p) : id]; }))); pc.resaltar(null); for (const c of malas) pc.resaltar(c, "#FF5A4F");
       if (nuevo) { pc.rueda(m === "armar"); pc.rotulos(m === "armar" || m === "inicio"); E.giro = m !== "armar"; E.abierto = false; pc.separar(false); }
       pc.enfocar(m === "armar" ? E.cat : null); pc.girar(E.giro && !(m === "armar" && E.cat)); pc.vidrio(m !== "armar" || E.vidrio); pc.luces(E.color || null);
     }
@@ -375,8 +475,9 @@
   function ruta() {
     const h = location.hash.slice(1);
     if (h.startsWith("pc-")) {
-      const l = {};
-      for (const x of h.split("-").slice(1)) for (const c of D.categorias) if (M.pieza(c.id, x)) l[c.id] = x;
+      const l = {}, [ids, extra] = h.split(".");
+      if (extra) for (const [c, x] of Object.entries(P.abrir(extra))) { const ya = x && P.armar(c, x), era = ya && M.pieza(c, ya.id), p = sumar(c, x); if (p) { l[c] = p.id; if (!era) p.oculta = 1; } }
+      for (const x of ids.split("-").slice(1)) for (const c of D.categorias) if (M.pieza(c.id, x)) l[c.id] = x;
       if (Object.keys(l).length) { const prev = respaldo(); E.lista = l; avisar("Lista compartida cargada.", prev); }
       history.replaceState(null, "", "#lista"); vista = "lista";
     } else { const v = VISTAS[h] ? h : "inicio"; if (v !== vista) E.giro = v !== "armar"; vista = v; }
@@ -395,11 +496,16 @@
     const plan = () => { const x = document.createElement("textarea"); x.value = t; document.body.append(x); x.select(); let r = false; try { r = document.execCommand("copy"); } catch (e) {} x.remove(); avisar(r ? ok : "El navegador no permitió copiar."); };
     navigator.clipboard ? navigator.clipboard.writeText(t).then(() => avisar(ok), plan) : plan();
   }
+  /* Los datos de una pieza propia viajan dentro del enlace, después del punto */
+  function enlaceLista() {
+    const l = elegidas().map(c => [c.id, M.pieza(c.id, E.lista[c.id])]), x = Object.fromEntries(l.filter(([, p]) => p.propia).map(([c, p]) => { const { tengo, ...o } = p.crudo; return [c, o]; }));
+    return "#pc-" + l.filter(([, p]) => !p.propia).map(([, p]) => p.id).join("-") + (Object.keys(x).length ? "." + P.empacar(x) : "");
+  }
   function textoLista() {
-    return "Lista de PC, armador de OC²Tech\n" + elegidas().map(c => { const p = M.pieza(c.id, E.lista[c.id]), r = E.precios[p.id] || {}, v = leerPrecio(r.v); return `${c.nombre}: ${p.n}${v ? ` (${dinero(v)}${r.t ? " en " + r.t : ""})` : ""}`; }).join("\n") + `\nTotal aproximado: ${rango(total().bajo, total().alto)} (Estados Unidos, ${FECHA}, sin impuestos ni envío)${total().sin.length ? ". No incluye: " + total().sin.join(", ") : ""}`;
+    return "Lista de PC, armador de OC²Tech\n" + elegidas().map(c => { const p = M.pieza(c.id, E.lista[c.id]), r = E.precios[p.id] || {}, v = leerPrecio(r.v); return `${c.nombre}: ${p.n}${p.tengo ? " (ya la tenemos)" : v ? ` (${dinero(v)}${r.t ? " en " + r.t : ""})` : ""}`; }).join("\n") + `\nTotal aproximado: ${rango(total().bajo, total().alto)} (Estados Unidos, ${FECHA}, sin impuestos ni envío)${total().sin.length + total().mia.length ? ". No incluye: " + [...total().sin, ...total().mia].join(", ") : ""}`;
   }
   function cargar(l, v) { const prev = respaldo(); E.lista = { ...l }; E.sinGpu = !l.gpu; E.comp = []; avisar("Lista cargada.", prev); ir(v); }
-  function abrirCat(id) { if (E.cat !== id) { E.cat = id; E.busca = ""; E.comp = []; E.fab = false; } }
+  function abrirCat(id) { if (E.cat !== id) { E.cat = id; E.busca = ""; E.comp = []; E.fab = false; } E.mod = null; E.forma = null; }
   document.addEventListener("error", ev => { const i = ev.target; if (i.matches && i.matches("img.foto")) { const t = document.createElement("span"); t.className = "foto"; t.innerHTML = dibujo(i.dataset.c, M.pieza(i.dataset.c, i.dataset.id)); i.replaceWith(t); } }, true);
   document.addEventListener("toggle", ev => { if (ev.target.matches && ev.target.isConnected) { if (ev.target.matches(".guia")) E.guia = ev.target.open; if (ev.target.matches(".fgrupos")) E.fab = ev.target.open; } }, true);
 
@@ -408,7 +514,7 @@
     const d = b.dataset;
     const ac = {
       cat() { abrirCat(d.c); if (vista !== "armar") ir("armar"); else { pintar("h-cat"); arriba(); } },
-      todo() { E.cat = null; pintar("h-cat"); arriba(); },
+      todo() { E.cat = null; E.mod = null; E.forma = null; pintar("h-cat"); arriba(); },
       giro() { E.giro = !E.giro; if (pc) { pc.girar(E.giro); } botones(); },
       abrir3() { E.abierto = !E.abierto; if (pc) { if (E.abierto && E.cat) { E.cat = null; pintar(); } pc.separar(E.abierto); } botones(); },
       vidrio() { E.vidrio = !E.vidrio; if (pc) pc.vidrio(E.vidrio); botones(); },
@@ -418,6 +524,13 @@
         E.lista[d.c] = d.id; if (d.c === "gpu") E.sinGpu = false; E.guia = false; if (E.abierto) { E.abierto = false; if (pc) pc.separar(false); }
         $("#aviso").innerHTML = ""; pintar("sig"); arriba();
       },
+      modelo() { E.mod = d.k; pintar("h-cat"); arriba(); },
+      modelos() { E.mod = null; pintar("h-cat"); arriba(); },
+      sinfiltro() { E.filtros[E.cat] = {}; E.busca = ""; pintar("h-cat"); },
+      propia() { const v = enModelo(); E.forma = { v: v[0] ? P.desde(E.cat, v[0]) : {}, m: v[0] ? modelo(v[0]).n : "" }; pintar("h-cat"); arriba(); },
+      nopropia() { E.forma = null; pintar("propia"); arriba(); },
+      editar() { const p = M.pieza(E.cat, d.id); E.forma = { v: p.crudo, id: p.id, precio: (E.precios[p.id] || {}).v }; pintar("h-cat"); arriba(); },
+      borrar() { const p = M.pieza(E.cat, d.id), prev = respaldo(); p.oculta = 1; if (E.lista[E.cat] === p.id) delete E.lista[E.cat]; avisar("Pieza borrada.", prev && { ...prev, volver: p }); pintar("h-cat"); },
       quitar() { const prev = respaldo(); delete E.lista[d.c]; avisar("Pieza quitada.", prev); pintar(); },
       singpu() { E.sinGpu = !E.sinGpu; const prev = respaldo(); if (E.sinGpu && E.lista.gpu) { delete E.lista.gpu; avisar("Tarjeta gráfica quitada.", prev); } pintar(); },
       solo() { E.solo = !E.solo; pintar(); },
@@ -425,11 +538,11 @@
       nocomp() { E.comp = []; pintar("busca"); },
       comparar, cerrar() { $("#dialogo").close(); },
       pre() { cargar(M.sugerir({ ...PRE[d.i].p, tam: "libre", wifi: "si", marca: d.m }).lista, "lista"); },
-      usar() { E.cat = null; cargar(E.sug.lista, d.v); },
-      vaciar() { const prev = respaldo(); E.lista = {}; E.sinGpu = false; E.cat = null; avisar("Lista vacía.", prev); pintar(); },
-      deshacer() { if (atras) { E.lista = atras.lista; E.sinGpu = atras.sinGpu; atras = null; $("#aviso").innerHTML = ""; pintar(); } },
+      usar() { E.cat = null; E.mod = null; E.forma = null; cargar(E.sug.lista, d.v); },
+      vaciar() { const prev = respaldo(); E.lista = {}; E.sinGpu = false; E.cat = null; E.mod = null; E.forma = null; avisar("Lista vacía.", prev); pintar(); },
+      deshacer() { if (atras) { E.lista = atras.lista; E.sinGpu = atras.sinGpu; if (atras.volver) delete atras.volver.oculta; atras = null; $("#aviso").innerHTML = ""; pintar(); } },
       copiar() { copiar(textoLista(), "Lista copiada."); },
-      compartir() { copiar(location.href.split("#")[0] + "#pc-" + elegidas().map(c => E.lista[c.id]).join("-"), "Enlace copiado."); },
+      compartir() { copiar(location.href.split("#")[0] + enlaceLista(), "Enlace copiado."); },
       imprimir() { window.print(); },
       abrirg() { const g = E.guardadas[d.i]; Object.assign(E.precios, g.precios); cargar(limpiar({ ...g.lista }), "lista"); },
       borrarg() { const g = E.guardadas.splice(d.i, 1)[0]; avisar(`"${g.nombre}" se borró.`); pintar(); }
@@ -439,6 +552,14 @@
   document.addEventListener("submit", ev => {
     ev.preventDefault();
     if (ev.target.id === "fperfil") { E.sug = M.sugerir(E.perfil); pintar("h-sug"); $("#h-sug").scrollIntoView(); }
+    if (ev.target.id === "fpropia") {
+      const x = Object.fromEntries(new FormData(ev.target)), vieja = E.forma.id, c = E.cat, p = sumar(c, x);
+      if (!p) return avisar((D.mias[c] || []).length >= P.MAX ? "Ya hay demasiadas piezas agregadas. Borren alguna." : "Falta algún dato obligatorio.");
+      delete p.oculta; const v = leerPrecio(x.precio); if (v) E.precios[p.id] = { ...E.precios[vieja], v: String(v) }; else delete E.precios[p.id];
+      if (vieja && vieja !== p.id) { const o = M.pieza(c, vieja); if (o) o.oculta = 1; }
+      E.lista[c] = p.id; if (c === "gpu") E.sinGpu = false; E.forma = null; E.mod = null; E.guia = false; if (E.abierto) { E.abierto = false; if (pc) pc.separar(false); }
+      avisar(vieja ? "Datos cambiados." : "Pieza agregada."); pintar("sig"); arriba();
+    }
     if (ev.target.id === "fguardar") {
       const n = $("#nombre").value.trim(); if (!n) return;
       const pr = {}; for (const id of Object.values(E.lista)) if (E.precios[id]) pr[id] = { ...E.precios[id] };
