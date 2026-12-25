@@ -4,13 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Sin conexiones: el navegador mismo impide que esta página envíe el mensaje a ninguna parte -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="format-detection" content="telephone=no, email=no, address=no, date=no">
 <title>¿Esto es una estafa? Revisen el mensaje | OC²Tech</title>
 <meta name="description" content="Peguen el mensaje raro que les llegó o marquen lo que piden, y vean qué señales de estafa tiene. Si ya pagaron, aquí están los pasos a seguir.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="../letras/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../letras/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../estilo.css">
 <link rel="stylesheet" href="estafa.css">
 <link rel="canonical" href="https://oc2techhub.com/estafa/">
@@ -42,6 +41,10 @@
 }
 </script>
 <link rel="icon" href="../img/perfil.webp">
+<link rel="manifest" href="../app/oc2tech.webmanifest">
+<link rel="apple-touch-icon" href="../app/iconos/iphone-180.png">
+<meta name="apple-mobile-web-app-title" content="OC²Tech">
+<meta name="theme-color" content="#00142D">
 </head>
 <body>
 <header class="ar-top">
@@ -135,5 +138,6 @@
 <script src="motor.js"></script>
 <script src="estafa.js"></script>
 <script src="../asistente/boton.js" defer></script>
+<script src="../app/app.js" defer></script>
 </body>
 </html>

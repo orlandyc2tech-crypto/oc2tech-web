@@ -23,7 +23,7 @@ Una sola etiqueta justo antes de `</body>`. Cambia solo la ruta:
 Hay que hacerlo **en cada publicación**, después de cambiar un texto, un precio o un catálogo y antes de subirlo:
 
 ```
-node asistente/crear-indice.js            # escribe asistente/indice.json
+node asistente/crear-indice.js            # escribe asistente/indice.json y app/lista.json: hay que subir los dos
 node asistente/crear-indice.js --revisar  # no escribe; termina con error si el índice quedó viejo
 node asistente/probar.js                  # unas 160 preguntas de control; termina con error si alguna falla
 ```

@@ -185,7 +185,7 @@ async function crear() {
   await new Promise(r => servidor.listen(0, "127.0.0.1", r));
   const base = `http://127.0.0.1:${servidor.address().port}/`, nav = await chromium.launch(), out = { paginas: [], trozos: [] };
   try {
-    const cx = await nav.newContext({ locale: "es-US", timezoneId: "America/New_York" });
+    const cx = await nav.newContext({ serviceWorkers: "block", locale: "es-US", timezoneId: "America/New_York" });
     await cx.route(u => u.hostname !== "127.0.0.1" || /three-oc2|\.(webp|png)$/.test(u.pathname), r => r.abort());
     const sitemap = await readFile(join(RAIZ, "sitemap.xml"), "utf8"), portada = {};
     for (const x of JSON.parse(await readFile(join(RAIZ, "hub/ficha.json"), "utf8")).paginas) portada[x.url] = { t: x.titulo, c: "" };
@@ -228,3 +228,7 @@ if (vacias.length) { console.error("Sin texto: " + vacias.map(p => p.u).join(", 
 else if (kb * 1024 > TOPE) { console.error("Pasa de 300 KB: no se guardó."); process.exitCode = 1; }
 else if (process.argv.includes("--revisar")) { if (!existsSync(SALIDA) || await readFile(SALIDA, "utf8") !== texto) { console.error("El índice está viejo. Vuelvan a crearlo: node asistente/crear-indice.js"); process.exitCode = 1; } else console.log("El índice está al día."); }
 else await writeFile(SALIDA, texto);
+
+/* La lista de la aplicación lleva la huella de cada archivo, también la de este índice: va siempre detrás */
+const { crearLista } = await import("../app/crear-lista.js");
+if (!crearLista(process.argv.includes("--revisar"))) process.exitCode = 1;

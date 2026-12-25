@@ -2,7 +2,7 @@
 (() => {
   const plano = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const caja = document.getElementById("q"), cuantas = document.getElementById("cuantas");
-  const grupos = [...document.querySelectorAll(".grupo")].map((g) => ({
+  const grupos = [...document.querySelectorAll(".grupo")].filter((g) => getComputedStyle(g).display !== "none").map((g) => ({
     g, fichas: [...g.querySelectorAll("[data-busca]")].map((f) => ({ f, texto: plano(f.textContent + " " + f.dataset.busca + " " + g.querySelector("h2").textContent) })),
   }));
   const VACIAS = new Set("a al con de del el en es la las lo los mi mis o para por que un una y".split(" "));

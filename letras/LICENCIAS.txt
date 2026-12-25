@@ -1,0 +1,4 @@
+Letras de la página, con licencia SIL Open Font License 1.1 (https://openfontlicense.org).
+Outfit: Copyright 2021 The Outfit Project Authors (https://github.com/Outfitio/Outfit-Fonts)
+IBM Plex Sans: Copyright 2017 IBM Corp., con el nombre reservado "Plex" (https://github.com/IBM/plex)
+Son los archivos variables que reparte Google Fonts, solo con las letras latinas.
