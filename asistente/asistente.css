@@ -7,19 +7,62 @@ button, input { font: inherit; }
 h1, h2, h3, p, ul, blockquote { margin: 0; padding: 0; }
 :focus-visible { outline: 3px solid var(--a); outline-offset: 2px; }
 
-.pregunten, dialog, .panel { font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 1rem; line-height: 1.5; }
+.esquina, dialog, .panel { font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 1rem; line-height: 1.5; }
 
-.pregunten {
-  position: fixed; z-index: 7; right: calc(16px + env(safe-area-inset-right, 0px));
-  bottom: calc(16px + max(var(--subir, 0px), env(safe-area-inset-bottom, 0px)));
-  display: inline-flex; align-items: center; gap: 8px; min-height: 50px; padding: 10px 20px 10px 16px;
-  border: 2px solid #00142D; border-radius: 25px; background: #FF7A1A; color: #1B0D00;
-  font-weight: 600; text-decoration: none; cursor: pointer; box-shadow: 0 4px 14px rgba(0, 10, 25, .35);
-  transition: bottom .2s ease, background-color .15s ease;
+/* ---------- Guarapo en la esquina ---------- */
+.esquina {
+  position: fixed; z-index: 7; right: calc(8px + env(safe-area-inset-right, 0px));
+  bottom: calc(8px + max(var(--subir, 0px), env(safe-area-inset-bottom, 0px)));
+  display: flex; align-items: flex-end; gap: 4px; pointer-events: none;
+  transition: bottom .2s ease, transform .25s ease, visibility 0s;
 }
-.pregunten:hover { background: #FF9440; }
-.pregunten[aria-busy] { cursor: progress; }
+.esquina.entra { animation: asoma .55s cubic-bezier(.2, 1.3, .4, 1); }
+@keyframes asoma { from { transform: translateY(130%); } }
+.esquina.escondida { transform: translateY(130%); visibility: hidden; transition: bottom .2s ease, transform .25s ease, visibility 0s .25s; }
+.guarapo { display: block; width: 84px; height: 92px; padding: 0; border: 0; border-radius: 16px; background: none; cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
+.guarapo[aria-busy] { cursor: progress; }
+/* El borde fino del color del fondo separa las líneas de lo que quede detrás */
+.guarapo .ch { width: 84px; height: 92px; filter: drop-shadow(0 0 1.5px var(--f)) drop-shadow(0 3px 5px rgba(0, 10, 25, .45)); }
+.globo { position: relative; display: flex; align-items: flex-start; max-width: 216px; margin-bottom: 44px; border-radius: 14px; background: #fff; color: #0A1F44; box-shadow: 0 3px 14px rgba(0, 10, 25, .4); pointer-events: auto; transform-origin: 100% 100%; animation: globo .25s .5s backwards; }
+.globo::after { content: ""; position: absolute; right: -5px; bottom: 14px; width: 12px; height: 12px; background: #fff; transform: rotate(45deg); }
+@keyframes globo { from { transform: scale(.8); opacity: 0; } }
+.globo p { padding: 11px 0 11px 14px; font-size: .95rem; line-height: 1.35; font-weight: 600; cursor: pointer; }
+.globo button { flex: none; width: 44px; height: 44px; border: 0; border-radius: 14px; background: none; color: #46597A; font-size: 1.35rem; line-height: 1; cursor: pointer; }
 
+/* ---------- El dibujo y sus estados (guarapo.js) ---------- */
+.ch { display: block; overflow: visible; }
+.ch * { transform-box: view-box; }
+.trazo { stroke: var(--t); }
+.cuerpo { animation: respira 3.2s ease-in-out infinite; }
+.ojos { transform-origin: 100px 106px; animation: parpadea 4.6s infinite; }
+.brazo-d { transform-origin: 154px 146px; } .brazo-i { transform-origin: 46px 146px; }
+.cola { transform-origin: 146px 160px; animation: cola .5s ease-in-out infinite alternate; }
+.feliz, .boca-o, .boca-plana { display: none; }
+[data-estado=quieto] * { animation: none; }
+[data-estado=saluda] .brazo-d { animation: saluda .55s ease-in-out 6 alternate; }
+[data-estado=escucha] .cabeza { transform: rotate(-5deg); transform-origin: 100px 160px; }
+[data-estado=escucha] .copa { animation: late .8s ease-in-out infinite alternate; }
+[data-estado=escucha] .brazo-d { transform: rotate(-38deg); }
+[data-estado=busca] .ojos { animation: mira 1.3s ease-in-out infinite; }
+[data-estado=busca] .pin { animation: pin 1.2s linear infinite; }
+.pin:nth-child(2) { animation-delay: .15s; } .pin:nth-child(3) { animation-delay: .3s; } .pin:nth-child(4) { animation-delay: .45s; } .pin:nth-child(5) { animation-delay: .6s; } .pin:nth-child(6) { animation-delay: .75s; } .pin:nth-child(7) { animation-delay: .9s; }
+[data-estado=busca] .boca, [data-estado=listo] .normal, [data-estado=nada] .boca { display: none; }
+[data-estado=busca] .boca-o, [data-estado=listo] .feliz, [data-estado=nada] .boca-plana { display: block; }
+[data-estado=listo] .todo { animation: salta .5s cubic-bezier(.3, 0, .4, 1) 3; }
+[data-estado=listo] .brazo-d { transform: rotate(-84deg); } [data-estado=listo] .brazo-i { transform: rotate(84deg); }
+[data-estado=nada] .brazo-d { transform: rotate(-22deg); } [data-estado=nada] .brazo-i { transform: rotate(22deg); }
+[data-estado=nada] .ojos { animation: none; transform: translateY(4px); }
+[data-estado=nada] .cola { animation: none; } [data-estado=nada] .oreja { transform: translateY(7px); }
+@keyframes cola { from { transform: rotate(8deg); } to { transform: rotate(-20deg); } }
+@keyframes respira { 50% { transform: translateY(-3px); } }
+@keyframes parpadea { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.08); } }
+@keyframes saluda { from { transform: rotate(-42deg); } to { transform: rotate(-86deg); } }
+@keyframes late { to { stroke-width: 7; stroke: #FFB27A; } }
+@keyframes mira { 0%, 100% { transform: translateX(-9px); } 50% { transform: translateX(9px); } }
+@keyframes pin { 35% { stroke: #FF7A1A; } }
+@keyframes salta { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-16px); } }
+
+/* ---------- La ventana ---------- */
 .ventana {
   position: fixed; inset: auto 0 var(--teclado, 0px) 0; width: 100%; max-width: none; margin: 0; padding: 0;
   height: min(calc(var(--visible, 100dvh) - 12px), 720px); max-height: none;
@@ -28,9 +71,10 @@ h1, h2, h3, p, ul, blockquote { margin: 0; padding: 0; }
 .ventana[open] { display: flex; flex-direction: column; animation: subir .2s ease-out; }
 .ventana::backdrop { background: rgba(0, 10, 25, .6); }
 @keyframes subir { from { transform: translateY(24px); opacity: 0; } }
-.cabeza { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 18px; background: #00142D; color: #EAF1FB; border-bottom: 1px solid var(--l); }
-.cabeza h1 { font: 600 1.15rem/1.2 "Outfit", "Segoe UI", system-ui, sans-serif; outline: none; }
-.cerrar { min-width: 44px; min-height: 44px; padding: 8px 14px; border: 0; border-radius: 8px; background: none; color: #EAF1FB; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.cabeza { flex: none; display: flex; align-items: center; gap: 14px; padding: 8px 8px 8px 16px; --t: #EAF1FB; background: #00142D; color: #EAF1FB; border-bottom: 1px solid var(--l); }
+.cabeza .ch { flex: none; width: 58px; height: 64px; }
+.cabeza :is(h1, h2) { font: 600 1.25rem/1.2 "Outfit", "Segoe UI", system-ui, sans-serif; outline: none; }
+.cerrar { margin-left: auto; min-width: 44px; min-height: 44px; padding: 8px 14px; border: 0; border-radius: 8px; background: none; color: #EAF1FB; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .cerrar:hover { background: #0A2A57; }
 @media (min-width: 700px) {
   .ventana { inset: 0 0 0 auto; width: 440px; height: 100%; border-width: 0 0 0 1px; border-radius: 0; }
@@ -73,5 +117,8 @@ input { flex: 1; min-width: 0; min-height: 48px; padding: 10px 12px; border: 1.5
 .enviar:hover { background: #FF9440; }
 .nota { margin-top: 6px; color: var(--t2); font-size: .875rem; }
 
-@media (prefers-reduced-motion: reduce) { .pregunten, .ventana[open] { transition: none; animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  [data-estado=saluda] .brazo-d { transform: rotate(-70deg); }
+}
 @media print { :host { display: none; } }

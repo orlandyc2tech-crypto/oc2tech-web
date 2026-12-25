@@ -1,8 +1,8 @@
-# Asistente de la página (fase 1)
+# Guarapo, el asistente de la página (fase 1)
 
 Un buscador en el navegador. Sin servidor, sin claves, sin guardar nada.
 
-## Poner el botón en una página
+## Poner a Guarapo en una página
 
 Una sola etiqueta justo antes de `</body>`. Cambia solo la ruta:
 
@@ -13,9 +13,12 @@ Una sola etiqueta justo antes de `</body>`. Cambia solo la ruta:
 | `hub/servicios/`, `hub/my-craft-house/` | `<script src="../../asistente/boton.js" defer></script>` |
 | `404.html` | `<script src="/asistente/boton.js" defer></script>` |
 
-- El botón trae sus propios estilos: no hay que tocar `estilo.css`.
+- Trae sus propios estilos: no hay que tocar `estilo.css`.
+- Entra cuando la página ya cargó. Saluda una vez por visita, a los 4 segundos, y el globo se va a los 7. No guarda nada para saberlo: mira si la persona llegó desde otra página del sitio.
+- Se esconde mientras alguien escribe y respeta a quien pide menos movimiento.
+- Lo que dice en cada página está en `FRASES`, dentro de `guarapo.js`. Debe prometer buscar, nunca conversar.
 - Se coloca solo encima de las barras fijas `.barra`, `.fijo`, `.compbar` y `#barra`. Si una herramienta nueva usa otro nombre, se añade en `BARRAS`, dentro de `boton.js`.
-- En `estafa/` la página prohíbe las conexiones. El botón lo detecta y pasa a ser un enlace a `asistente/`. No hay que cambiar esa política.
+- En `estafa/` la página prohíbe las conexiones. Guarapo lo detecta y pasa a ser un enlace a `asistente/`. No hay que cambiar esa política.
 - `privacidad.html`: el texto está en `ficha.json`, campo `guarda`.
 
 ## Recrear el índice
@@ -39,7 +42,8 @@ Necesita Node y Playwright. Encuentra solo las páginas de la raíz, `articulos/
 
 ## Archivos
 
-- `boton.js`: el botón. Es lo único que carga cada página.
+- `boton.js`: cuándo entra, saluda y se esconde. Es lo único que carga cada página.
+- `guarapo.js`: el dibujo, sus estados y sus frases.
 - `ventana.js`: la ventana. `contestar()` es el único punto que hay que cambiar para otra forma de responder.
 - `motor.js`: el buscador. `datos.js`: sinónimos, reglas y ejemplos.
 - `index.html`, `pagina.js`, `pagina.css`: la página `asistente/`.

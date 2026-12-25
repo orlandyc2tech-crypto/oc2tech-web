@@ -89,7 +89,7 @@ function lugares() {
   const enlazados = new Set();
   for (const f of ["index.html", "herramientas/index.html", "hub/index.html"])
     for (const m of leer(f).matchAll(/href="([^"#?]+)/g)) try { const u = new URL(m[1], direccion(f)); if (u.href.startsWith(SITIO)) enlazados.add(archivoDe(u.href)); } catch { /* enlace raro: lo ve el navegador */ }
-  enlazados.add("asistente/index.html"); /* se abre con el botón Pregunten, que está en todas */
+  enlazados.add("asistente/index.html"); /* se abre con Guarapo, que está en todas */
   for (const f of visibles) if (!enlazados.has(f)) fallo(g, `${f} no se enlaza desde la portada, Herramientas ni el Hub`);
 }
 /* Lo que caduca con el calendario. La puesta al día del mes corre el día 1 por la noche: hay margen hasta el día 3. */
@@ -143,18 +143,18 @@ async function mirar(nav, base, axe, f, ancho) {
     await p.addInitScript(() => { window.__salto = 0; new PerformanceObserver(l => l.getEntries().forEach(e => { if (!e.hadRecentInput) window.__salto += e.value; })).observe({ type: "layout-shift", buffered: true }); });
     /* Programas y letras llegan tarde, como en un celular con mala señal: así se ven los saltos */
     await p.route(u => /\.(js|woff2)$/.test(u.pathname), async r => { await espera(/\.js$/.test(new URL(r.request().url()).pathname) ? .15 : .5); await r.continue().catch(() => {}); });
-    await p.goto(base + f.replace(/(^|\/)index\.html$/, "$1"), { waitUntil: "load", timeout: 45000 });
+    await p.goto(base + f.replace(/(^|\/)index\.html$/, "$1"), { waitUntil: "load", timeout: 45000, referer: base }); /* como quien ya estaba en el sitio: Guarapo entra sin saludar */
     await p.waitForTimeout(1500);
     const r = await p.evaluate(() => {
       const nombre = e => (e.textContent.trim().replace(/\s+/g, " ") || e.getAttribute("aria-label") || e.className || e.tagName).slice(0, 50);
       const seVe = e => e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) && e.getClientRects().length;
       const pulsables = [...document.querySelectorAll("button, header a, nav a, summary, .btn, [role=button]")].filter(seVe);
-      const a = document.querySelector("#oc2-asistente"), b = a && a.shadowRoot && a.shadowRoot.querySelector(".pregunten");
+      const a = document.querySelector("#oc2-asistente"), b = a && a.shadowRoot && a.shadowRoot.querySelector(".guarapo svg");
       return {
         desborde: document.documentElement.scrollWidth - innerWidth, salto: window.__salto,
         cortados: pulsables.filter(e => { const s = getComputedStyle(e); return (s.overflowX !== "visible" && e.scrollWidth > e.clientWidth + 2 && s.overflowX !== "auto" && s.overflowX !== "scroll") || (s.overflowY === "hidden" && e.scrollHeight > e.clientHeight + 4); }).map(nombre),
         chicos: [...document.querySelectorAll("header a, header button")].filter(e => seVe(e) && (e.getBoundingClientRect().height < 43.5 || e.getBoundingClientRect().right > innerWidth + 1)).map(nombre),
-        hub: !!document.querySelector(".tab-hub"), boton: !!(b && b.getBoundingClientRect().height >= 44),
+        hub: !!document.querySelector(".tab-hub"), boton: !!(b && b.getBoundingClientRect().height >= 44 && b.checkVisibility()),
         enlaces: [...document.querySelectorAll("a[href]")].map(x => x.href),
         ids: [...document.querySelectorAll("[id]")].map(x => x.id)
       };
@@ -164,7 +164,7 @@ async function mirar(nav, base, axe, f, ancho) {
     r.cortados.forEach(t => mal.push(["Texto cortado", `«${t}»`]));
     r.chicos.forEach(t => mal.push(["Menú", `«${t}» mide menos de 44 píxeles o se sale`]));
     if (!r.hub && !f.startsWith("hub/")) mal.push(["Menú", "falta la pestaña OC2 Tech Hub"]);
-    if (!r.boton && !f.startsWith("asistente/")) mal.push(["Menú", "falta el botón Pregunten"]);
+    if (!r.boton && !f.startsWith("asistente/")) mal.push(["Menú", "falta Guarapo, que abre el asistente"]);
     p.removeAllListeners("console"); /* axe pide las hojas de estilo y la página de estafas, con razón, no lo deja */
     await p.evaluate(axe);
     for (const v of await p.evaluate(async () => (await window.axe.run()).violations.map(v => `${v.id} (${v.nodes.length}): ${v.nodes[0].target.join(" ")}`))) mal.push(["Accesibilidad", v]);
@@ -172,6 +172,65 @@ async function mirar(nav, base, axe, f, ancho) {
     return { mal, enlaces, ids: r.ids };
   } catch (e) { return { mal: [["Páginas que no abren", e.message.split("\n")[0]]], enlaces, ids: [] }; }
   finally { await c.close(); }
+}
+/* ---------- Guarapo: que ayude y no estorbe ---------- */
+async function personaje(nav, base) {
+  const g = "Guarapo", mal = t => fallo(g, t);
+  const abrir = async (f, o = {}, ir = {}) => {
+    const c = await nav.newContext({ serviceWorkers: "block", viewport: { width: 360, height: 740 }, ...o }), p = await c.newPage();
+    p.on("pageerror", e => mal(`${f}: ${e.message.slice(0, 160)}`));
+    p.on("console", m => m.type() === "error" && /Content Security/.test(m.text()) && mal(`${f}: ${m.text().slice(0, 160)}`));
+    await p.goto(base + f, { waitUntil: "load", ...ir });
+    return p;
+  };
+  const guarapo = p => p.locator("#oc2-asistente .guarapo"), globo = p => p.locator("#oc2-asistente .globo");
+  const estado = p => p.locator("#oc2-asistente .guarapo svg").getAttribute("data-estado");
+  const dentro = p => guarapo(p).evaluate(b => { const r = b.getBoundingClientRect(); return getComputedStyle(b).visibility === "visible" && r.top < innerHeight - 40; });
+  const casos = [
+    async () => { /* una vez por visita: sale a los 4 segundos, el globo se va a los 7 y no vuelve en la página siguiente */
+      const p = await abrir("televisores/");
+      await p.waitForTimeout(2500);
+      if (await guarapo(p).count()) mal("entra antes de tiempo");
+      await globo(p).waitFor({ timeout: 6000 });
+      if (await estado(p) !== "saluda") mal("no saluda al entrar");
+      await p.waitForTimeout(8500);
+      if (await globo(p).count() || await estado(p) !== "quieto") mal("el globo no se cierra solo");
+      await p.evaluate(() => { location.href = "../laptops/"; });
+      await p.waitForURL(/laptops/); await guarapo(p).waitFor();
+      await p.waitForTimeout(5000);
+      if (await globo(p).count()) mal("saluda 2 veces en la misma visita");
+    },
+    async () => { /* la X, y el asistente completo con sus estados */
+      const p = await abrir("index.html");
+      await globo(p).locator("button").click({ timeout: 9000 });
+      if (await globo(p).count() || await estado(p) !== "quieto") mal("la X no cierra el globo");
+      const d = p.locator("#oc2-asistente dialog"), pregunta = async (q, e) => {
+        await d.locator("input").fill(q); await p.keyboard.press("Enter");
+        await p.waitForFunction(x => document.querySelector("#oc2-asistente").shadowRoot.querySelector("dialog svg").dataset.estado === x, e, { timeout: 8000 }).catch(() => mal(`con «${q}» no pasa al estado ${e}`));
+      };
+      await guarapo(p).click(); await d.waitFor();
+      await pregunta("¿Qué tele compro para un cuarto pequeño?", "listo");
+      await pregunta("receta de arroz con pollo", "nada");
+      if (!/Ese tema todavía no está en la página/.test(await d.innerText())) mal("ya no dice que el tema no está en la página");
+    },
+    async () => { /* estafa/: sin conexiones, es un enlace; se esconde mientras escriben y se sube con la barra */
+      const p = await abrir("estafa/", {}, { referer: base });
+      await guarapo(p).waitFor();
+      if (await guarapo(p).getAttribute("href") !== base + "asistente/") mal("en estafa/ no lleva al asistente");
+      await p.locator("#texto").focus(); await p.waitForTimeout(400);
+      if (await dentro(p)) mal("no se esconde mientras alguien escribe");
+      await p.locator("#texto").blur(); await p.waitForTimeout(400);
+      if (!await dentro(p)) mal("no vuelve al terminar de escribir");
+      const a = await guarapo(p).boundingBox(), b = await p.locator("#fijo").boundingBox();
+      if (b && a.y + a.height > b.y + 1 && a.x < b.x + b.width) mal("tapa la barra de abajo en estafa/");
+    },
+    async () => { /* quien pide menos movimiento lo ve quieto */
+      const p = await abrir("internet/", { reducedMotion: "reduce" });
+      await globo(p).waitFor({ timeout: 9000 });
+      if (await p.evaluate(() => document.querySelector("#oc2-asistente").shadowRoot.getAnimations().length)) mal("se mueve aunque pidan menos movimiento");
+    }
+  ];
+  await Promise.all(casos.map(c => c().catch(e => mal(`la prueba se detuvo: ${e.message.split("\n")[0]}`))));
 }
 async function navegador() {
   const { chromium } = pedir("playwright"), axe = readFileSync(path.join(HERRAMIENTAS, "axe-core/axe.min.js"), "utf8");
@@ -190,6 +249,7 @@ async function navegador() {
     }
   };
   await Promise.all(Array.from({ length: Math.max(3, os.cpus().length) }, obrero));
+  if (!opcion("solo") || "asistente".includes(opcion("solo"))) await personaje(nav, base);
   await nav.close(); s.close();
   for (const [f, u] of enlaces) {
     const i = u.startsWith(base) ? u.replace(base, SITIO) : u;

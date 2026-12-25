@@ -1,6 +1,7 @@
 /* La ventana del asistente. La usan el botón de cada página (ventana) y la
    página asistente/ (panel). Todo el texto se pinta con textContent. */
 import { EJEMPLOS } from "./datos.js";
+import { guarapo, poner } from "./guarapo.js";
 
 const CORREO = "admin@oc2techhub.com", CANAL = "https://www.youtube.com/@oc2tech-z7y";
 
@@ -42,7 +43,7 @@ function fragmento(base, t) {
 }
 
 function pintar(base, r) {
-  if (r.propia) return [el("p", "", "Soy el Asistente de OC²Tech: un buscador de lo que está publicado en esta página. No soy una persona. Pregunten por un equipo, un precio o un problema.")];
+  if (r.propia) return [el("p", "", "Soy Guarapo, el Asistente de OC²Tech: un buscador de lo que está publicado en esta página. No soy una persona. Pregunten por un equipo, un precio o un problema.")];
   const partes = [];
   if (r.herramienta) {
     const h = r.herramienta;
@@ -74,8 +75,14 @@ function pintar(base, r) {
   return partes;
 }
 
-/* Arma la conversación dentro de `caja`. `alIr` se llama al seguir un enlace a esta misma página. */
-export function panel(caja, base, alIr = () => {}) {
+/* Guarapo, el título y, en la ventana, el botón de cerrar */
+function cabeza(titulo, ...resto) {
+  const dibujo = guarapo("escucha");
+  return { dibujo, fila: el("div", "cabeza", dibujo, titulo, ...resto) };
+}
+
+/* Arma la conversación dentro de `caja`. `dibujo` es el Guarapo de la cabeza. `alIr` se llama al seguir un enlace a esta misma página. */
+export function panel(caja, base, dibujo, alIr = () => {}) {
   const pagina = donde(base);
   const charla = el("div", "charla");
   charla.setAttribute("role", "log");
@@ -89,7 +96,7 @@ export function panel(caja, base, alIr = () => {}) {
     b.addEventListener("click", () => preguntar(t));
     sugeridas.append(b);
   });
-  charla.append(el("p", "saludo", "Busco en los artículos y las herramientas de esta página, y les enseño el fragmento con su enlace y su fecha."), sugeridas);
+  charla.append(el("p", "saludo", "Busco en lo que está publicado en esta página y les enseño el fragmento, con su enlace y su fecha. Si algo no está, se los digo."), sugeridas);
 
   const campo = el("input", "");
   Object.assign(campo, { type: "text", id: "pregunta", maxLength: 200, autocomplete: "off", enterKeyHint: "search" });
@@ -100,6 +107,8 @@ export function panel(caja, base, alIr = () => {}) {
   const forma = el("form", "", etiqueta, el("div", "fila", campo, enviar), el("p", "nota", "La pregunta no se guarda ni se envía."));
   forma.addEventListener("submit", e => { e.preventDefault(); preguntar(campo.value); });
 
+  campo.addEventListener("input", () => { if (dibujo.dataset.estado !== "escucha") poner(dibujo, "escucha"); });
+
   async function preguntar(texto) {
     const pregunta = texto.trim();
     if (!pregunta) return campo.focus();
@@ -108,10 +117,14 @@ export function panel(caja, base, alIr = () => {}) {
     const respuesta = el("div", "respuesta", el("p", "", "Buscando…"));
     turno.append(respuesta);
     charla.append(turno);
+    poner(dibujo, "busca");
     let partes;
     try {
-      partes = pintar(base, await contestar(pregunta));
+      const r = await contestar(pregunta);
+      partes = pintar(base, r);
+      poner(dibujo, r.propia ? "saluda" : r.herramienta || r.trozos.length ? "listo" : "nada");
     } catch {
+      poner(dibujo, "nada");
       const otra = el("button", "ejemplo", "Probar otra vez");
       otra.type = "button";
       otra.addEventListener("click", () => { turno.remove(); preguntar(pregunta); });
@@ -132,18 +145,26 @@ export function panel(caja, base, alIr = () => {}) {
   return { campo };
 }
 
+/* La conversación dentro de una página (asistente/) */
+export function fijo(caja, base) {
+  const { dibujo, fila } = cabeza(el("h2", "", "Pregúntenme"));
+  caja.append(fila);
+  panel(caja, base, dibujo);
+}
+
 /* La misma conversación en una ventana que se abre encima de la página */
 export function ventana(raiz, base) {
   const dialogo = el("dialog", "ventana");
-  const titulo = el("h1", "", "Asistente de OC²Tech");
+  const titulo = el("h1", "", "Pregúntenme");
   titulo.id = "titulo";
   titulo.tabIndex = -1;
   dialogo.setAttribute("aria-labelledby", "titulo");
   const cerrar = el("button", "cerrar", "Cerrar");
   cerrar.type = "button";
   cerrar.addEventListener("click", () => dialogo.close());
-  dialogo.append(el("div", "cabeza", titulo, cerrar));
-  const { campo } = panel(dialogo, base, () => dialogo.close());
+  const { dibujo, fila } = cabeza(titulo, cerrar);
+  dialogo.append(fila);
+  const { campo } = panel(dialogo, base, dibujo, () => dialogo.close());
   /* Tocar fuera también cierra */
   dialogo.addEventListener("click", e => { if (e.target === dialogo) dialogo.close(); });
   raiz.append(dialogo);

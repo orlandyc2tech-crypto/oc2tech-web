@@ -56,7 +56,7 @@ export const VACIAS = `a al algo alguien algun alguna ante aqui asi aun bien bue
   da dan de debe debo deberia decir del desde dice dime diganme donde dos el ella ellos en entre era eres es esa ese eso esta estan estas este esto estos estoy existe explica explicame favor fue gracias ha hacer hace haces hacen hago han hasta hay hola
   ir la las le les lo los mas me mi mis mucho muy nada necesito necesita ni no nos o otra otro para pasa pasar pero poco por porque pregunta puede pueden puedo pues que quien quiero quisiera quiere
   sabe saber se sea segun ser si sin sirve sobre solo son su sus tal tambien tan te tener tengo ti tiene tienen todo todos trae traen tu tus un una uno unos unas usa usar uso va van vas ver y ya yo
-  buenas buenos dias tardes noches ustedes saben the is of recomiendan recomienda recomiendas recomendacion mejor mejores compro comprar compra comprarme conviene elegir elijo escoger busco buscando
+  guarapo buenas buenos dias tardes noches ustedes saben the is of recomiendan recomienda recomiendas recomendacion mejor mejores compro comprar compra comprarme conviene elegir elijo escoger busco buscando
   funciona funcionan significa sale llega llego hacerlo haria siempre ahora hoy realmente verdad verdadero cierto real tema informacion info articulo hora sirven
   pongo poner pone hacia creen opinan mira miro mirar quito quitar grande`.split(/\s+/);
 
@@ -108,7 +108,7 @@ export const REGLAS = [
    No se busca: se contesta que el tema todavía no está. Al encender la tienda (hub/config.js), quitar esto o cambiarlo por una regla. */
 export const SIN_PUBLICAR = /^(ustedes )?venden\b|\bse me borr\w+\b|\brecuper\w*\b.*\b(fotos?|archivos?|contactos)\b|\b(puedo|puede|pueden|podemos|como|donde) (pagar(les)?|pago|pagamos|abonar)\b|\b(formas?|metodos?|medios?|opciones) de pago\b|\b(aceptan|reciben|admiten|cobran con)\b.*\b(tarjetas?|paypal|zelle|efectivo|transferencias?)\b/;
 /* Preguntan por el asistente, o solo saludan */
-export const IDENTIDAD = /^(hola|buenas|buenos dias|buenas (tardes|noches)|saludos|hey|gracias|muchas gracias)$|\b(eres|son|es) (una? )?(persona|humano|robot|bot|ia|inteligencia artificial|chatgpt|claude|gemini)\b|\beres orlandy\b|^(quien|que) eres\b|\bcomo te llamas\b|^(que|en que) (puedes hacer|sabes|me puedes ayudar)/;
+export const IDENTIDAD = /^(hola|buenas|buenos dias|buenas (tardes|noches)|saludos|hey|gracias|muchas gracias)$|\b(eres|son|es) (una? )?(persona|humano|robot|bot|ia|inteligencia artificial|chatgpt|claude|gemini)\b|\beres orlandy\b|^(quien|que) eres\b|\bcomo te llamas\b|\bcomo se llama (el|este) (asistente|personaje|perr\w+|muneco|chip)\b|\b(quien|que) es guarapo\b|^(hola |buenas )?guarapo$|^(que|en que) (puedes hacer|sabes|me puedes ayudar)/;
 export const COMPRAR = COMPRA;
 
 /* 4 preguntas por página. La clave es la carpeta o la página; "" es la portada y todo lo demás. */

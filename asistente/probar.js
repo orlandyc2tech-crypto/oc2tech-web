@@ -1,5 +1,5 @@
 /* Prueba el buscador del asistente con el índice publicado: node asistente/probar.js
-   Cada línea: pregunta | a dónde debe llevar. "+" herramienta, "." primer texto, "-" nada publicado.
+   Cada línea: pregunta | a dónde debe llevar. "+" herramienta, "." primer texto, "-" nada publicado, "=" dice quién es.
    Correrlo después de crear el índice y antes de publicar. */
 import { readFile } from "node:fs/promises";
 import { preparar } from "./motor.js";
@@ -137,6 +137,10 @@ la tele se ve como telenovela | .articulos/primer-dia-tecnologia.html
 se me borro todo del telefono como lo recupero | -
 venden laptops usadas | -
 venden tazas | +hub/my-craft-house/
+quién es Guarapo | =
+hola guarapo | =
+cómo se llama el perrito | =
+guarapo, qué tele compro para la sala | +televisores/
 mejor receta de arroz con pollo | -`;
 
 const contestar = preparar(JSON.parse(await readFile(new URL("./indice.json", import.meta.url), "utf8")));
@@ -146,7 +150,8 @@ const lugar = x => x ? x.u + (x.h ? "#" + x.h : "") : "nada";
 for (const l of CASOS.trim().split("\n")) {
   const [q, va] = l.split(" | "), r = contestar(q); n++;
   for (const e of va.split(" ")) {
-    if (e === "-") { if (r.herramienta || r.trozos.length) fallo(q, `esperaba nada y salió ${lugar(r.herramienta || r.trozos[0])}`); }
+    if (e === "=") { if (!r.propia) fallo(q, "esperaba que dijera quién es"); }
+    else if (e === "-") { if (r.herramienta || r.trozos.length) fallo(q, `esperaba nada y salió ${lugar(r.herramienta || r.trozos[0])}`); }
     else { const x = e[0] === "+" ? r.herramienta : r.trozos[0]; if (!x || (e.includes("#") ? lugar(x) : x.u) !== e.slice(1)) fallo(q, `esperaba ${e} y salió ${lugar(x)}`); }
   }
 }
