@@ -43,7 +43,7 @@ Necesita Node y Playwright. Encuentra solo las páginas de la raíz, `articulos/
 ## Archivos
 
 - `boton.js`: cuándo entra, saluda y se esconde. Es lo único que carga cada página.
-- `guarapo.js`: el dibujo, sus estados y sus frases.
+- `guarapo.js`: sus estados y sus frases. `guarapo/`: sus imágenes, una por estado. `fijo.webp` es la única que se copia para usar sin internet.
 - `ventana.js`: la ventana. `contestar()` es el único punto que hay que cambiar para otra forma de responder.
 - `motor.js`: el buscador. `datos.js`: sinónimos, reglas y ejemplos.
 - `index.html`, `pagina.js`, `pagina.css`: la página `asistente/`.

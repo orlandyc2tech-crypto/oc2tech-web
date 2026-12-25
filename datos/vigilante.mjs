@@ -149,7 +149,7 @@ async function mirar(nav, base, axe, f, ancho) {
       const nombre = e => (e.textContent.trim().replace(/\s+/g, " ") || e.getAttribute("aria-label") || e.className || e.tagName).slice(0, 50);
       const seVe = e => e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) && e.getClientRects().length;
       const pulsables = [...document.querySelectorAll("button, header a, nav a, summary, .btn, [role=button]")].filter(seVe);
-      const a = document.querySelector("#oc2-asistente"), b = a && a.shadowRoot && a.shadowRoot.querySelector(".guarapo svg");
+      const a = document.querySelector("#oc2-asistente"), b = a && a.shadowRoot && a.shadowRoot.querySelector(".guarapo img");
       return {
         desborde: document.documentElement.scrollWidth - innerWidth, salto: window.__salto,
         cortados: pulsables.filter(e => { const s = getComputedStyle(e); return (s.overflowX !== "visible" && e.scrollWidth > e.clientWidth + 2 && s.overflowX !== "auto" && s.overflowX !== "scroll") || (s.overflowY === "hidden" && e.scrollHeight > e.clientHeight + 4); }).map(nombre),
@@ -180,24 +180,31 @@ async function personaje(nav, base) {
     const c = await nav.newContext({ serviceWorkers: "block", viewport: { width: 360, height: 740 }, ...o }), p = await c.newPage();
     p.on("pageerror", e => mal(`${f}: ${e.message.slice(0, 160)}`));
     p.on("console", m => m.type() === "error" && /Content Security/.test(m.text()) && mal(`${f}: ${m.text().slice(0, 160)}`));
+    p.pedidas = [];
+    p.on("request", r => { const m = r.url().match(/asistente\/guarapo\/(\w+)\.webp/); if (m) p.pedidas.push(m[1]); });
     /* La espera se mide dentro de la página: el equipo de GitHub va a tirones */
     await p.addInitScript(() => { new MutationObserver((l, o) => { if (document.getElementById("oc2-asistente")) { window.__entro = performance.now(); o.disconnect(); } }).observe(document, { childList: true, subtree: true }); });
     await p.goto(base + f, { waitUntil: "load", ...ir });
     return p;
   };
+  const movidas = p => [...new Set(p.pedidas)].filter(x => x !== "fijo");
   const guarapo = p => p.locator("#oc2-asistente .guarapo"), globo = p => p.locator("#oc2-asistente .globo");
-  const estado = p => p.locator("#oc2-asistente .guarapo svg").getAttribute("data-estado");
+  const estado = p => p.locator("#oc2-asistente .guarapo img").getAttribute("data-estado");
   const dentro = p => guarapo(p).evaluate(b => { const r = b.getBoundingClientRect(); return getComputedStyle(b).visibility === "visible" && r.top < innerHeight - 40; });
   const pasa = async (p, esperado) => { for (let i = 0; i < 20; i++) { if (await dentro(p) === esperado) return true; await p.waitForTimeout(200); } return false; };
   const casos = [
     async () => { /* una vez por visita: sale a los 4 segundos, el globo se va a los 7 y no vuelve en la página siguiente */
       const p = await abrir("televisores/");
+      if (p.pedidas.length) mal("baja sus imágenes antes de que cargue la página");
       await globo(p).waitFor({ timeout: 20000 });
       const tardo = await p.evaluate(() => window.__entro - performance.getEntriesByType("navigation")[0].loadEventStart);
       if (tardo < 3900) mal(`entra antes de tiempo (${Math.round(tardo)} ms)`);
       if (await estado(p) !== "saluda") mal("no saluda al entrar");
+      await p.waitForFunction(() => /saluda/.test(document.querySelector("#oc2-asistente").shadowRoot.querySelector(".guarapo img").src), null, { timeout: 5000 }).catch(() => mal("no se ve la animación de saludo"));
       await globo(p).waitFor({ state: "detached", timeout: 15000 }).catch(() => {});
       if (await globo(p).count() || await estado(p) !== "quieto") mal("el globo no se cierra solo");
+      if (!/fijo\.webp$/.test(await p.locator("#oc2-asistente .guarapo img").getAttribute("src"))) mal("no se queda quieto después de saludar");
+      if (movidas(p).join() !== "saluda") mal(`en la esquina bajó animaciones de más: ${movidas(p)}`);
       await p.evaluate(() => { location.href = "../laptops/"; });
       await p.waitForURL(/laptops/); await guarapo(p).waitFor();
       await p.waitForTimeout(5000);
@@ -209,7 +216,7 @@ async function personaje(nav, base) {
       if (await globo(p).count() || await estado(p) !== "quieto") mal("la X no cierra el globo");
       const d = p.locator("#oc2-asistente dialog"), pregunta = async (q, e) => {
         await d.locator("input").fill(q); await p.keyboard.press("Enter");
-        await p.waitForFunction(x => document.querySelector("#oc2-asistente").shadowRoot.querySelector("dialog svg").dataset.estado === x, e, { timeout: 8000 }).catch(() => mal(`con «${q}» no pasa al estado ${e}`));
+        await p.waitForFunction(x => document.querySelector("#oc2-asistente").shadowRoot.querySelector("dialog img").dataset.estado === x, e, { timeout: 8000 }).catch(() => mal(`con «${q}» no pasa al estado ${e}`));
       };
       await guarapo(p).click(); await d.waitFor();
       await pregunta("¿Qué tele compro para un cuarto pequeño?", "listo");
@@ -231,7 +238,8 @@ async function personaje(nav, base) {
     async () => { /* quien pide menos movimiento lo ve quieto */
       const p = await abrir("internet/", { reducedMotion: "reduce" });
       await globo(p).waitFor({ timeout: 20000 });
-      if (await p.evaluate(() => document.querySelector("#oc2-asistente").shadowRoot.getAnimations().length)) mal("se mueve aunque pidan menos movimiento");
+      await p.waitForTimeout(1500);
+      if (await p.evaluate(() => document.querySelector("#oc2-asistente").shadowRoot.getAnimations().length) || movidas(p).length) mal("se mueve aunque pidan menos movimiento");
     }
   ];
   await Promise.all(casos.map(c => c().catch(e => mal(`la prueba se detuvo: ${e.message.split("\n")[0]}`))));

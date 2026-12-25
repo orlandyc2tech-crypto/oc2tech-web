@@ -13,7 +13,8 @@ const RAIZ = join(dirname(fileURLToPath(import.meta.url)), ".."), SALIDA = join(
 export const PAGINAS = ["herramientas", "televisores", "telefonos", "laptops", "armador", "internet", "carga", "actualizar", "estafa", "primer-dia", "asistente"];
 const DENTRO = [...PAGINAS.map(p => p + "/"), "img/herramientas/", "letras/", "lib/three/"];
 const SUELTOS = ["estilo.css", "img/perfil.webp", "app/app.js", "app/sin-conexion.html"];
-const FUERA = /(^|\/)(ficha\.json|crear-indice\.js|probar\.js|LICENSE)$|\.(md|txt)$/;
+/* Las animaciones de Guarapo no se copian: sin internet se ve su imagen fija */
+const FUERA = /^asistente\/guarapo\/(?!fijo)|(^|\/)(ficha\.json|crear-indice\.js|probar\.js|LICENSE)$|\.(md|txt)$/;
 
 export function lista() {
   const todos = execFileSync("git", ["ls-files", "-co", "--exclude-standard"], { cwd: RAIZ, encoding: "utf8" }).trim().split("\n");
