@@ -65,6 +65,12 @@ tazas personalizadas | +hub/my-craft-house/
 quien es orlandy | .sobre.html
 como los contacto | +sobre.html#contacto
 cookies | .privacidad.html
+¿Cómo pongo la pantalla a 144 Hz? | +primer-dia/ .primer-dia/
+mi monitor esta a 60 hz | +primer-dia/ .primer-dia/
+que monitor compro de 144 hz | +articulos/monitores-oled.html
+¿Puedo pagar con tarjeta en la tienda? | -
+formas de pago | -
+me pidieron pagar con tarjeta de regalo | +estafa/
 cual es la capital de francia | -
 receta de arroz con pollo | -
 que auto compro | -

@@ -3,7 +3,7 @@
      { propia: true } si preguntan quién contesta o solo saludan, o
      { herramienta: { u, h, t, c } | null, trozos: [{ u, h, t, pagina, tipo, fecha, texto }] }
    Si las dos partes vienen vacías, el tema no está publicado. Nunca arma frases propias. */
-import { SINONIMOS, VACIAS, REGLAS, COMPRAR, IDENTIDAD } from "./datos.js";
+import { SINONIMOS, VACIAS, REGLAS, COMPRAR, IDENTIDAD, SIN_PUBLICAR } from "./datos.js";
 
 const sinAcentos = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 /* Nombres que se escriben de varias maneras pasan a una sola */
@@ -120,6 +120,7 @@ export function preparar(indice) {
     const ps = partir(String(pregunta).slice(0, 400)).map(corregir).flatMap(p => p.split(" ")), frase = ps.join(" ");
     if (IDENTIDAD.test(frase)) return { propia: true, herramienta: null, trozos: [] };
     const r = regla(frase);
+    if (!r && SIN_PUBLICAR.test(frase)) return { herramienta: null, trozos: [] };
     const l = buscar(ps), alto = l.length ? l[0].s : 0;
     /* Hace falta cubrir casi toda la pregunta. Con herramienta a mano, se exige más. */
     const pasa = x => x.c >= (r ? .8 : .63) && x.n >= Math.min(2, x.de) && x.s >= alto * .6;

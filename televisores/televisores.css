@@ -158,3 +158,10 @@ option { background: var(--bg); color: var(--silk); }
 .mejor { color: var(--ok); font-weight: 600; }
 .prod .porque { grid-template-columns: 1fr; }
 @media (min-width: 760px) { .pick { grid-template-columns: 180px minmax(0, 1fr); } }
+
+/* Espacio reservado: estas partes las pinta televisores.js, y los botones de la sala salen al cargar el 3D */
+.tabs:empty { min-height: 59px; } .panel:empty { min-height: 452px; } #res:empty { min-height: 100vh; }
+.barra { min-height: 98px; } .escena:has(#plano) .barra { min-height: 0; }
+@media (max-width: 669px), (min-width: 960px) and (max-width: 1119px) { .barra { min-height: 148px; } }
+@media (max-width: 519px) { .barra { min-height: 170px; } }
+@media (max-width: 370px) { .panel:empty { min-height: 468px; } }

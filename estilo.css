@@ -512,3 +512,10 @@
   .relacionado p { margin: 0; }
   .relacionado a { display: inline-block; padding-block: 10px; color: inherit; font-weight: 600; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
   .ar-marca, .ac-marca { min-height: 44px; }
+  .compactas picture { display: block; }
+
+  /* El menú del sitio se queda en su fila mientras carga la letra: si baja, empuja toda la página */
+  @media (max-width: 480px) {
+    header.ar-top .ar-sitio, header.ac-top nav { flex: 1 1 0; min-width: 0; }
+    header.ar-top .ar-sitio a:first-child, header.ac-top nav a:first-child { margin-left: auto; }
+  }
