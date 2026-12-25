@@ -38,7 +38,7 @@ button.btn-primary { border: 0; }
 @media (max-width: 480px) { .ar-top .ar-wrap { column-gap: 8px; } .ar-marca { gap: 6px; font-size: 1.1rem; } .ar-marca img { width: 28px; height: 28px; } .ar-top .ar-sitio { gap: 6px; } .ar-top .ar-sitio a { padding-inline: 2px; font-size: .84rem; } }
 @media (max-width: 345px) { .ar-marca span { display: none; } .ar-top nav a { padding-inline: 0; font-size: .78rem; } }
 
-.ar-hero { background: radial-gradient(ellipse at 68% 45%, #0F4085 0%, #06264F 42%, #00142D 78%); color: var(--hd-fg); overflow: hidden; }
+.ar-hero { background: radial-gradient(ellipse at 68% 45%, #0F4085 0%, #06264F 42%, #00142D 78%); color: var(--hd-fg); overflow: hidden; overflow: clip; }
 .ar-hero .ar-wrap { display: grid; gap: 8px 24px; align-items: center; padding-block: 28px 12px; }
 .ar-hero p { max-width: 44ch; margin: 0; color: #C3D2E8; font-size: 1.12rem; }
 .ar-hero .hueco { height: min(100vw, 58svh); min-height: 330px; margin-inline: -20px; } .ar-hero #escena { background: none; } .ar-hero .pc3d canvas { mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent), linear-gradient(to bottom, transparent, #000 10%, #000 84%, transparent); mask-composite: intersect; }

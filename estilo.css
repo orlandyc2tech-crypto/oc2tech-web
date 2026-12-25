@@ -549,3 +549,11 @@
   .todas .al-asistente { margin: 0 0 20px; }
   .al-asistente a { display: inline-block; padding-block: 10px; color: inherit; font-weight: 600; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
   @media (display-mode: standalone) { .solo-web, .instalar, header nav a[href$="index.html#articulos"], header nav a[href$="index.html#por-dentro"] { display: none !important; } }
+
+  /* Fondos con hardware (js/fondo.js). La capa va detrás del contenido y la sección recorta el lienzo */
+  [data-fondo] { position: relative; isolation: isolate; }
+  .fondo-capa { position: absolute; inset: 0; z-index: -1; clip-path: inset(0); pointer-events: none; }
+  .fondo-capa canvas { top: 0; left: 0; display: block; }
+  /* En celular las tarjetas ocupan todo el ancho: la pieza se ve en un hueco al final de su sección */
+  @media (max-width: 719px) { .section[data-hueco] { padding-bottom: 240px; } }
+  @media print, (forced-colors: active) { .fondo-capa { display: none; } }
