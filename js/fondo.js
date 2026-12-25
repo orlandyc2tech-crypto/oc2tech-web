@@ -9,8 +9,9 @@
   /* Cada pieza es una sola imagen con 24 cuadros en 6 columnas y 4 filas. El scroll elige el cuadro. */
   const COL = 6, FILAS = 4, N = COL * FILAS, FIJO = 14;
   const HUECO = 250;           /* celular, secciones con data-hueco: alto del espacio del final. Va con el de estilo.css */
-  const BORDE = 22;            /* margen difuminado alrededor de cada texto */
-  const LIMPIA = .8;           /* cuánto se borra el dibujo detrás del texto: así se lee en los dos temas */
+  const BORDE = 30;            /* margen difuminado alrededor de cada texto */
+  const LIMPIA = [.78, .8];           /* cuánto se borra el dibujo detrás del texto: así se lee. [tema claro, tema oscuro] */
+  const CLARO = .6;            /* en el tema claro la pieza va más tenue: un azul oscuro sobre blanco pesa más */
 
   const red = navigator.connection || {}, pide = q => matchMedia(q).matches;
   const ahorro = !!red.saveData || /2g/.test(red.effectiveType || "") || pide("(prefers-reduced-data: reduce)");
@@ -43,21 +44,38 @@
     return c;
   };
   const LUCES = [luz("#FF7A1A"), luz("#5C9BFF")];
-  function pistas(cx, z, desde, hasta, corre) {
-    const m = Math.max(W, 700), alto = 1.6 * m, brillo = z.pieza ? .2 + FUERZA * .5 : .22;
-    cx.lineWidth = 1.5; cx.lineJoin = "round"; cx.strokeStyle = z.oscura ? "#1A4585" : "#9AB6E0";
-    for (let vuelta = Math.floor((desde + corre * .22) / alto) - 1; vuelta * alto - corre * .22 < hasta; vuelta++) PISTAS.forEach((p, i) => {
-      const dy = vuelta * alto - corre * .22;
-      if (p[0][1] * m + dy > hasta || p[p.length - 1][1] * m + dy < desde) return;
-      const q = p.map(([x, y]) => [x * m, y * m + dy]), f = q[q.length - 1];
-      cx.globalAlpha = .35 + FUERZA * .3;
-      cx.beginPath(); q.forEach(([x, y], k) => k ? cx.lineTo(x, y) : cx.moveTo(x, y)); cx.stroke();
-      cx.beginPath(); cx.arc(f[0], f[1], 3.5, 0, 7); cx.stroke();
-      if (quieto) return;
-      const v = ((corre / 900 + i * .37) % 1) * (q.length - 1), a = Math.floor(v), t = v - a;
-      cx.globalAlpha = brillo;
-      cx.drawImage(LUCES[i % 5 ? 1 : 0], q[a][0] + (q[a + 1][0] - q[a][0]) * t - 16, q[a][1] + (q[a + 1][1] - q[a][1]) * t - 16, 32, 32);
+  /* Los trazos se dibujan una sola vez por tema y tamaño; después solo se copian */
+  const planas = {};
+  function plana(oscura, m, alto, d) {
+    const k = oscura ? "oscura" : "clara", clave = `${m} ${W} ${d}`;
+    if (planas[k] && planas[k].clave === clave) return planas[k].c;
+    const c = document.createElement("canvas"), cx = c.getContext("2d");
+    c.width = Math.ceil(W * d); c.height = Math.ceil(alto * d);
+    cx.setTransform(d, 0, 0, d, 0, 0);
+    cx.lineWidth = 1.5; cx.lineJoin = "round"; cx.strokeStyle = oscura ? "#1A4585" : "#A9C2E6"; cx.globalAlpha = .35 + FUERZA * .3;
+    /* Lo que se sale por abajo entra por arriba, para que se repita sin corte */
+    for (const dy of [0, -alto]) PISTAS.forEach(p => {
+      const f = p[p.length - 1];
+      cx.beginPath(); p.forEach(([x, y], n) => n ? cx.lineTo(x * m, y * m + dy) : cx.moveTo(x * m, y * m + dy)); cx.stroke();
+      cx.beginPath(); cx.arc(f[0] * m, f[1] * m + dy, 3.5, 0, 7); cx.stroke();
     });
+    planas[k] = { clave, c };
+    return c;
+  }
+  function pistas(cx, z, desde, hasta, corre) {
+    const m = Math.max(W, 700), alto = Math.round(1.6 * m), c = plana(z.oscura, m, alto, z.d), brillo = z.oscura ? .22 : .14;   /* pasan por detrás del texto: más fuertes, lo tapan */
+    for (let y = -(Math.round(corre * .22 * z.d) / z.d % alto) - alto; y < hasta; y += alto) {
+      const a = Math.max(desde, y), b = Math.min(hasta, y + alto);
+      if (b > a) cx.drawImage(c, 0, (a - y) * z.d, W * z.d, (b - a) * z.d, 0, a, W, b - a);
+      if (quieto) continue;
+      cx.globalAlpha = brillo;
+      PISTAS.forEach((p, i) => {
+        const v = ((corre / 900 + i * .37) % 1) * (p.length - 1), n = Math.floor(v), t = v - n;
+        const x = (p[n][0] + (p[n + 1][0] - p[n][0]) * t) * m, l = (p[n][1] + (p[n + 1][1] - p[n][1]) * t) * m + y;
+        if (l > desde - 16 && l < hasta + 16 && x > -16 && x < W + 16) cx.drawImage(LUCES[i % 5 ? 1 : 0], x - 16, l - 16, 32, 32);
+      });
+      cx.globalAlpha = 1;
+    }
   }
 
   /* ---------- El texto manda: detrás de cada línea el dibujo casi desaparece ---------- */
@@ -79,15 +97,17 @@
       if (r.width > 2 && r.height > 2) z.textos.push([r.left - r0.left, r.top - r0.top, r.width, r.height]);
     }
   }
-  function limpiar(cx, z, r, desde, hasta) {
+  /* c = dónde cayó la pieza: el texto que no la toca se deja como está */
+  function limpiar(cx, z, r, c, desde, hasta) {
     cx.globalCompositeOperation = "destination-out";
-    cx.globalAlpha = LIMPIA;
-    const B = BORDE, F = B - 5;   /* el texto queda dentro de la parte plena, con 5 px de sobra */
+    cx.globalAlpha = LIMPIA[+z.oscura]; cx.fillStyle = "#000";
+    const B = BORDE;
     for (const [tx, ty, tw, th] of z.textos) {
       const x = r.left + tx - 5, y = r.top + ty - 5, w = tw + 10, h = th + 10;
-      if (y + h + B < desde || y - B > hasta) continue;
+      if (y + h + B < Math.max(desde, c[1]) || y - B > Math.min(hasta, c[3]) || x + w + B < c[0] || x - B > c[2]) continue;
       const X = [x - B, x, x + w], Y = [y - B, y, y + h], A = [B, w, B], L = [B, h, B];
-      for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) cx.drawImage(sello, i * B, j * B, B, B, X[i], Y[j], A[i], L[j]);
+      cx.fillRect(x, y, w, h);
+      for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) if (i !== 1 || j !== 1) cx.drawImage(sello, i * B, j * B, B, B, X[i], Y[j], A[i], L[j]);
     }
     cx.globalCompositeOperation = "source-over";
   }
@@ -111,7 +131,7 @@
   function pieza(cx, z, r, corto) {
     const hueco = z.hueco && W < 720;
     if (hueco) r = new DOMRect(r.left, r.bottom - HUECO, r.width, HUECO);
-    const p = quieto ? .5 : (H - r.top) / (H + r.height), a = lim((Math.sin(Math.PI * p) - .32) * 2.4) * FUERZA;
+    const p = quieto ? .5 : (H - r.top) / (H + r.height), a = lim((Math.sin(Math.PI * p) - .32) * 2.4) * FUERZA * (z.oscura ? 1 : CLARO);
     if (p <= 0 || p >= 1 || a <= 0) return;
     const im = z.mapa, cw = im.width / COL, ch = im.height / FILAS, ancho = W > 900;
     const q = lim((p - (z.primera ? .4 : .22)) / .5), c = quieto ? FIJO : Math.round(q * (N - 1)), e = suave(q);
@@ -130,6 +150,7 @@
     cx.globalAlpha = a; cx.translate(x, medio); cx.rotate(giro);
     cx.drawImage(im, c % COL * cw, Math.floor(c / COL) * ch, cw, ch, -w / 2, -h / 2, w, h);
     cx.restore();
+    return [x - w / 2, medio - h / 2, x + w / 2, medio + h / 2];
   }
 
   /* ---------- Una zona es una ventana en la sección: el lienzo no se mueve y la sección lo recorta ---------- */
@@ -146,8 +167,8 @@
     cx.beginPath(); cx.rect(0, desde, W, hasta - desde); cx.clip();
     pistas(cx, z, desde, hasta, corre);
     if (z.pieza) {
-      if (z.mapa) pieza(cx, z, z.ancla && !quieto ? z.ancla.getBoundingClientRect() : z.ancla ? relativo(z.ancla, r0) : r, (z.ancla || z.caja).offsetHeight);
-      limpiar(cx, z, r, desde, hasta);
+      const c = z.mapa && pieza(cx, z, z.ancla && !quieto ? z.ancla.getBoundingClientRect() : z.ancla ? relativo(z.ancla, r0) : r, (z.ancla || z.caja).offsetHeight);
+      if (c) limpiar(cx, z, r, c, desde, hasta);
     }
     if (z.hasta) {   /* en los artículos se apaga antes de que empiece el texto largo */
       const f = Math.min(120, r.height * .3), g = cx.createLinearGradient(0, r.bottom - f, 0, r.bottom);
@@ -183,13 +204,30 @@
     soltar(z);
   }
 
-  const pintar = () => { pedido = 0; vistas.forEach(dibujar); };
+  /* El detalle se gana: empieza en el medio y sube si el equipo va sobrado.
+     Si se atrasa al bajar, baja; y si ni con el mínimo alcanza, el fondo se retira y la página queda como antes */
+  const DETALLE = [1, .6, .4];
+  let antes = 0, lentos = 0, bien = 0, paso = 1, subio = false;
+  function pintar(ahora) {
+    pedido = 0;
+    const d = ahora - antes;
+    antes = ahora;
+    if (d > 24 && d < 120) { lentos++; bien = 0; } else if (d <= 24) { bien++; lentos = Math.max(0, lentos - .1); }
+    if (lentos >= 4) {
+      lentos = 0; subio = true;
+      if (++paso >= DETALLE.length) { cerca.disconnect(); vistas.forEach(quitar); vistas.clear(); removeEventListener("scroll", pedir); return; }
+      medir(); vistas.forEach(poner);
+      return;
+    }
+    if (bien >= 40 && !subio) { subio = true; paso = 0; medir(); vistas.forEach(poner); return; }
+    vistas.forEach(dibujar);
+  }
   function pedir() { if (!pedido) pedido = requestAnimationFrame(pintar); }
   let reloj = 0;
   const volverAMedir = () => { clearTimeout(reloj); reloj = setTimeout(() => { medir(); acomodar(); vistas.forEach(poner); }, 120); };
   function medir() {
     W = document.documentElement.clientWidth; H = innerHeight;
-    D = Math.min(devicePixelRatio || 1, W > 700 ? 2 : 1.5);
+    D = Math.min(devicePixelRatio || 1, W > 700 ? 2 : 1) * (quieto ? 1 : DETALLE[Math.min(paso, 2)]);   /* en celular basta 1: la pieza ya viene a ese tamaño */
   }
   /* La zona de un artículo termina donde dice data-hasta */
   function acomodar() {
@@ -230,6 +268,7 @@
   function empezar() {
     if (listo) return;
     listo = true;
+    if (!scrollY) paso = 0;   /* sin moverse no hay prisa: la primera pantalla sale nítida */
     medir(); buscar(); acomodar();
     if (!quieto) addEventListener("scroll", pedir, { passive: true });
     addEventListener("resize", volverAMedir);
@@ -242,5 +281,8 @@
   }
   /* Después de la página: nada de esto compite con el texto ni con las imágenes */
   const luego = () => (self.requestIdleCallback || (f => setTimeout(f, 200)))(empezar, { timeout: 1500 });
-  if (document.readyState === "complete") luego(); else addEventListener("load", luego, { once: true });
+  const cargada = f => document.readyState === "complete" ? f() : addEventListener("load", f, { once: true });
+  /* data-espera (portada): ni se dibuja ni se baja nada hasta que empiecen a bajar por la página */
+  if (yo.dataset.espera === undefined || scrollY > 0) cargada(luego);
+  else addEventListener("scroll", () => cargada(luego), { once: true, passive: true });
 })();
