@@ -9,7 +9,7 @@ const sinAcentos = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f
 /* Nombres que se escriben de varias maneras pasan a una sola */
 const JUNTAR = [
   [/\busb[\s-]?c\b|\btipo c\b/g, "usbc"], [/\bwi[\s-]fi\b/g, "wifi"], [/\be[\s-]?sim\b/g, "esim"], [/\bplay\s?station\s?(\d)\b|\bplay\s?(\d)\b|\bps\s(\d)\b/g, (m, a, b, c) => "ps" + (a || b || c)],
-  [/\bseries\s([xs])\b/g, "series$1"], [/\be[\s-]marker\b/g, "emarker"], [/\bs\.\s?(\d{4})\b/g, "s$1"], [/\bs\s(2\d)\b/g, "s$1"],
+  [/\bq\b|\bqe\b|\bke\b/g, "que"], [/\bpal\b/g, "para el"], [/\bkiero\b/g, "quiero"], [/\by(am(?:o|an|aron|ada|adas)|eg(?:o|a|an))\b/g, "ll$1"], [/\bseri(?:es|e|s)\s([xs])\b/g, "series$1"], [/\be[\s-]marker\b/g, "emarker"], [/\bs\.\s?(\d{4})\b/g, "s$1"], [/\bs\s(2\d)\b/g, "s$1"],
   [/\b(rtx|gtx|rx|arc|iphone|galaxy|pixel|windows|ryzen|win|moto|switch|macbook|hdmi|ddr)(\d)/g, "$1 $2"], [/\bwin (1[01])\b/g, "windows $1"], [/\b(nueva|proxima) xbox\b|\bxbox (nueva|proxima)\b/g, "project helix"], [/\bburn[\s-]in\b/g, "quemado"],
   [/(\d)\s?(ghz|hz|gb|tb|mbps|gbps|w|pulgadas|dolares)\b/g, "$1 $2"], [/(\d{4})(ti|xt|x3d|x)\b/g, "$1 $2"], [/(\d),(\d{3})\b/g, "$1$2"], [/\bnits?\b/g, "nits"], [/\bgama (baja|media|alta)\b/g, "gama$1"], [/\bvale la pena\b/g, "conviene"], [/\bpc[\s-]gamer\b/g, "pc gamer"]
 ];

@@ -24,6 +24,12 @@ window.INM = (function () {
     const poner = (id, x) => causas.push({ id, firme: true, leve: false, ...x });
     const faltan = D.medidas.map(m => m[0]).filter(k => !hay(r[k]));
 
+    /* Todo en cero: no es lentitud, es que no pasa nada */
+    const medidas = [C, N, F].filter(hay), nada = medidas.length > 0 && !medidas.some(v => v > 0);
+    if (nada) poner("sinred", { t: "No está pasando internet", tramo: uno ? "equipo" : "compania", firme: medidas.length > 1,
+      porque: `${medidas.length > 1 ? "Todas las mediciones dan" : "La medición da"} 0 Mbps. Eso no es lentitud: es una conexión cortada.`,
+      pasos: { gratis: [uno ? "Comprueben que ese equipo esté conectado a su red y repitan la medición." : "Desconecten el módem y el router, esperen 30 segundos y enciéndanlos.", "Abran una página en otro equipo. Si abre, el problema es del primero.", "Si no abre en ninguno, llamen a la compañía y pregunten si hay una avería."], barato: [], comprar: ["No compren nada por esto."] }, f: ["windows"] });
+
     /* 1. El cable: puerto lento, línea o equipo conectado */
     const cableBajo = hay(C) && P && C < U.linea * P;
     const cableMenosQueWifi = hay(C) && wifiMax > 0 && C < U.linea * wifiMax;
@@ -51,7 +57,7 @@ window.INM = (function () {
     /* 2. Wi-Fi al lado del router */
     const cercaMal = hay(N) && hay(C) && N < U.mitad * C;
     if (cercaMal) poner("banda", { t: "El Wi-Fi, aun al lado del router", tramo: "router", leve: N >= U.basta,
-      porque: `Con cable llegan ${n1(C)} Mbps y al lado del router ${n1(N)}: el ${pct(N, C)}%. A esa distancia no hay paredes que culpar.`,
+      porque: `Con cable llegan ${n1(C)} Mbps y al lado del router ${n1(N)}: el ${pct(N, C)}%. ` + (hay(F) && F > 2 * N ? `Pero donde falla marcaron ${n1(F)}, más que al lado. Una de las dos no cuadra: repítanlas antes de cambiar nada.` : "A esa distancia no hay paredes que culpar."),
       pasos: { gratis: ["Conéctense a la red de 5 GHz. Si el router muestra dos nombres, suele ser el que termina en 5G. No tiene relación con el 5G del teléfono.", "Midan con otro teléfono o laptop. Si ese da más, el límite es del primer equipo.", "Actualicen el router desde su aplicación."], barato: [],
         comprar: ["Un router nuevo solo si varios equipos recientes marcan poco en 5 GHz y al lado."] }, f: ["bandas", "apple"] });
 
@@ -75,7 +81,7 @@ window.INM = (function () {
       pasos: { gratis: ["Midan por cable a las 10 AM y otra vez a las 9 PM. Anoten las dos.", "Si por cable baja de noche, es la línea: llamen con las dos mediciones.", "Si por cable no baja, la saturación está en el Wi-Fi: pasen a la red de 5 GHz.", "Dejen las descargas grandes para la madrugada."], barato: [], comprar: ["No compren nada por esto. Un router nuevo no descongestiona la línea."] }, f: ["epb", "engadget"] });
 
     /* 6. Un solo equipo */
-    if (uno) poner("equipo", { t: "Ese equipo, no la red", tramo: "equipo", firme: !causas.some(c => c.firme),
+    if (uno && !nada) poner("equipo", { t: "Ese equipo, no la red", tramo: "equipo", firme: !causas.some(c => c.firme),
       porque: causas.some(c => ["compania", "puerto", "cable"].includes(c.id)) ? "Los demás equipos van bien, así que este necesita su propia revisión, aparte de lo que marca el cable." : "Los demás funcionan bien con la misma conexión. Eso deja fuera a la compañía y, casi siempre, al router.",
       pasos: { gratis: ["Actualicen el equipo y reinícienlo.", "Olviden la red y vuelvan a conectarse. En Windows: Configuración, Red e Internet, Wi-Fi, Administrar redes conocidas.", "Pongan otro equipo en el mismo lugar. Si también va mal, es el lugar.", "Apaguen la VPN y las descargas en segundo plano para la prueba."], barato: ["Si es una PC, una tele o una consola fija, conéctenla con cable."], comprar: [] }, f: ["windows"] });
 
@@ -102,7 +108,7 @@ window.INM = (function () {
       pasos: { gratis: ["Cuando se corte, miren un equipo conectado por cable. Si también se cayó, es la línea o el módem.", "Si el cable sigue bien, es el Wi-Fi: acerquen el equipo o muevan el router.", "Anoten la hora de cada corte durante 2 días. La compañía va a pedirla.", "Reinicien el módem y el router: 30 segundos desconectados."], barato: ["Cambien el cable entre el módem y el router."], comprar: ["Todavía nada. Primero hay que saber de qué lado está el corte."] }, f: ["windows"] });
 
     /* Orden: lo medido antes que lo supuesto, y lo que frena antes que lo leve */
-    const ORDEN = ["puerto", "cable", "compania", "cobertura", "banda", "retraso", "plan", "equipo", "noche", "separar", "servidor", "cortes", "gigabit"];
+    const ORDEN = ["sinred", "puerto", "cable", "compania", "cobertura", "banda", "retraso", "plan", "equipo", "noche", "separar", "servidor", "cortes", "gigabit"];
     const peso = c => (c.firme ? 0 : 100) + (c.leve ? 50 : 0) + ORDEN.indexOf(c.id);
     causas.sort((a, b) => peso(a) - peso(b));
     causas.forEach(c => {
@@ -113,9 +119,9 @@ window.INM = (function () {
 
     /* El recorrido de la señal: "mal" donde está la causa, "bien" solo donde una medición lo respalda */
     const con = t => causas.filter(c => c.tramo === t), ok = {
-      compania: !!lineaBien,
-      router: hay(N) && !cercaMal && (hay(C) ? N >= U.mitad * C : !!P && N >= U.linea * P),
-      distancia: hay(F) && !lejosMal && hay(N),
+      compania: !!lineaBien && C !== 0,
+      router: N > 0 && !cercaMal && (hay(C) ? N >= U.mitad * C : !!P && N >= U.linea * P),
+      distancia: F > 0 && !lejosMal && hay(N),
       equipo: r.equipos === "todos"
     };
     const camino = ["compania", "router", "distancia", "equipo"].map((t, i) => {
@@ -132,7 +138,7 @@ window.INM = (function () {
   function primero(d) {
     if (d.causas.length < 2) return "";
     const [a, b] = d.causas;
-    if (a.firme && !b.firme) return "Empiecen por la primera: sale de sus mediciones. La otra sale de lo que contaron.";
+    if (a.firme && !b.firme) return a.id === "equipo" ? "Empiecen por la primera: es la que mejor encaja con lo que contaron." : "Empiecen por la primera: sale de sus mediciones. La otra sale de lo que contaron.";
     if (!a.leve && b.leve) return "Empiecen por la primera: es la que frena. La otra apenas se nota.";
     const T = ["compania", "router", "distancia", "equipo"];
     if (T.indexOf(a.tramo) < T.indexOf(b.tramo)) return "Empiecen por la primera: está antes en el camino y afecta a todo lo que viene después.";

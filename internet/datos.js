@@ -86,7 +86,7 @@ window.IND = {
     itu: ["UIT-R P.2040-4, materiales de construcción (2025)", "https://www.itu.int/dms_pubrec/itu-r/rec/p/R-REC-P.2040-4-202509-I!!PDF-E.pdf"],
     nyu: ["Pérdidas medidas a 6.75 GHz (2024)", "https://arxiv.org/html/2405.01362v1"],
     apple: ["Apple, cuándo un equipo busca otro punto Wi-Fi", "https://support.apple.com/102002"],
-    juniper: ["Juniper, intensidad de la señal", "https://www.juniper.net/documentation/mx/es/software/mist/mist-wireless/topics/concept/signal-strength.html"],
+    juniper: ["Juniper, intensidad de la señal", "https://www.juniper.net/documentation/us/en/software/mist/mist-wireless/topics/topic-map/rssi-fast-roaming.html"],
     bandas: ["Microsoft, el Wi-Fi y la distribución de la casa", "https://support.microsoft.com/it-IT/Windows/Experience/Connectivity-Networking/wi-fi-and-your-home-layout"],
     windows: ["Microsoft, problemas de Wi-Fi en Windows", "https://support.microsoft.com/help/10741"],
     google: ["Google, dónde poner el router", "https://support.google.com/googlehome/answer/7183150?hl=en"],

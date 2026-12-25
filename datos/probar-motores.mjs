@@ -44,6 +44,12 @@ const PRUEBAS = {
     const casos = cruzar({ uso: M.USOS.map(u => u.id), res: ["1080p", "1440p", "4K"], costo: ["0", "1", "2"], tam: ["libre", "mATX", "ITX"], wifi: ["si", "no"], marca: ["libre", "AMD", "Intel"] });
     return casos.map(r => { const l = M.sugerir(r).lista; return caso(r, Object.values(l).join("+"), !M.revisar(l).some(x => x.nivel === "error") && Object.keys(l).every(k => M.pieza(k, l[k]))); });
   },
+  internet() {
+    const w = abrir("internet/datos.js", "internet/motor.js"), M = w.INM;
+    const casos = cruzar({ sintomas: [["lento"], ["corta"], ["juegos"], ["lento", "corta", "juegos", "video"]], equipos: ["todos", "uno"], cuando: ["siempre", "noche"], plan: [null, 100, 1000], cable: [null, 0, 93, 100, 940], cerca: [null, 0, 20, 90, 500], lejos: [null, 0, 5, 300] });
+    return casos.map(r => { const d = M.diagnosticar(r), medido = [r.cable, r.cerca, r.lejos].some(v => v != null), t = M.primero(d), mal = d.camino.filter(x => x.v === "mal").length;
+      return caso(r, d.causas[0] ? d.causas[0].id : d.estado, !d.camino.some(x => x.v === "bien" && x.mbps === 0) && (medido || !t.includes("sale de sus mediciones")) && mal === (d.causas.length ? 1 : 0) && d.causas.every(c => c.t && c.porque && !/undefined|NaN|null/.test(c.porque))); });
+  },
   actualizar() {
     const w = abrir("armador/piezas.js", "actualizar/datos.js", "actualizar/motor.js"), M = w.ACTMOTOR, A = w.ACT;
     const cada = (l, n) => l.filter((x, i) => i % n === 0).map(x => x.id);
@@ -66,8 +72,8 @@ for (const [n, f] of Object.entries(PRUEBAS)) {
   const l = f(), malos = l.filter(c => !c.bien);
   foto[n] = Object.fromEntries(l.map(c => [c.k, c.id]));
   let t = `${n}: ${l.length} casos, ${malos.length} incumplen`, mal = malos.length > 0;
-  if (antes) {
-    const a = antes[n] || {}, comunes = l.filter(c => c.k in a), otros = comunes.filter(c => a[c.k] !== c.id), p = comunes.length ? otros.length / comunes.length : 1;
+  if (antes && antes[n]) { /* una herramienta recién añadida no tiene con qué compararse */
+    const a = antes[n], comunes = l.filter(c => c.k in a), otros = comunes.filter(c => a[c.k] !== c.id), p = comunes.length ? otros.length / comunes.length : 1;
     t += `, cambia la primera opción en ${(p * 100).toFixed(1)} %`;
     if (p > LIMITE) mal = true;
   }
