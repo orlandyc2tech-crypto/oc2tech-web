@@ -14,7 +14,7 @@ El grupo acordado para cada repaso semanal, desde el 2 de enero de 2027: 6 gráf
    - Procesador: núcleos, hilos, GHz máximos, consumo base y máximo, gráficos, disipador incluido y tipo de memoria.
 3. **Escribirla en `piezas.js`**, copiando la línea de una pieza parecida, justo debajo de las de su modelo. El nombre empieza por la marca. El `id` es nuevo, en minúsculas y sin signos, y no se cambia nunca: va en los enlaces que la gente ya guardó.
    - `costo` va de 1 (económica) a 4 (la más cara) y es relativo a su categoría.
-   - Gráfica con conector de 16 pines: `h: 1, adapt: N` (N = cables de 8 pines que usa el adaptador). Con conectores de 8 pines: `p8: N`.
+   - Gráfica con conector de 16 pines: `h: 1, adapt: N` (N = cables de 8 pines que usa el adaptador, según la ficha de esa misma tarjeta). Si la ficha no lo dice, `adapt: null`: la página muestra «sin dato». Nunca se copia de otra tarjeta. Con conectores de 8 pines: `p8: N`.
    - `m2: [5, 4, 3]` es la generación de cada ranura. `wifi: 0` si no trae. `flash: 1` solo si el fabricante lo anuncia.
    - Si `actualizar/datos.js` ya tiene ese procesador o gráfica, usar el mismo `id`.
 4. **Gráficas:** poner `[grosor, alto]` en la tabla `GR` de `modelos3d.js`.

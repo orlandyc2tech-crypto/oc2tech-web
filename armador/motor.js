@@ -102,7 +102,11 @@
     }
     if (fuente && gpu) {
       if (gpu.h && fuente.h === 0) {
-        if (fuente.p8 === undefined) di("aviso", ["fuente", "gpu"], `La tarjeta usa el conector 12V-2x6 y la fuente no lo trae. Miren si tiene ${gpu.adapt} cables de 8 pines libres para el adaptador.`);
+        if (!gpu.adapt) { /* la ficha del fabricante no dice qué adaptador trae */
+          if (fuente.p8 === 0) di("error", ["fuente", "gpu"], "La tarjeta usa el conector 12V-2x6. La fuente no lo trae ni tiene cables de 8 pines para un adaptador.");
+          else di("aviso", ["fuente", "gpu"], `La tarjeta usa el conector 12V-2x6 y la fuente no lo trae. No tenemos el dato de cuántos cables de 8 pines ocupa su adaptador${fuente.p8 ? `, y esta fuente tiene ${fuente.p8}` : ""}. Confírmenlo con el fabricante o escojan una fuente con ese conector.`);
+        }
+        else if (fuente.p8 === undefined) di("aviso", ["fuente", "gpu"], `La tarjeta usa el conector 12V-2x6 y la fuente no lo trae. Miren si tiene ${gpu.adapt} cables de 8 pines libres para el adaptador.`);
         else if (fuente.p8 >= gpu.adapt) di("aviso", ["fuente", "gpu"], `La tarjeta usa el conector 12V-2x6 y la fuente no lo trae. Habría que usar el adaptador de la tarjeta, que ocupa ${gpu.adapt} cables de 8 pines.`);
         else di("error", ["fuente", "gpu"], `La tarjeta usa el conector 12V-2x6. La fuente no lo trae ni tiene los ${gpu.adapt} cables de 8 pines que pide el adaptador.`);
       }

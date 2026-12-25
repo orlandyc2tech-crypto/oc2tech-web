@@ -6,10 +6,10 @@
    - b580: TweakTown y TechPowerUp, finales de noviembre de 2026.
    - x870etomahawk: la versión PZ, porque la normal estaba agotada.
    - b860tomahawk: vendedor externo; la mayoría de las tiendas ya no la tiene.
-   r75700x, i514600k e i714700k también están en ACT.precios con fechas anteriores: aquí manda lo visto el 24 de diciembre.
+   r75700x e i514600k también están en ACT.precios con fechas anteriores: aquí manda lo visto el 24 de diciembre.
    flare128d5 queda sin precio a propósito: ese día no apareció a la venta. */
 OC2.precios = {
-  r75700x: [200, 200], i514600k: [245, 245], i714700k: [391, 391],
+  r75700x: [200, 200], i514600k: [245, 245],
   r55600gt: [194, 229], r58600g: [190, 190], r57600x: [169, 169], r57500x3d: [300, 300], r79850x3d: [454, 454], i514400f: [153, 153], u5225: [160, 160],
   b550mpro: [90, 90], b550tuf: [120, 120], b850mrs: [130, 130], b850aorus: [230, 260], b850tomahawk: [230, 230], x870etomahawk: [300, 337, 1],
   b850istrix: [318, 318], b760mp: [127, 127], b860mtuf: [204, 204], b860tomahawk: [370, 370], z890tuf: [280, 280], z890iedge: [280, 601],
