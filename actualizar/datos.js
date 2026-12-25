@@ -227,10 +227,10 @@ window.ACT = {
     rx9060xt: [739, 755, "3 y 24 dic", "gpu"], rtx5060ti: [799, 840, "3 y 24 dic", "gpu"], rx9070: [919, 950, "3 y 24 dic", "gpu"],
     rtx5070: [799, 920, "3 y 24 dic", "gpu"], rx9070xt: [999, 1045, "3 y 24 dic", "gpu"], rtx5070ti: [1450, 1479, "3 y 24 dic", "gpu"],
     rtx5080: [2100, 2149, "3 y 24 dic", "gpu"], rtx5090: [6499, 7287, "3 y 24 dic", "gpu"],
-    r55600: [138, 138, "29 nov", "cpu"], r75700x: [188, 188, "29 nov", "cpu"], r75800x3d: [350, 369, "29 nov y 24 dic", "cpu"],
-    r59600x: [169, 173, "29 nov y 9 dic", "cpu"], r79700x: [254, 269, "29 nov y 9 dic", "cpu"], r79800x3d: [410, 410, "29 nov y 9 dic", "cpu"],
-    r99900x: [319, 319, "29 nov", "cpu"], r99950x3d: [583, 584, "29 nov y 9 dic", "cpu"],
-    u5250kp: [219, 219, "29 nov", "cpu"], u7270kp: [249, 290, "29 nov y 9 dic", "cpu"],
+    r55600: [138, 138, "29 nov", "cpu"], r75700x: [189, 189, "16 dic", "cpu"], r75800x3d: [350, 369, "29 nov y 24 dic", "cpu"],
+    r59600x: [179, 209, "20 dic", "cpu"], r79700x: [254, 269, "29 nov y 9 dic", "cpu"], r79800x3d: [410, 410, "29 nov y 9 dic", "cpu"],
+    r99900x: [319, 319, "29 nov", "cpu"], r99950x3d: [579, 699, "20 dic", "cpu"],
+    u5250kp: [210, 220, "24 dic", "cpu"], u7270kp: [290, 310, "22 dic", "cpu"],
     i514600k: [244, 244, "29 nov", "cpu"], i714700k: [299, 299, "29 nov", "cpu"],
     b650mhdv: [90, 174, "24 dic", "placa"], pa120se: [36, 36, "18 dic", "basket"],
     m8d4: [45, 70, "23 dic", "ram", 1], m16d4: [92, 149, "23 dic", "ram", 1], m16d5: [220, 336, "23 dic", "ram", 1],
@@ -261,6 +261,7 @@ window.ACT = {
     pgpu: ["Plan My PC, precios de gráficas en Amazon", "https://planmypc.com/gpu-prices"],
     pgpu2: ["Shane the Gamer, precios de gráficas (3 dic)", "https://www.shanethegamer.com/research/gpu-price/"],
     pcpu: ["Tom's Hardware, precios de procesadores (29 nov)", "https://www.tomshardware.com/gift-guides-seasonal-sales/lowest-cpu-prices-2026"],
+    pcpu2: ["Newegg, precios de procesadores (16 al 24 dic; el valor bajo usa el código de descuento de la tienda)", "https://www.newegg.com/p/pl?d=ryzen+5+9600x"],
     pram: ["Max My Build, precios de RAM", "https://www.maxmybuild.com/ram/prices"],
     pssd: ["Plan My PC, precios de SSD en Amazon", "https://planmypc.com/ssd-prices"]
   }
