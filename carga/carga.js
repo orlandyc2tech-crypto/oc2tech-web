@@ -9,7 +9,7 @@
   const nuevo = () => ({ tipo: "telefono", equipo: "", wEquipo: null, puerto: "", w: null, sistema: null, cable: "", gbps: "", base: "", situ: [], peligro: [], plano: false });
   let E = nuevo(), paso = "equipo";
   try {
-    const g = JSON.parse(localStorage.getItem(CLAVE)), va = (x, l, no) => l.includes(x) ? x : no, w = x => typeof x === "number" && x > 0 && x <= 300 ? x : null;
+    const g = window.GUARDADO.leer(CLAVE), va = (x, l, no) => l.includes(x) ? x : no, w = x => typeof x === "number" && x > 0 && x <= 300 ? x : null;
     if (g && typeof g === "object") {
       E.tipo = va(g.tipo, D.tipos.map(t => t[0]), "telefono");
       E.equipo = va(g.equipo, D.equipos.filter(e => e.tipo === E.tipo).map(e => e.id).concat("otro"), "");
@@ -20,6 +20,8 @@
     }
   } catch (e) { /* sin almacenamiento, funciona igual */ }
   const guardar = () => { try { const { peligro, ...g } = E; localStorage.setItem(CLAVE, JSON.stringify(g)); } catch (e) {} };
+  /* El aviso se decide al entrar y al empezar de cero, nunca en medio de una respuesta: movería lo que están tocando */
+  const guardado = () => { $("#guardado").innerHTML = JSON.stringify({ ...E, peligro: [], plano: false }) !== JSON.stringify(nuevo()) ? window.GUARDADO.linea("borrar", "enlace") : ""; };
 
   let reloj;
   function avisar(t) { $("#aviso").innerHTML = `<p>${esc(t)}</p>`; clearTimeout(reloj); reloj = setTimeout(() => $("#aviso").innerHTML = "", 4000); }
@@ -104,7 +106,8 @@
     }
     if (!a) return;
     if (a.dataset.a === "copiar") copiar(M.texto(E), "Resultado copiado.");
-    if (a.dataset.a === "borrar") { const p = E.plano; E = nuevo(); E.plano = p; try { localStorage.removeItem(CLAVE); } catch (e) {} ir("equipo", true); pintarResultado(); $("#tabs").scrollIntoView({ behavior: suave(), block: "start" }); avisar("Respuestas borradas."); }
+    if (a.dataset.a === "enlace") { const { peligro, plano, ...g } = E; copiar(window.GUARDADO.enlace(g), "Enlace copiado. Quien lo tenga verá estas respuestas."); }
+    if (a.dataset.a === "borrar") { const p = E.plano; E = nuevo(); E.plano = p; try { localStorage.removeItem(CLAVE); } catch (e) {} guardado(); ir("equipo", true); pintarResultado(); $("#tabs").scrollIntoView({ behavior: suave(), block: "start" }); avisar("Respuestas borradas."); }
   });
   $("#tabs").addEventListener("keydown", ev => {
     const i = PASOS.findIndex(p => p[0] === paso), j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: PASOS.length - 1 }[ev.key];
@@ -181,5 +184,6 @@
   $("#fuentes").innerHTML = Object.keys(D.fuentes).map(f => `<li>${lnk(f)}</li>`).join("");
   ajustar(); { const f = M.faltan(E); paso = f[0] || "equipo"; }
   pintarTabs(); pintarPanel(); pintarResultado(); boton3d();
+  guardado(); if (window.GUARDADO.aviso) { guardar(); avisar(window.GUARDADO.aviso); }
   new IntersectionObserver((x, o) => { if (!x.some(q => q.isIntersecting)) return; o.disconnect(); cerca = true; arrancar(); }, { rootMargin: "200px" }).observe($("#marco3d"));
 })();

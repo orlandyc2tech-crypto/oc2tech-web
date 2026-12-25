@@ -13,7 +13,7 @@
   let E = nuevo(), modo = "hoy";
   const OPC = { pisos: [1, 2], cuartos: [2, 3, 4, 6], tam: Object.keys(D.tamanos), pared: Object.keys(D.paredes), banda: ["2.4", "5", "6"] };
   try {
-    const g = JSON.parse(localStorage.getItem(CLAVE));
+    const g = window.GUARDADO.leer(CLAVE);
     if (g && typeof g === "object") {
       E.sintomas = D.sintomas.map(s => s[0]).filter(s => (g.sintomas || []).includes(s));
       ["equipos", "cuando"].forEach(k => { if (D[k].some(o => o[0] === g[k])) E[k] = g[k]; });
@@ -27,6 +27,8 @@
     }
   } catch (e) { /* sin almacenamiento, funciona igual */ }
   const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (e) {} };
+  /* El aviso se decide al entrar y al empezar de cero, nunca en medio de una respuesta: movería lo que están tocando */
+  const guardado = () => { $("#guardado").innerHTML = JSON.stringify({ ...E, sin3d: false }) !== JSON.stringify(nuevo()) ? window.GUARDADO.linea("borrar", "enlace") : ""; };
   let reloj; function avisar(t) { $("#aviso").innerHTML = `<p>${esc(t)}</p>`; clearTimeout(reloj); reloj = setTimeout(() => $("#aviso").innerHTML = "", 4000); }
   function copiar(t, ok) {
     const plan = () => { const x = document.createElement("textarea"); x.value = t; document.body.append(x); x.select(); let r = false; try { r = document.execCommand("copy"); } catch (e) {} x.remove(); avisar(r ? ok : "El navegador no permitió copiar."); };
@@ -247,11 +249,13 @@
     if (a === "izq") tres.girar(-1); if (a === "der") tres.girar(1);
     if (a === "sin3d") { E.sin3d = !!tres; guardar(); const p = tres ? Promise.resolve(sin3D()) : con3D(); p.then(() => $('[data-a="sin3d"]').focus({ preventScroll: true })); }
     if (a === "copiar") { const r = respuestas(); copiar(M.resumen(r, M.diagnosticar(r)), "Resumen copiado."); }
-    if (a === "borrar") { const s = E.sin3d; E = nuevo(); E.sin3d = s; modo = "hoy"; try { localStorage.removeItem(CLAVE); } catch (e) {} todo(); avisar("Respuestas borradas."); $("#sintomas-lento").focus(); }
+    if (a === "enlace") { const { sin3d, ...g } = E; copiar(window.GUARDADO.enlace(g), "Enlace copiado. Quien lo tenga verá estas respuestas."); }
+    if (a === "borrar") { const s = E.sin3d; E = nuevo(); E.sin3d = s; modo = "hoy"; try { localStorage.removeItem(CLAVE); } catch (e) {} guardado(); todo(); avisar("Respuestas borradas."); $("#sintomas-lento").focus(); }
   });
 
   function todo() { pintarPreg(); pintarMedir(); pintarForm(); pintarCasa(); pintarRes(); pintarUsos(); pintarTotal(); pintarConv(); }
   $("#revisado").textContent = D.revisado; $("#fuentes").innerHTML = Object.values(D.fuentes).map(f => `<li>${lnk(f)}</li>`).join("");
   $("#t-paredes").innerHTML = `<table><thead><tr><th>Pared</th>${OPC.banda.map(b => `<th>${D.bandas[b].n}</th>`).join("")}</tr></thead><tbody>${OPC.pared.map(p => `<tr><td>${D.paredes[p].n}<small>${D.paredes[p].d}</small></td>${OPC.banda.map(b => `<td>${n1(M.pared(p, b))} dB</td>`).join("")}</tr>`).join("")}</tbody></table>`;
   todo();
+  guardado(); if (window.GUARDADO.aviso) { guardar(); avisar(window.GUARDADO.aviso); }
 })();

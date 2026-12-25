@@ -12,7 +12,7 @@ const RAIZ = join(dirname(fileURLToPath(import.meta.url)), ".."), SALIDA = join(
 /* Las 9 herramientas, el asistente y lo que comparten. Una herramienta nueva se agrega aquí */
 export const PAGINAS = ["herramientas", "televisores", "telefonos", "laptops", "armador", "internet", "carga", "actualizar", "estafa", "primer-dia", "asistente"];
 const DENTRO = [...PAGINAS.map(p => p + "/"), "img/herramientas/", "letras/", "lib/three/"];
-const SUELTOS = ["estilo.css", "img/perfil.webp", "app/app.js", "app/sin-conexion.html", "js/fondo.js"];
+const SUELTOS = ["estilo.css", "img/perfil.webp", "app/app.js", "app/sin-conexion.html", "js/fondo.js", "js/guardado.js"];
 /* Las animaciones de Guarapo no se copian: sin internet se ve su imagen fija */
 const FUERA = /^asistente\/guarapo\/(?!fijo)|(^|\/)(ficha\.json|crear-indice\.js|probar\.js|LICENSE)$|\.(md|txt)$/;
 
