@@ -1,5 +1,6 @@
 /* El vigilante de la página. Lo corre GitHub Actions (.github/workflows/vigilante.yml) sin usar Claude.
      node datos/vigilante.mjs codigo    revisa los archivos: páginas, enlaces internos, etiquetas, sitemap, fechas y motores
+     node datos/vigilante.mjs aplicacion solo la aplicación: que se instale, sin conexión, datos al día, compartir e interruptor
      node datos/vigilante.mjs vivo      revisa https://oc2techhub.com: que abra, que esté al día y el certificado
      node datos/vigilante.mjs semanal   enlaces externos rotos y velocidad de la portada en celular
    Opciones de «codigo»: --solo=texto (solo las páginas cuya ruta lo contiene) y --antes=foto.json (de probar-motores.mjs).
@@ -8,6 +9,7 @@
 import { readFileSync, existsSync, statSync, appendFileSync } from "node:fs";
 import { execFile, execFileSync, spawnSync } from "node:child_process";
 import { createServer } from "node:http";
+import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
@@ -45,6 +47,7 @@ function terminar() {
 /* ---------- Lo que se publica ---------- */
 const archivos = execFileSync("git", ["ls-files", "-co", "--exclude-standard"], { cwd: RAIZ }).toString().trim().split("\n").filter(f => existsSync(path.join(RAIZ, f)));
 const paginas = archivos.filter(f => f.endsWith(".html"));
+const DE_LA_APP = ["herramientas/", "televisores/", "telefonos/", "laptops/", "armador/", "internet/", "carga/", "actualizar/", "estafa/", "primer-dia/", "asistente/"];
 const direccion = f => SITIO + f.replace(/(^|\/)index\.html$/, "$1");
 const desdeSitemap = () => [...leer("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
 /* Archivo que responde a una dirección interna; null si no existe */
@@ -106,6 +109,7 @@ function calendario() {
 function palabras() {
   const no = /hecho confirmado|inferencia técnica|es importante destacar|en conclusión|adentrémonos|desentrañar/i;
   for (const f of archivos.filter(x => /\.(html|js)$/.test(x) && !x.startsWith("lib/"))) { const m = leer(f).match(no); if (m) fallo("Palabras vetadas", `${f}: «${m[0]}»`); }
+  for (const f of archivos.filter(x => /\.(html|css|js)$/.test(x))) if (/https:\/\/fonts\.(googleapis|gstatic)\.com/.test(leer(f))) fallo("Letras", `${f} las pide a Google: tienen que salir de letras/`);
 }
 async function programas() {
   const correr = async (nombre, ...a) => {
@@ -119,7 +123,7 @@ async function programas() {
 }
 
 /* ---------- Pruebas con navegador ---------- */
-const TIPOS = { html: "text/html; charset=utf-8", js: "text/javascript; charset=utf-8", mjs: "text/javascript", css: "text/css; charset=utf-8", json: "application/json", webp: "image/webp", png: "image/png", svg: "image/svg+xml", woff2: "font/woff2", xml: "text/xml", txt: "text/plain" };
+const TIPOS = { html: "text/html; charset=utf-8", js: "text/javascript; charset=utf-8", mjs: "text/javascript", css: "text/css; charset=utf-8", json: "application/json", webp: "image/webp", png: "image/png", svg: "image/svg+xml", woff2: "font/woff2", webmanifest: "application/manifest+json", xml: "text/xml", txt: "text/plain" };
 function servidor() {
   const s = createServer((q, r) => {
     const f = archivoDe("http://x" + q.url.split("?")[0]);
@@ -130,7 +134,7 @@ function servidor() {
 }
 async function mirar(nav, base, axe, f, ancho) {
   const mal = [], enlaces = [];
-  const c = await nav.newContext({ viewport: { width: ancho, height: ancho > 500 ? 768 : 800 }, colorScheme: ancho === 390 ? "light" : "dark" });
+  const c = await nav.newContext({ serviceWorkers: "block", viewport: { width: ancho, height: ancho > 500 ? 768 : 800 }, colorScheme: ancho === 390 ? "light" : "dark" });
   try {
     const p = await c.newPage(), local = u => !u || u.startsWith(base) || !/^https?:/.test(u);
     p.on("pageerror", e => mal.push(["Errores en la consola", e.message.slice(0, 200)]));
@@ -138,7 +142,7 @@ async function mirar(nav, base, axe, f, ancho) {
     p.on("response", r => r.status() >= 400 && local(r.url()) && mal.push(["Archivos que faltan", `${r.status()} ${r.url().replace(base, "")}`]));
     await p.addInitScript(() => { window.__salto = 0; new PerformanceObserver(l => l.getEntries().forEach(e => { if (!e.hadRecentInput) window.__salto += e.value; })).observe({ type: "layout-shift", buffered: true }); });
     /* Programas y letras llegan tarde, como en un celular con mala señal: así se ven los saltos */
-    await p.route(u => /\.js$/.test(u.pathname) || /^fonts\./.test(u.hostname), async r => { await espera(/^http:\/\/127/.test(r.request().url()) ? .15 : .5); await r.continue().catch(() => {}); });
+    await p.route(u => /\.(js|woff2)$/.test(u.pathname), async r => { await espera(/\.js$/.test(new URL(r.request().url()).pathname) ? .15 : .5); await r.continue().catch(() => {}); });
     await p.goto(base + f.replace(/(^|\/)index\.html$/, "$1"), { waitUntil: "load", timeout: 45000 });
     await p.waitForTimeout(1500);
     const r = await p.evaluate(() => {
@@ -198,6 +202,122 @@ async function navegador() {
   console.log(`${lista.length} páginas, ${n} pruebas en el navegador`);
 }
 
+/* ---------- La aplicación: que se instale, que abra sin conexión, que no deje datos viejos y que lo compartido no salga ---------- */
+async function aplicacion() {
+  const g = "Aplicación", m = JSON.parse(leer("app/oc2tech.webmanifest")), { chromium } = pedir("playwright"), mal = t => fallo(g, t);
+  /* Un servidor que se puede apagar, que publica cambios y que apunta todo lo que le llega */
+  const cambios = new Map(), pedidos = [], conexiones = new Set();
+  const s = createServer((q, r) => {
+    let cuerpo = "";
+    q.on("data", d => { cuerpo += d; });
+    q.on("end", () => {
+      pedidos.push({ metodo: q.method, todo: decodeURIComponent(q.url) + JSON.stringify(q.headers) + cuerpo });
+      const u = q.url.split("?")[0], f = q.method === "GET" && archivoDe("http://x" + u);
+      if (!f) { r.writeHead(q.method === "GET" ? 404 : 405); return r.end(); }
+      /* Como GitHub Pages: el navegador puede reusar un archivo 10 minutos sin preguntar */
+      r.writeHead(200, { "content-type": TIPOS[f.split(".").pop()] || "application/octet-stream", "cache-control": "max-age=600" });
+      r.end(cambios.has(f) ? cambios.get(f) : readFileSync(path.join(RAIZ, f)));
+    });
+  });
+  s.on("connection", c => { conexiones.add(c); c.on("close", () => conexiones.delete(c)); });
+  const encender = puerto => new Promise(ok => s.listen(puerto, "127.0.0.1", ok));
+  const apagar = () => new Promise(ok => { s.close(ok); conexiones.forEach(c => c.destroy()); });
+  await encender(0);
+  const puerto = s.address().port, base = `http://127.0.0.1:${puerto}/`, nav = await chromium.launch();
+  const publicar = (f, t) => {
+    cambios.set(f, t);
+    const l = JSON.parse(cambios.get("app/lista.json") || leer("app/lista.json"));
+    l.version = "prueba" + cambios.size; l.archivos["/" + f] = createHash("sha256").update(t).digest("hex").slice(0, 16);
+    cambios.set("app/lista.json", JSON.stringify(l));
+  };
+  try {
+    const c = await nav.newContext({ viewport: { width: 390, height: 800 } }), p = await c.newPage();
+    const errores = []; p.on("pageerror", e => errores.push(e.message));
+    p.on("requestfailed", r => r.url().startsWith(base) && errores.push(`no llegó ${r.url().replace(base, "")}`));
+    const estado = () => p.evaluate(async () => { for (const n of await caches.keys()) { const r = await (await caches.open(n)).match("/app/estado-de-la-copia"); if (r) return r.json(); } return null; });
+    const esperar = async (que, bien) => { for (let i = 0; i < 80; i++) { if (bien(await estado())) return true; await espera(.5); } mal(que); return false; };
+
+    const compartir = async (cuando, n) => {
+      const secreto = `mensajesecreto${n} su paquete está retenido, pague en https://pagos${n}.example/x`;
+      await p.goto(base + "herramientas/", { waitUntil: "load" });
+      pedidos.length = 0;
+      await p.evaluate(([a, t]) => { const f = document.createElement("form"); f.method = "post"; f.enctype = "multipart/form-data"; f.action = a; const i = document.createElement("textarea"); i.name = "text"; i.value = t; f.append(i); document.body.append(f); f.submit(); }, [m.share_target.action, secreto]);
+      await p.waitForURL(/estafa\/$/, { timeout: 15000 }).catch(() => {});
+      await p.waitForTimeout(800);
+      if (await p.evaluate(() => (document.querySelector("#texto") || {}).value).catch(() => "") !== secreto) mal(`${cuando}: el texto compartido no llega a estafa/`);
+      if (pedidos.some(x => x.metodo !== "GET" || x.todo.includes("secreto" + n))) mal(`${cuando}: el texto compartido SALIÓ hacia el servidor`);
+      if (p.url().includes("secreto")) mal(`${cuando}: el texto compartido quedó en la dirección`);
+      if (await p.evaluate(async () => { for (const n of await caches.keys()) for (const q of await (await caches.open(n)).keys()) if (/recibir/.test(q.url)) return true; return JSON.stringify(localStorage).includes("secreto"); })) mal(`${cuando}: el texto compartido quedó guardado`);
+    };
+
+    /* 1. Que se instale */
+    for (const u of [m.start_url, ...m.shortcuts.map(x => x.url)]) if (!archivoDe(SITIO.slice(0, -1) + u)) mal(`el manifiesto abre ${u}, que no existe`);
+    if (m.share_target.method !== "POST" || !leer("sw.js").includes(`"${m.share_target.action}"`)) mal("lo compartido desde Android ya no va por POST a sw.js");
+    for (const d of DE_LA_APP) { const h = leer(d + "index.html"); if (!h.includes("app/oc2tech.webmanifest") || !h.includes("app/app.js")) mal(`${d} no carga la aplicación`); }
+    await p.goto(base + "herramientas/", { waitUntil: "load" });
+    const cdp = await c.newCDPSession(p);
+    for (const e of (await cdp.send("Page.getInstallabilityErrors")).installabilityErrors) if (e.errorId !== "in-incognito") mal(`no se puede instalar: ${e.errorId}`);
+    const man = await cdp.send("Page.getAppManifest");
+    for (const e of man.errors) mal(`manifiesto: ${e.message}`);
+    /* Si lo apagaron a propósito en sw.js, solo queda probar que lo compartido no salga */
+    if (leer("sw.js").includes("const SIN_CONEXION = false;")) {
+      await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForTimeout(500);
+      await compartir("Compartir con el modo sin conexión apagado", 0);
+      return console.log("Aplicación: el modo sin conexión está APAGADO en sw.js");
+    }
+    if (!await esperar("la copia para usar sin conexión no se completó", e => e)) return;
+
+    /* 2. Que funcione sin conexión, con el servidor apagado de verdad */
+    const sinRed = async d => {
+      errores.length = 0;
+      await p.goto(base + d, { waitUntil: "load", timeout: 30000 });
+      await p.waitForTimeout(800);
+      const r = await p.evaluate(() => ({ h1: (document.querySelector("h1") || {}).textContent || "", copia: document.documentElement.dataset.copia, aviso: (document.querySelector(".aviso-app") || {}).textContent || "", letras: ["Outfit", "IBM Plex Sans"].filter(n => ![...document.fonts].some(f => f.family.replace(/"/g, "") === n && f.status === "loaded")), rotas: [...document.images].filter(i => i.complete && i.currentSrc && !i.naturalWidth).map(i => i.currentSrc) }));
+      if (!r.copia || !r.h1) mal(`${d} no abre sin conexión`);
+      if (!r.aviso.includes("Sin conexión") && !r.aviso.includes("no responde")) mal(`${d} no avisa que es la copia`);
+      if (r.letras.length) mal(`${d} sin conexión no carga la letra ${r.letras.join(" ni ")}`);
+      r.rotas.forEach(x => mal(`${d} sin conexión: falta ${x.replace(base, "")}`));
+      errores.forEach(e => mal(`${d} sin conexión: ${e.slice(0, 160)}`));
+    };
+    await apagar();
+    await cdp.send("Network.clearBrowserCache"); /* que no tape un hueco de la copia */
+    for (const d of DE_LA_APP) await sinRed(d);
+    const contesta = await p.evaluate(async () => { const r = await fetch("/asistente/indice.json"); return r.ok && (await r.json()).trozos.length; }).catch(() => 0);
+    if (!contesta) mal("el asistente no tiene su índice sin conexión");
+    await p.goto(base + "articulos/cables-usb-c.html").catch(() => {});
+    if (!/necesita internet/.test(await p.title())) mal("un artículo sin conexión no enseña el aviso");
+
+    /* 3. Que no queden datos viejos: con internet, lo nuevo sale a la primera; después también en la copia */
+    await encender(puerto);
+    publicar("televisores/catalogo.js", leer("televisores/catalogo.js") + "\nwindow.__publicado = 1;");
+    await p.goto(base + "televisores/", { waitUntil: "load" });
+    if (await p.evaluate(() => window.__publicado) !== 1) mal("con internet se vio un catálogo viejo después de publicar");
+    if (await esperar("la copia no se puso al día después de publicar", e => e && e.version === "prueba1")) {
+      await apagar();
+      await sinRed("televisores/");
+      if (await p.evaluate(() => window.__publicado) !== 1) mal("la copia sin conexión quedó con el catálogo viejo");
+      if ((await p.evaluate(() => caches.keys())).length !== 1) mal("quedaron copias viejas guardadas");
+      await encender(puerto);
+    }
+
+    /* 4. Lo compartido no sale del teléfono, ni con el modo sin conexión apagado */
+    await compartir("Compartir", 1);
+
+    /* 5. El interruptor: false en sw.js borra la copia y la página sigue abriendo */
+    const sw = leer("sw.js").replace("const SIN_CONEXION = true;", "const SIN_CONEXION = false;");
+    if (!/const SIN_CONEXION = (true|false);/.test(sw)) mal("sw.js no tiene el interruptor SIN_CONEXION");
+    cambios.set("sw.js", sw);
+    await p.goto(base + "herramientas/", { waitUntil: "load" });
+    if (await esperar("al apagar el modo sin conexión la copia no se borra", e => !e)) {
+      await p.goto(base + "armador/", { waitUntil: "load" });
+      if (await p.evaluate(async () => (await caches.keys()).length)) mal("apagado, volvió a guardar una copia");
+      await compartir("Compartir con el modo sin conexión apagado", 2);
+    }
+    console.log(`Aplicación: ${DE_LA_APP.length} páginas sin conexión, publicación, compartir e interruptor`);
+  } catch (e) { mal(`la prueba se detuvo: ${e.message.split("\n")[0]}`); }
+  finally { await nav.close(); s.close(); conexiones.forEach(x => x.destroy()); }
+}
+
 /* ---------- La página en vivo ---------- */
 const AGENTE = { "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0 Safari/537.36", "accept-language": "es-US,es;q=0.9,en;q=0.8", accept: "text/html,*/*" };
 async function pide(u, o = {}) {
@@ -217,6 +337,21 @@ async function vivo() {
   let igual = false;
   for (let i = 0; i < 4 && !igual; i++) { if (i) await espera(90); igual = (await pide(SITIO + "?v=" + Date.now())).texto === leer("index.html") && (await pide(SITIO + "asistente/indice.json?v=" + Date.now())).texto === leer("asistente/indice.json"); }
   if (!igual) fallo("La página en vivo", "Lo que se ve no es lo último que se subió: GitHub Pages no lo publicó");
+  /* La aplicación: cada archivo en vivo tiene que ser el de la lista. Si no, los equipos guardarían datos viejos */
+  if (igual) {
+    const lista = await pide(SITIO + "app/lista.json?v=" + Date.now());
+    if (lista.texto !== leer("app/lista.json")) fallo("Aplicación", "app/lista.json en vivo no es la última");
+    else {
+      const cola = Object.entries(JSON.parse(lista.texto).archivos);
+      await Promise.all(Array.from({ length: 8 }, async () => { while (cola.length) {
+        const [u, h] = cola.shift(); let bien = false;
+        for (let i = 0; i < 2 && !bien; i++) try { const r = await fetch(SITIO.slice(0, -1) + u, { headers: { ...AGENTE, accept: "*/*" }, signal: AbortSignal.timeout(25000) }); bien = r.ok && createHash("sha256").update(Buffer.from(await r.arrayBuffer())).digest("hex").slice(0, 16) === h; } catch { /* otra vez */ }
+        if (!bien) fallo("Aplicación", `${u} en vivo no coincide con app/lista.json`);
+      } }));
+    }
+    if ((await pide(SITIO + "sw.js?v=" + Date.now())).texto !== leer("sw.js")) fallo("Aplicación", "sw.js en vivo no es el último");
+    if ((await pide(SITIO + "app/oc2tech.webmanifest")).estado !== 200) fallo("Aplicación", "el manifiesto no abre: no se puede instalar");
+  }
   const dias = await new Promise(ok => {
     const s = tls.connect({ host: "oc2techhub.com", port: 443, servername: "oc2techhub.com", timeout: 20000 }, () => { ok((Date.parse(s.getPeerCertificate().valid_to) - Date.now()) / 864e5); s.end(); });
     s.on("error", e => ok(e.message)); s.on("timeout", () => { ok("sin respuesta"); s.destroy(); });
@@ -267,8 +402,9 @@ async function velocidad() {
   if (n < 90) fallo("Velocidad de la portada", `${n} de 100 en celular (${notas.join(", ")}); el mínimo es 90`);
 }
 
-if (orden === "codigo") { paginas.forEach(etiquetas); lugares(); calendario(); palabras(); await Promise.all([programas(), navegador()]); }
+if (orden === "codigo") { paginas.forEach(etiquetas); lugares(); calendario(); palabras(); await Promise.all([programas(), navegador()]); await aplicacion(); }
+else if (orden === "aplicacion") await aplicacion();
 else if (orden === "vivo") await vivo();
 else if (orden === "semanal") { await enlacesExternos(); await velocidad(); }
-else { console.error("Uso: node datos/vigilante.mjs codigo|vivo|semanal"); process.exit(2); }
+else { console.error("Uso: node datos/vigilante.mjs codigo|aplicacion|vivo|semanal"); process.exit(2); }
 terminar();

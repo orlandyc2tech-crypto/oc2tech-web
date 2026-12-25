@@ -105,6 +105,22 @@
   $("#revisado").textContent = D.revisado;
   $("#fuentes").innerHTML = Object.values(D.fuentes).map(f => `<li>${lnk(f)}</li>`).join("");
   $("#f").reset(); $("#texto").value = ""; pintarMarcas(); pintarPais(zona);
+
+  /* Texto compartido desde otra aplicación del teléfono: lo tiene sw.js en la memoria y lo entrega una sola vez */
+  if (location.hash === "#compartido") {
+    history.replaceState(null, "", location.pathname);
+    const quien = navigator.serviceWorker && navigator.serviceWorker.controller, canal = new MessageChannel();
+    const poner = t => {
+      clearTimeout(tope); canal.port1.close();
+      $("#h-raro").focus({ preventScroll: true }); $("#texto").closest(".campo").scrollIntoView({ behavior: "instant" });
+      if (!t) return avisar("No llegó el texto. Cópienlo y péguenlo aquí.");
+      $("#texto").value = t.slice(0, 6000);
+      avisar(t.length > 6000 ? "El mensaje es muy largo: se puso solo el principio." : "Aquí está el mensaje. No salió de su teléfono.");
+    };
+    const tope = setTimeout(poner, 3000, "");
+    canal.port1.onmessage = ev => poner(String(ev.data.texto || ""));
+    quien ? quien.postMessage({ que: "compartido" }, [canal.port2]) : poner("");
+  }
   /* Al volver con "Atrás" el navegador puede recordar la página: se vacía */
   addEventListener("pageshow", ev => { if (ev.persisted) { E.tipo = ""; E.marcadas.clear(); E.nada = false; $("#f").reset(); $("#texto").value = ""; ocultar(); pintarMarcas(); } });
 })();

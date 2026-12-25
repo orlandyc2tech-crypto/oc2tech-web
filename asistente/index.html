@@ -5,9 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Asistente: pregunten y encuentren la respuesta | OC²Tech</title>
 <meta name="description" content="Escriban una pregunta de tecnología y vean qué dicen los artículos y las herramientas de OC²Tech, con el fragmento, el enlace y la fecha.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="../letras/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../letras/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../estilo.css">
 <link rel="stylesheet" href="pagina.css">
 <link rel="canonical" href="https://oc2techhub.com/asistente/">
@@ -39,6 +38,10 @@
 }
 </script>
 <link rel="icon" href="../img/perfil.webp">
+<link rel="manifest" href="../app/oc2tech.webmanifest">
+<link rel="apple-touch-icon" href="../app/iconos/iphone-180.png">
+<meta name="apple-mobile-web-app-title" content="OC²Tech">
+<meta name="theme-color" content="#00142D">
 </head>
 <body>
 <header class="ar-top">
@@ -73,5 +76,6 @@
 </main>
 <footer class="footer"><div class="ar-wrap"><p>© 2026 OC²Tech. Las marcas y los nombres de producto pertenecen a sus dueños.</p><p><a href="../sobre.html">Sobre OC²Tech</a> · <a href="mailto:admin@oc2techhub.com">Contacto</a> · <a href="../privacidad.html">Privacidad</a> · <a href="../correcciones.html">Correcciones</a> · <a href="../hub/">OC2 Tech Hub</a></p></div></footer>
 <script type="module" src="pagina.js"></script>
+<script src="../app/app.js" defer></script>
 </body>
 </html>

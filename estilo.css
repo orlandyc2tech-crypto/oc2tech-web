@@ -1,4 +1,7 @@
   /* Paleta tomada del logo y el banner: azul marino, azul eléctrico, naranja */
+/* Letras de la página: van en letras/ para que también se vean sin internet */
+@font-face { font-family: "Outfit"; font-weight: 100 900; font-display: swap; src: url("letras/outfit.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 100 700; font-display: swap; src: url("letras/ibm-plex-sans.woff2") format("woff2"); }
   /* Mientras bajan las letras se ve Arial (o Roboto en Android) con el mismo ancho y alto: así el texto no salta al cambiar */
 @font-face { font-family: "Outfit de espera"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"), local("Liberation Sans Bold"); size-adjust: 94%; ascent-override: 106.4%; descent-override: 27.7%; line-gap-override: 0%; }
 @font-face { font-family: "Plex de espera"; font-weight: 400; src: local("Arial"), local("ArialMT"), local("Roboto"), local("Liberation Sans"); size-adjust: 100.6%; ascent-override: 101.9%; descent-override: 27.3%; line-gap-override: 0%; }
@@ -525,3 +528,24 @@
   }
   /* El buscador de Herramientas aparece cuando carga su programa: se le guarda el sitio para que nada salte */
   @media (scripting: enabled) { #buscar[hidden] { display: block !important; visibility: hidden; } }
+
+  /* Aplicación instalable: botón, pasos para iPhone, avisos y lo que no va en la aplicación */
+  .todas .titulo { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; margin: 0 0 12px; }
+  .todas .titulo h1 { margin: 0; }
+  .instalar { flex: none; min-height: 44px; padding: 8px 16px; border: 1.5px solid var(--line); border-radius: 8px; background: none; color: inherit; font: 600 0.95rem var(--body); cursor: pointer; }
+  .instalar:hover { border-color: var(--accent); }
+  .instalar:focus-visible, .aviso-app button:focus-visible, .pasos-iphone button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .instalar[hidden] { display: none; }
+  .pasos-iphone { width: min(440px, calc(100vw - 32px)); padding: 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--silk); }
+  .pasos-iphone::backdrop { background: rgb(0 10 24 / 0.7); }
+  .pasos-iphone h2 { margin: 0 0 12px; font-family: var(--display); font-weight: 700; font-size: 1.4rem; line-height: 1.2; }
+  .pasos-iphone ol { margin: 0 0 14px; padding-left: 1.3em; }
+  .pasos-iphone li { margin-bottom: 8px; }
+  .pasos-iphone p { margin: 0 0 18px; color: var(--muted); }
+  .pasos-iphone button { min-height: 44px; padding: 8px 22px; border: 0; border-radius: 8px; background: var(--btn-bg); color: var(--btn-fg); font: 600 1rem var(--body); cursor: pointer; }
+  .aviso-app { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 16px; padding: 8px 22px; background: #FFE2C7; color: #1B0D00; font: 500 0.95rem/1.4 var(--body); }
+  .aviso-app p { margin: 0; }
+  .aviso-app button { min-height: 44px; padding: 6px 16px; border: 1.5px solid #1B0D00; border-radius: 8px; background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+  .todas .al-asistente { margin: 0 0 20px; }
+  .al-asistente a { display: inline-block; padding-block: 10px; color: inherit; font-weight: 600; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  @media (display-mode: standalone) { .solo-web, .instalar, header nav a[href$="index.html#articulos"], header nav a[href$="index.html#por-dentro"] { display: none !important; } }

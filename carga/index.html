@@ -5,9 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Por qué carga lento? Cargador, cable o equipo | OC²Tech</title>
 <meta name="description" content="Marquen su equipo, los vatios del cargador y el cable. La herramienta dice qué pieza frena la carga, cuánta potencia esperar y si hace falta comprar algo.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="../letras/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../letras/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../estilo.css">
 <link rel="stylesheet" href="carga.css">
 <link rel="canonical" href="https://oc2techhub.com/carga/">
@@ -42,6 +41,10 @@
 }
 </script>
 <link rel="icon" href="../img/perfil.webp">
+<link rel="manifest" href="../app/oc2tech.webmanifest">
+<link rel="apple-touch-icon" href="../app/iconos/iphone-180.png">
+<meta name="apple-mobile-web-app-title" content="OC²Tech">
+<meta name="theme-color" content="#00142D">
 </head>
 <body>
 <header class="ar-top">
@@ -97,5 +100,6 @@
 <script src="motor.js"></script>
 <script src="carga.js"></script>
 <script src="../asistente/boton.js" defer></script>
+<script src="../app/app.js" defer></script>
 </body>
 </html>
