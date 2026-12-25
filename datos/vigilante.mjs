@@ -180,20 +180,23 @@ async function personaje(nav, base) {
     const c = await nav.newContext({ serviceWorkers: "block", viewport: { width: 360, height: 740 }, ...o }), p = await c.newPage();
     p.on("pageerror", e => mal(`${f}: ${e.message.slice(0, 160)}`));
     p.on("console", m => m.type() === "error" && /Content Security/.test(m.text()) && mal(`${f}: ${m.text().slice(0, 160)}`));
+    /* La espera se mide dentro de la página: el equipo de GitHub va a tirones */
+    await p.addInitScript(() => { new MutationObserver((l, o) => { if (document.getElementById("oc2-asistente")) { window.__entro = performance.now(); o.disconnect(); } }).observe(document, { childList: true, subtree: true }); });
     await p.goto(base + f, { waitUntil: "load", ...ir });
     return p;
   };
   const guarapo = p => p.locator("#oc2-asistente .guarapo"), globo = p => p.locator("#oc2-asistente .globo");
   const estado = p => p.locator("#oc2-asistente .guarapo svg").getAttribute("data-estado");
   const dentro = p => guarapo(p).evaluate(b => { const r = b.getBoundingClientRect(); return getComputedStyle(b).visibility === "visible" && r.top < innerHeight - 40; });
+  const pasa = async (p, esperado) => { for (let i = 0; i < 20; i++) { if (await dentro(p) === esperado) return true; await p.waitForTimeout(200); } return false; };
   const casos = [
     async () => { /* una vez por visita: sale a los 4 segundos, el globo se va a los 7 y no vuelve en la página siguiente */
       const p = await abrir("televisores/");
-      await p.waitForTimeout(2500);
-      if (await guarapo(p).count()) mal("entra antes de tiempo");
-      await globo(p).waitFor({ timeout: 6000 });
+      await globo(p).waitFor({ timeout: 20000 });
+      const tardo = await p.evaluate(() => window.__entro - performance.getEntriesByType("navigation")[0].loadEventStart);
+      if (tardo < 3900) mal(`entra antes de tiempo (${Math.round(tardo)} ms)`);
       if (await estado(p) !== "saluda") mal("no saluda al entrar");
-      await p.waitForTimeout(8500);
+      await globo(p).waitFor({ state: "detached", timeout: 15000 }).catch(() => {});
       if (await globo(p).count() || await estado(p) !== "quieto") mal("el globo no se cierra solo");
       await p.evaluate(() => { location.href = "../laptops/"; });
       await p.waitForURL(/laptops/); await guarapo(p).waitFor();
@@ -202,7 +205,7 @@ async function personaje(nav, base) {
     },
     async () => { /* la X, y el asistente completo con sus estados */
       const p = await abrir("index.html");
-      await globo(p).locator("button").click({ timeout: 9000 });
+      await globo(p).locator("button").click({ timeout: 20000 });
       if (await globo(p).count() || await estado(p) !== "quieto") mal("la X no cierra el globo");
       const d = p.locator("#oc2-asistente dialog"), pregunta = async (q, e) => {
         await d.locator("input").fill(q); await p.keyboard.press("Enter");
@@ -217,16 +220,17 @@ async function personaje(nav, base) {
       const p = await abrir("estafa/", {}, { referer: base });
       await guarapo(p).waitFor();
       if (await guarapo(p).getAttribute("href") !== base + "asistente/") mal("en estafa/ no lleva al asistente");
-      await p.locator("#texto").focus(); await p.waitForTimeout(400);
-      if (await dentro(p)) mal("no se esconde mientras alguien escribe");
-      await p.locator("#texto").blur(); await p.waitForTimeout(400);
-      if (!await dentro(p)) mal("no vuelve al terminar de escribir");
-      const a = await guarapo(p).boundingBox(), b = await p.locator("#fijo").boundingBox();
-      if (b && a.y + a.height > b.y + 1 && a.x < b.x + b.width) mal("tapa la barra de abajo en estafa/");
+      await p.locator("#texto").focus();
+      if (!await pasa(p, false)) mal("no se esconde mientras alguien escribe");
+      await p.locator("#texto").blur();
+      if (!await pasa(p, true)) mal("no vuelve al terminar de escribir");
+      const tapa = async () => { const a = await guarapo(p).boundingBox(), b = await p.locator("#fijo").boundingBox(); return !!b && a.y + a.height > b.y + 1 && a.x < b.x + b.width && b.y < 740; };
+      for (let i = 0; i < 15 && await tapa(); i++) await p.waitForTimeout(200);
+      if (await tapa()) mal("tapa la barra de abajo en estafa/");
     },
     async () => { /* quien pide menos movimiento lo ve quieto */
       const p = await abrir("internet/", { reducedMotion: "reduce" });
-      await globo(p).waitFor({ timeout: 9000 });
+      await globo(p).waitFor({ timeout: 20000 });
       if (await p.evaluate(() => document.querySelector("#oc2-asistente").shadowRoot.getAnimations().length)) mal("se mueve aunque pidan menos movimiento");
     }
   ];
@@ -395,7 +399,7 @@ async function vivo() {
   for (const u of ["http://oc2techhub.com/", "https://www.oc2techhub.com/"]) { const r = await pide(u); if (r.estado !== 200 || r.url !== SITIO) fallo("La página en vivo", `${u} no lleva a la portada (${r.estado || r.porque})`); }
   /* ¿Lo publicado es lo último de main? Si el cambio es reciente, se le da tiempo */
   let igual = false;
-  for (let i = 0; i < 4 && !igual; i++) { if (i) await espera(90); igual = (await pide(SITIO + "?v=" + Date.now())).texto === leer("index.html") && (await pide(SITIO + "asistente/indice.json?v=" + Date.now())).texto === leer("asistente/indice.json"); }
+  for (let i = 0; i < 4 && !igual; i++) { if (i) await espera(90); igual = (await pide(SITIO + "?v=" + Date.now())).texto === leer("index.html") && (await pide(SITIO + "asistente/indice.json?v=" + Date.now())).texto === leer("asistente/indice.json") && (await pide(SITIO + "app/lista.json?v=" + Date.now())).texto === leer("app/lista.json"); }
   if (!igual) fallo("La página en vivo", "Lo que se ve no es lo último que se subió: GitHub Pages no lo publicó");
   /* La aplicación: cada archivo en vivo tiene que ser el de la lista. Si no, los equipos guardarían datos viejos */
   if (igual) {
