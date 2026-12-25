@@ -8,7 +8,10 @@
   const FUERZA = +yo.dataset.fuerza || .3, EN = yo.dataset.en;   /* .3 suave, .58 media */
   /* Cada pieza es una sola imagen con 24 cuadros en 6 columnas y 4 filas. El scroll elige el cuadro. */
   const COL = 6, FILAS = 4, N = COL * FILAS, FIJO = 14;
-  const HUECO = 250;           /* celular, secciones con data-hueco: alto del espacio del final. Va con el de estilo.css */
+  const HUECO = 240;           /* celular, secciones con data-hueco: alto del espacio del final. Va con el de estilo.css */
+  const VAIVEN = 16;           /* lo que sube la pieza dentro de ese espacio al bajar la página */
+  /* Dónde empieza y termina lo visible en cada dibujo, de 0 a 1 de su alto (al telefono se le suma lo que ocupa inclinado) */
+  const VISIBLE = { procesador: [.21, .96], grafica: [.243, .81], telefono: [.06, .94], televisor: [.15, .847], camara: [.187, .803] };
   const BORDE = 30;            /* margen difuminado alrededor de cada texto */
   const LIMPIA = [.78, .8];           /* cuánto se borra el dibujo detrás del texto: así se lee. [tema claro, tema oscuro] */
   const CLARO = .6;            /* en el tema claro la pieza va más tenue: un azul oscuro sobre blanco pesa más */
@@ -135,7 +138,7 @@
     if (p <= 0 || p >= 1 || a <= 0) return;
     const im = z.mapa, cw = im.width / COL, ch = im.height / FILAS, ancho = W > 900;
     const q = lim((p - (z.primera ? .4 : .22)) / .5), c = quieto ? FIJO : Math.round(q * (N - 1)), e = suave(q);
-    const medio = hueco ? r.top + HUECO / 2 + (quieto ? 0 : (.5 - p) * 40) : quieto ? r.top + Math.min(r.height, H) / 2 : (Math.max(r.top, 0) + Math.min(r.bottom, H)) / 2 + (.5 - p) * H * .25;
+    let medio = hueco ? r.top + HUECO / 2 + (quieto ? 0 : (.5 - p) * VAIVEN) : quieto ? r.top + Math.min(r.height, H) / 2 : (Math.max(r.top, 0) + Math.min(r.bottom, H)) / 2 + (.5 - p) * H * .25;
     let w = Math.min(ancho ? Math.min(W * .66, 980) : Math.min(W * 1.28, 620), Math.max(corto, 420) * 1.7);
     let x = W / 2 + z.lado * W * (ancho ? .21 : .1), giro = 0;
     if (!quieto) {
@@ -144,7 +147,12 @@
       if (z.pieza === "telefono") giro = (e - .5) * .16;
       if (z.pieza === "grafica") w *= 1.12 - .12 * e;
     }
-    if (hueco) { x = W / 2 + (x - W / 2) * .4; w = W * (z.pieza === "telefono" ? .78 : 1); }
+    if (hueco) {   /* entera y centrada en su espacio, por ancha que sea la pantalla */
+      const [de, a] = VISIBLE[z.pieza];
+      x = W / 2 + (x - W / 2) * .4;
+      w = Math.min(W * (z.pieza === "telefono" ? .78 : 1), (HUECO - VAIVEN) / (a - de) * cw / ch);
+      medio -= ((de + a) / 2 - .5) * w * ch / cw;
+    }
     const h = w * ch / cw;
     cx.save();
     cx.globalAlpha = a; cx.translate(x, medio); cx.rotate(giro);
