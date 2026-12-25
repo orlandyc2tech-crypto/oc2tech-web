@@ -3,8 +3,10 @@
 (function () {
   const D = window.OC2;
   const FF = { ATX: "ATX", mATX: "micro-ATX", ITX: "mini-ITX" };
-  const LUGAR = { techo: "arriba", frente: "al frente", lateral: "en el lateral", atras: "atrás", abajo: "abajo" };
-  const pieza = (cat, id) => D.piezas[cat].find(p => p.id === id) || null;
+  const LUGAR = { techo: "arriba", frente: "al frente", lateral: "en el lateral", atras: "atrás", abajo: "abajo", algun: "en este gabinete, donde indique su manual" };
+  /* D.mias: piezas que agregó el visitante (propias.js). Nunca entran en las sugerencias. */
+  const pieza = (cat, id) => D.piezas[cat].find(p => p.id === id) || ((D.mias && D.mias[cat]) || []).find(p => p.id === id) || null;
+  const SUYA = { cpu: "su procesador", placa: "su placa madre", ram: "su memoria", gpu: "su tarjeta gráfica", ssd: "su SSD", ssd2: "su segundo disco", caja: "su gabinete", disipador: "su disipador", fuente: "su fuente", vent: "sus ventiladores" };
 
   /* ids -> objetos. Una lista guardada es {cpu:"r55600", placa:"...", ...} */
   function abrir(lista) {
@@ -15,14 +17,14 @@
 
   /* Consumo estimado: máximos del procesador y la gráfica, más 75 W para el resto. */
   function consumo(b) {
-    const cpu = b.cpu ? b.cpu.w : 0, gpu = b.gpu ? b.gpu.w : 0;
+    const cpu = b.cpu ? b.cpu.w || 0 : 0, gpu = b.gpu ? b.gpu.w || 0 : 0;
     if (!cpu && !gpu) return { total: 0, sugerida: 0, cpu, gpu, resto: 0 };
     const total = cpu + gpu + 75;
-    let sugerida = Math.max(b.gpu ? b.gpu.psu : 0, Math.ceil(total * 1.2 / 50) * 50, 450);
+    let sugerida = Math.max(b.gpu ? b.gpu.psu || 0 : 0, Math.ceil(total * 1.2 / 50) * 50, 450);
     return { total, sugerida, cpu, gpu, resto: 75 };
   }
 
-  const lugaresRad = (caja, mm) => Object.keys(caja.rad).filter(k => caja.rad[k].includes(mm));
+  const lugaresRad = (caja, mm) => Object.keys(caja.rad || {}).filter(k => caja.rad[k].includes(mm));
 
   /* Devuelve [{nivel, cats, texto}]. nivel: "error" no funciona o no cabe,
      "aviso" funciona con una condición, "nota" dato útil. */
@@ -75,7 +77,7 @@
     if (cool && caja) {
       if (cool.alt && cool.alt > caja.alt) di("error", ["disipador", "caja"], `El disipador mide ${cool.alt} mm de alto y el gabinete acepta ${caja.alt} mm.`);
       else if (cool.alt && !cool.incluido && caja.alt - cool.alt < 3) di("aviso", ["disipador", "caja"], `El disipador entra con ${caja.alt - cool.alt} mm de margen.`);
-      if (cool.rad) {
+      if (cool.rad && caja.rad) {
         const l = lugaresRad(caja, cool.rad);
         if (!l.length) di("error", ["disipador", "caja"], `El gabinete no tiene lugar para un radiador de ${cool.rad} mm.`);
         else {
@@ -86,7 +88,7 @@
       }
     }
     if (fuente && caja) {
-      if (!caja.psu.includes(fuente.ff)) {
+      if (caja.psu && !caja.psu.includes(fuente.ff)) {
         if (fuente.ff === "SFX") di("aviso", ["fuente", "caja"], "Es una fuente SFX en un gabinete ATX. Hace falta un adaptador de montaje, que a veces se vende aparte.");
         else di("error", ["fuente", "caja"], `El gabinete solo acepta fuentes ${caja.psu.join(" o ")} y esta es ${fuente.ff}.`);
       }
@@ -99,21 +101,22 @@
       else if (fuente.w < c.total * 1.2) di("aviso", ["fuente", "gpu", "cpu"], `La fuente queda justa: ${fuente.w} W para un consumo estimado de ${c.total} W. Conviene dejar un 20 % de margen.`);
     }
     if (fuente && gpu) {
-      if (gpu.h && !fuente.h) {
-        if (fuente.p8 >= gpu.adapt) di("aviso", ["fuente", "gpu"], `La tarjeta usa el conector 12V-2x6 y la fuente no lo trae. Habría que usar el adaptador de la tarjeta, que ocupa ${gpu.adapt} cables de 8 pines.`);
+      if (gpu.h && fuente.h === 0) {
+        if (fuente.p8 === undefined) di("aviso", ["fuente", "gpu"], `La tarjeta usa el conector 12V-2x6 y la fuente no lo trae. Miren si tiene ${gpu.adapt} cables de 8 pines libres para el adaptador.`);
+        else if (fuente.p8 >= gpu.adapt) di("aviso", ["fuente", "gpu"], `La tarjeta usa el conector 12V-2x6 y la fuente no lo trae. Habría que usar el adaptador de la tarjeta, que ocupa ${gpu.adapt} cables de 8 pines.`);
         else di("error", ["fuente", "gpu"], `La tarjeta usa el conector 12V-2x6. La fuente no lo trae ni tiene los ${gpu.adapt} cables de 8 pines que pide el adaptador.`);
       }
-      if (gpu.p8) {
+      if (gpu.p8 && fuente.p8 !== undefined) {
         const hay = fuente.p8 + (fuente.p8a || 0);
         if (gpu.p8 > hay) di("error", ["fuente", "gpu"], `La tarjeta pide ${gpu.p8} conectores de 8 pines y la fuente tiene ${hay}.`);
         else if (gpu.p8 > fuente.p8) di("nota", ["fuente", "gpu"], "Para completar los conectores de 8 pines hay que usar el cable adaptador que viene con la fuente.");
       }
     }
     const nvme = [ssd, ssd2].filter(x => x && x.gen);
-    if (placa && nvme.length > placa.m2.length) di("error", ["ssd2", "placa"], `La placa tiene ${placa.m2.length} ranuras M.2.`);
-    if (placa && ssd && ssd.gen === 5 && (!placa.m2.includes(5) || (cpu && cpu.fam === "8000")))
+    if (placa && nvme.length > placa.m2.length) di("error", ["ssd2", "placa"], `La placa tiene ${placa.m2.length === 1 ? "1 ranura" : placa.m2.length + " ranuras"} M.2.`);
+    if (placa && ssd && ssd.gen === 5 && ((!placa.propia && !placa.m2.includes(5)) || (cpu && cpu.fam === "8000")))
       di("aviso", ["ssd", "placa"], "El SSD es Gen5 y este equipo lo hará trabajar a Gen4. Funciona, pero pagan por velocidad que no van a usar.");
-    if (caja && ssd2 && !ssd2.gen && !caja.bah) di("error", ["ssd2", "caja"], "El gabinete no tiene bahía para discos de 3.5 pulgadas.");
+    if (caja && ssd2 && !ssd2.gen && !ssd2.sata && caja.bah === 0) di("error", ["ssd2", "caja"], "El gabinete no tiene bahía para discos de 3.5 pulgadas.");
     if (placa && !placa.wifi) di("nota", ["placa"], "La placa no trae Wi-Fi. Hay que conectar el equipo por cable o agregar un adaptador.");
     if (caja && caja.fans === 0 && !caja.sinFan && !vent) di("aviso", ["caja", "vent"], "Este gabinete se vende sin ventiladores en su versión básica. Agréguenlos a la lista.");
     if (caja && vent && caja.tam === "ITX" && vent.mm === 140) di("aviso", ["caja", "vent"], "En un gabinete de este tamaño, los ventiladores de 120 mm son la opción segura.");
@@ -123,6 +126,8 @@
     }
     if (!gpu && cpu && cpu.igpu && monitor && monitor.hz > 60) di("nota", ["cpu", "monitor"], "Con gráficos integrados, un monitor de alta frecuencia solo se aprovecha en el escritorio y en juegos muy ligeros.");
     if (so && so.id === "linux") di("nota", ["so"], "En Linux, varios juegos con sistema antitrampas y programas como Photoshop no funcionan. Revisen los que usan a diario.");
+    for (const c in b) if (b[c].falta && b[c].falta.length) di("aviso", [c], `De ${SUYA[c]} falta ${b[c].falta.join(", ").replace(/, ([^,]*)$/, " y $1")}. Esa parte no la pudimos revisar.`);
+    if (cool && cool.propia && cpu) di("nota", ["disipador", "cpu"], "No sabemos cuánto calor saca su disipador ni si trae el soporte para este zócalo. Confírmenlo en la ficha del fabricante.");
     return r;
   }
 
