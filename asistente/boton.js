@@ -61,6 +61,9 @@
   addEventListener("scroll", mirar, { passive: true });
   addEventListener("resize", mirar);
   ["click", "input", "transitionend", "hashchange"].forEach(e => addEventListener(e, () => { mirar(); setTimeout(mirar, 350); }, true));
+  /* Una barra también puede aparecer sola, sin que nadie toque nada */
+  let aviso = 0;
+  new MutationObserver(() => { aviso ||= setTimeout(() => { aviso = 0; mirar(); }, 120); }).observe(document.body, { subtree: true, childList: true, attributeFilter: ["class", "hidden"] });
 
   /* Se esconde mientras alguien escribe en la página */
   const escribe = n => n instanceof Element && n.matches('textarea, [contenteditable]:not([contenteditable="false"]), input:not([type]), input:is([type=text], [type=search], [type=email], [type=url], [type=tel], [type=number], [type=password])');
