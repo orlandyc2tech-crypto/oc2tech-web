@@ -99,3 +99,6 @@ button.btn-primary { border: 0; }
 .footer .ar-wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; }
 #aviso { position: fixed; z-index: 9; left: 50%; bottom: 40px; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); }
 #aviso p { margin: 0; padding: 10px 18px; border-radius: 8px; background: #EAF1FB; color: #0A1F44; font-weight: 600; box-shadow: 0 6px 24px rgba(0, 0, 0, .35); }
+/* Sitio reservado mientras carga, para que nada salte */
+#eslabones:empty { min-height: 64px; } #res:empty { min-height: 100vh; } #tabs:empty { min-height: 69px; } #panel:empty { min-height: 299px; }
+@media (min-width: 600px) { #tabs:empty { min-height: 49px; } }

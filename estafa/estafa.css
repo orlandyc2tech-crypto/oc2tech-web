@@ -114,3 +114,7 @@ summary { min-height: 48px; padding-block: 11px; font-weight: 600; cursor: point
 #aviso { position: fixed; z-index: 9; left: 50%; bottom: 90px; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); }
 #aviso p { margin: 0; padding: 12px 20px; border-radius: 8px; background: #EAF1FB; color: #0A1F44; font-weight: 600; box-shadow: 0 6px 24px rgba(0, 0, 0, .35); }
 @media (prefers-reduced-motion: reduce) { .fijo { transition: none; } }
+/* Sitio reservado mientras carga, para que nada salte */
+#tipos:empty { min-height: 378px; } #marcas:empty { min-height: 510px; }
+@media (max-width: 370px) { #tipos:empty { min-height: 402px; } }
+@media (min-width: 700px) { #tipos:empty { min-height: 218px; } #marcas:empty { min-height: 420px; } }

@@ -5,7 +5,7 @@
 :root { --ok: #46C98B; --mal: #FF8A80; --cau: #FFB84D; --carta: #06264F; }
 @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --ok: #12704A; --mal: #B3261E; --cau: #8A5200; --carta: #FFFFFF; } }
 :root[data-theme="light"] { --ok: #12704A; --mal: #B3261E; --cau: #8A5200; --carta: #FFFFFF; }
-#vista { min-height: 60vh; } #vista:focus { outline: none; }
+#vista { min-height: 60vh; } #vista:has(> noscript) { min-height: 100vh; } #vista:focus { outline: none; }
 #vista h1 { margin: 0 0 12px; font-family: var(--display); font-weight: 700; font-size: clamp(1.9rem, 5vw, 2.9rem); line-height: 1.08; text-wrap: balance; }
 #vista h2 { font-size: clamp(1.45rem, 3.4vw, 2rem); }
 #vista h3 { margin: 0; font-family: var(--display); font-weight: 600; line-height: 1.25; }

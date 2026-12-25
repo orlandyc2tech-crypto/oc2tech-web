@@ -157,3 +157,7 @@ input[type=checkbox] { width: 24px; height: 24px; margin: 0; flex: none; accent-
 .footer .ar-wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; }
 #aviso { position: fixed; z-index: 9; left: 50%; bottom: 76px; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); }
 #aviso p { margin: 0; padding: 10px 18px; border-radius: 8px; background: #EAF1FB; color: #0A1F44; font-weight: 600; box-shadow: 0 6px 24px rgba(0, 0, 0, .35); }
+/* Sitio reservado mientras carga, para que nada salte */
+#f-preg:empty { min-height: 381px; } #f-medir:empty { min-height: 814px; }
+@media (min-width: 700px) { #f-preg:empty { min-height: 275px; } #f-medir:empty { min-height: 642px; } }
+@media (min-width: 1000px) { #f-preg:empty { min-height: 151px; } #f-medir:empty { min-height: 436px; } }

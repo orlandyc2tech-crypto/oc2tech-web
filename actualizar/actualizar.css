@@ -186,3 +186,6 @@ button.btn-primary, .btn-primary { border: 0; }
 @media (max-width: 959px) { #escena { max-height: 58svh; } .e3-her button { padding-inline: 10px; font-size: .95rem; } .leyenda { gap: 2px 12px; font-size: .84rem; } .leyenda li::before { margin-right: 5px; } }
 @media (prefers-reduced-motion: reduce) { .pz.n-mal .borde { animation: none; } .via i, .pz .borde { transition: none; } }
 .footer a { display: inline-block; margin-right: 20px; padding-block: 10px; color: inherit; }
+/* Sitio reservado mientras carga, para que nada salte */
+#tipo:empty { min-height: 126px; } #pasos:empty { min-height: 93px; } #editor:empty, #resultado:empty { min-height: 100vh; }
+@media (min-width: 600px) { #tipo:empty { min-height: 59px; } }

@@ -148,3 +148,6 @@ option { background: var(--bg); color: var(--silk); }
   .rev { break-inside: avoid; } .ar-sec { padding: 0; }
   #lista::after { content: "oc2techhub.com/primer-dia"; display: block; margin: 12px 20px; }
 }
+/* Sitio reservado mientras carga, para que nada salte */
+#equipos:empty { min-height: 240px; } #items:empty { min-height: 136px; }
+@media (min-width: 1000px) { #equipos:empty { min-height: 140px; } #items:empty { min-height: 81px; } }

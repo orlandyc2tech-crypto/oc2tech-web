@@ -1,5 +1,9 @@
   /* Paleta tomada del logo y el banner: azul marino, azul eléctrico, naranja */
-  :root {
+  /* Mientras bajan las letras se ve Arial (o Roboto en Android) con el mismo ancho y alto: así el texto no salta al cambiar */
+@font-face { font-family: "Outfit de espera"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"), local("Liberation Sans Bold"); size-adjust: 94%; ascent-override: 106.4%; descent-override: 27.7%; line-gap-override: 0%; }
+@font-face { font-family: "Plex de espera"; font-weight: 400; src: local("Arial"), local("ArialMT"), local("Roboto"), local("Liberation Sans"); size-adjust: 100.6%; ascent-override: 101.9%; descent-override: 27.3%; line-gap-override: 0%; }
+@font-face { font-family: "Plex de espera"; font-weight: 500 700; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"), local("Liberation Sans Bold"); size-adjust: 96%; ascent-override: 106.8%; descent-override: 28.6%; line-gap-override: 0%; }
+:root {
     --bg: #00142D;
     --bg-alt: #041F44;
     --silk: #EAF1FB;
@@ -14,8 +18,8 @@
     --hd-bg: #00142D;
     --hd-fg: #EAF1FB;
     --hd-muted: #9DB2CE;
-    --display: "Outfit", "Segoe UI", system-ui, sans-serif;
-    --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --display: "Outfit", "Outfit de espera", "Segoe UI", system-ui, sans-serif;
+    --body: "IBM Plex Sans", "Plex de espera", system-ui, -apple-system, "Segoe UI", sans-serif;
     --av: clamp(96px, 26vw, 160px);
     box-sizing: border-box;
     padding-top: env(safe-area-inset-top, 0px);
@@ -519,3 +523,5 @@
     header.ar-top .ar-sitio, header.ac-top nav { flex: 1 1 0; min-width: 0; }
     header.ar-top .ar-sitio a:first-child, header.ac-top nav a:first-child { margin-left: auto; }
   }
+  /* El buscador de Herramientas aparece cuando carga su programa: se le guarda el sitio para que nada salte */
+  @media (scripting: enabled) { #buscar[hidden] { display: block !important; visibility: hidden; } }
