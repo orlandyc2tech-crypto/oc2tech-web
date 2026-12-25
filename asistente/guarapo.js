@@ -2,9 +2,9 @@
    fijo.webp no se mueve; saluda, escucha, busca, listo (lo encontró) y nada (no lo encontró) son
    animaciones de 2 segundos. Cada animación se baja solo cuando hace falta. */
 const imagen = n => new URL(`guarapo/${n}.webp`, import.meta.url).href;
-/* Quien pide menos movimiento, o ahorra datos, ve solo la imagen fija */
+/* Quien pide menos movimiento, ahorra datos o está sin conexión ve solo la imagen fija */
 const quieta = matchMedia("(prefers-reduced-motion: reduce)");
-const sinMover = () => quieta.matches || !!(navigator.connection && navigator.connection.saveData);
+const sinMover = () => quieta.matches || !navigator.onLine || !!document.documentElement.dataset.copia || !!(navigator.connection && navigator.connection.saveData);
 /* Segundos que se mueve antes de quedarse quieto. «busca» dura lo que dure la búsqueda */
 const MUEVE = 4;
 

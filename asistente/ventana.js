@@ -76,8 +76,8 @@ function pintar(base, r) {
 }
 
 /* Guarapo, el título y, en la ventana, el botón de cerrar */
-function cabeza(titulo, ...resto) {
-  const dibujo = guarapo("escucha");
+function cabeza(estado, titulo, ...resto) {
+  const dibujo = guarapo(estado);
   return { dibujo, fila: el("div", "cabeza", dibujo, titulo, ...resto) };
 }
 
@@ -147,7 +147,7 @@ export function panel(caja, base, dibujo, alIr = () => {}) {
 
 /* La conversación dentro de una página (asistente/) */
 export function fijo(caja, base) {
-  const { dibujo, fila } = cabeza(el("h2", "", "Pregúntenme"));
+  const { dibujo, fila } = cabeza("quieto", el("h2", "", "Pregúntenme"));
   caja.append(fila);
   panel(caja, base, dibujo);
 }
@@ -162,7 +162,7 @@ export function ventana(raiz, base) {
   const cerrar = el("button", "cerrar", "Cerrar");
   cerrar.type = "button";
   cerrar.addEventListener("click", () => dialogo.close());
-  const { dibujo, fila } = cabeza(titulo, cerrar);
+  const { dibujo, fila } = cabeza("escucha", titulo, cerrar);
   dialogo.append(fila);
   const { campo } = panel(dialogo, base, dibujo, () => dialogo.close());
   /* Tocar fuera también cierra */
