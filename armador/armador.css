@@ -127,6 +127,8 @@ form fieldset { min-width: 0; margin: 0 0 26px; padding: 0; border: 0; }
 .pasos { position: sticky; top: max(46svh, 300px); z-index: 4; display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px; background: var(--bg); border-bottom: 1px solid var(--line); scrollbar-width: none; }
 .pasos button { position: relative; flex: none; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px 6px 8px; border: 1.5px solid var(--line); border-radius: 22px; background: var(--carta); font-size: .92rem; font-weight: 600; white-space: nowrap; }
 .pasos .ico { width: 26px; height: 26px; } .pasos .si { border-color: var(--ok); } .pasos [aria-current] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+/* Lo que recibe el foco no queda debajo de la escena fija ni del botón de abajo */
+@media (max-width: 999px) { html:has(body[data-v=armar]) { scroll-padding: calc(max(46svh, 300px) + 130px) 0 90px; } }
 #lateral { padding: 16px 16px 40px; min-height: 60svh; } #lateral h2:focus { outline: none; }
 @media (min-width: 1000px) {
   body[data-v=armar] { overflow: hidden; } body[data-v=armar] .footer, body[data-v=armar] .relacionado { display: none; }
@@ -168,6 +170,10 @@ input[type=checkbox] { width: 20px; height: 20px; flex: none; accent-color: var(
 .x { width: 40px; height: 40px; padding: 0; border: 0; background: none; font-size: 1.4rem; line-height: 1; color: var(--muted); }
 .ext summary { padding: 14px 0; font-weight: 600; cursor: pointer; } .pf { display: grid; gap: 12px; padding-top: 16px; } .pf .medidas { margin: 0; }
 
+.otras { margin-top: 20px; padding: 16px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--bg-alt); } .otras .mini { margin: 4px 0 12px; } #vista .otras .tiendas + h3 { margin-top: 20px; }
+#vista .sep { margin: 14px 0 8px; font-size: 1.05rem; } .montada { grid-column: 1 / -1; } .edita { margin: 10px 0 0; } .edita .lk { margin-right: 14px; }
+#fpropia { display: grid; gap: 14px; margin-top: 16px; } #fpropia > label:not(.sw) { display: block; font-weight: 600; font-size: .95rem; } #fpropia small { color: var(--muted); font-weight: 400; }
+#fpropia label:not(.sw) :is(input, select) { display: block; width: 100%; min-height: 46px; margin-top: 4px; padding: 8px 12px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--carta); font-size: 1rem; font-weight: 400; } #fpropia .actions { margin: 4px 0 0; }
 .falta { font-weight: 500; }
 .compra .foto { width: 76px; height: 60px; }
 .compra article { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 10px 16px; padding: 18px 0; border-top: 1px solid var(--line); }
