@@ -127,6 +127,8 @@ form fieldset { min-width: 0; margin: 0 0 26px; padding: 0; border: 0; }
 .pasos { position: sticky; top: max(46svh, 300px); z-index: 4; display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px; background: var(--bg); border-bottom: 1px solid var(--line); scrollbar-width: none; }
 .pasos button { position: relative; flex: none; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px 6px 8px; border: 1.5px solid var(--line); border-radius: 22px; background: var(--carta); font-size: .92rem; font-weight: 600; white-space: nowrap; }
 .pasos .ico { width: 26px; height: 26px; } .pasos .si { border-color: var(--ok); } .pasos [aria-current] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+/* Lo que recibe el foco no queda debajo de la escena fija ni del botón de abajo */
+@media (max-width: 999px) { html:has(body[data-v=armar]) { scroll-padding: calc(max(46svh, 300px) + 130px) 0 90px; } }
 #lateral { padding: 16px 16px 40px; min-height: 60svh; } #lateral h2:focus { outline: none; }
 @media (min-width: 1000px) {
   body[data-v=armar] { overflow: hidden; } body[data-v=armar] .footer, body[data-v=armar] .relacionado { display: none; }
