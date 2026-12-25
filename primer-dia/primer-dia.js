@@ -10,7 +10,7 @@
   const nuevo = () => ({ equipos: [], tv: null, consola: null, telefono: null, hechas: [], compra: { tienda: "", tipo: "", socio: false, dia: "", limite: "" } });
   let E = nuevo();
   try {
-    const g = JSON.parse(localStorage.getItem(CLAVE)), c = (g && g.compra) || {}, t = D.tiendas[c.tienda];
+    const g = window.GUARDADO.leer(CLAVE), c = (g && g.compra) || {}, t = D.tiendas[c.tienda];
     if (g && Array.isArray(g.equipos) && Array.isArray(g.hechas)) {
       E.equipos = D.equipos.map(e => e.id).filter(i => g.equipos.includes(i));
       E.hechas = D.revisiones.map(v => v.id).filter(i => g.hechas.includes(i));
@@ -19,6 +19,8 @@
     }
   } catch (e) { /* sin almacenamiento, funciona igual */ }
   const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (e) {} };
+  /* El aviso se decide al entrar y al empezar de cero, nunca en medio de una respuesta: movería lo que están tocando */
+  const guardado = () => { $("#guardado").innerHTML = JSON.stringify(E) !== JSON.stringify(nuevo()) ? window.GUARDADO.linea("borrar", "enlace") : ""; };
 
   let reloj;
   function avisar(t) { $("#aviso").innerHTML = `<p>${esc(t)}</p>`; clearTimeout(reloj); reloj = setTimeout(() => $("#aviso").innerHTML = "", 4000); }
@@ -89,7 +91,8 @@
     if (!a) return;
     if (a.dataset.a === "copiar") copiar(texto(), "Lista copiada.");
     if (a.dataset.a === "imprimir") { const d = [...document.querySelectorAll("#items details")], ab = d.map(x => x.open); d.forEach(x => x.open = true); window.print(); d.forEach((x, i) => x.open = ab[i]); }
-    if (a.dataset.a === "borrar") { E = nuevo(); try { localStorage.removeItem(CLAVE); } catch (e) {} pintarEquipos(); pintarLista(); pintarFecha(); avisar("Respuestas borradas."); $("#e-monitor").focus(); }
+    if (a.dataset.a === "enlace") copiar(window.GUARDADO.enlace(E), "Enlace copiado. Quien lo tenga verá estas respuestas.");
+    if (a.dataset.a === "borrar") { E = nuevo(); try { localStorage.removeItem(CLAVE); } catch (e) {} guardado(); pintarEquipos(); pintarLista(); pintarFecha(); avisar("Respuestas borradas."); $("#e-monitor").focus(); }
     if (a.dataset.a === "ics") {
       const r = M.plazo(E.compra), t = D.tiendas[E.compra.tienda], u = URL.createObjectURL(new Blob([M.ics(r, t ? t.n.replace(/ \(.*/, "") : "")], { type: "text/calendar;charset=utf-8" }));
       const l = document.createElement("a"); l.href = u; l.download = "devolver-" + r.limite + ".ics"; document.body.append(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 6e4);
@@ -241,4 +244,5 @@
   $("#revisado").textContent = D.revisado;
   $("#fuentes").innerHTML = Object.values(D.fuentes).map(f => `<li>${lnk(f)}</li>`).join("");
   pintarEquipos(); pintarLista(); pintarFecha();
+  guardado(); if (window.GUARDADO.aviso) { guardar(); avisar(window.GUARDADO.aviso); }
 })();

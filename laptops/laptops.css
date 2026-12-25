@@ -179,3 +179,4 @@ dialog .dif td { font-weight: 600; } dialog td, dialog th { min-width: 118px; }
 @media (max-width: 560px) { .sin3d .prev { width: 60%; } .mandos { gap: 8px; } .nombre3d { width: 100%; } }
 .prod h2.h3 { margin: 0; font: 600 1.15rem/1.25 var(--display); }
 .tabla td a { display: inline-flex; align-items: center; min-height: 44px; }
+.ar-sec .intro:has(+ .guardado) { margin-bottom: 0; } .ar-sec .guardado { margin-bottom: 18px; }
