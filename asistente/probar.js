@@ -26,6 +26,29 @@ el wifi no llega al cuarto | +internet/
 se me cae el internet de noche | +internet/
 ¿Dónde pongo el router? | +internet/
 cuantos megas necesito para netflix | .internet/
+no tengo wifi en el cuarto | +internet/
+mi internet mide 0 | +internet/
+mi internet mide cero | +internet/
+me sale 0 megas | +internet/
+la prueba de velocidad marca 0 | +internet/
+el wifi me da 0 mbps en la sala | +internet/
+no hay internet en mi habitación | +internet/
+no me llega el wifi al segundo piso | +internet/
+en el cuarto no agarra el wifi | +internet/
+no coge wifi en el patio | +internet/
+sin wifi en la cocina | +internet/
+me quedé sin internet | +internet/
+estoy sin wifi | +internet/
+se me va el internet | +internet/
+el wifi se desconecta solo | +internet/
+la conexión va y viene | +internet/
+no tengo internet | +internet/
+mi internet no sirve | +internet/
+mi teléfono no se conecta al wifi | +internet/
+pierdo la señal del wifi | +internet/
+hay poca señal de wifi en el garaje | +internet/
+no tengo wiffi en el cuarto | +internet/
+no tengo guifi en el cuarto | +internet/
 me llegó un mensaje raro del banco | +estafa/
 me pidieron un codigo | +estafa/
 me llamaron del banco | +estafa/
