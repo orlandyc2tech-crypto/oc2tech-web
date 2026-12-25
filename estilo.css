@@ -557,3 +557,8 @@
   /* En celular las tarjetas ocupan todo el ancho: la pieza se ve en un hueco al final de su sección */
   @media (max-width: 719px) { .section[data-hueco] { padding-bottom: 240px; } }
   @media print, (forced-colors: active) { .fondo-capa { display: none; } }
+
+  /* Aviso de que lo guardado solo está en este navegador (js/guardado.js) */
+  .guardado { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; margin-top: 8px; color: inherit; font-size: .92rem; line-height: 1.4; }
+  .guardado button { min-height: 44px; padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; text-align: left; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; cursor: pointer; }
+  @media print { .guardado { display: none; } }

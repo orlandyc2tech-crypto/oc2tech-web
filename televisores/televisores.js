@@ -17,6 +17,9 @@
   E.que = E.r.uso[E.r.uso.length - 1];
   const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(E.r)); } catch (e) {} };
 
+  /* El aviso se decide al entrar y al empezar de cero, nunca en medio de una respuesta: movería lo que están tocando */
+  const guardado = () => { $("#guardado").innerHTML = JSON.stringify(E.r) !== JSON.stringify(BASE) ? window.GUARDADO.linea("cero", "compartir") : ""; };
+
   /* Paneles de muestra para la simulación cuando no hay un modelo elegido */
   const MUESTRA = { oled: { negro: 5, brillo: 3.4, refl: 3, lat: 4.6 }, rgb: { negro: 4, brillo: 4.5, refl: 3, lat: 3 }, mini: { negro: 3.8, brillo: 4.2, refl: 2, lat: 2.2 }, led: { negro: 1.8, brillo: 2.3, refl: 2, lat: 2.2 } };
   const panel = () => E.modelo ? { ...M.tele(E.modelo.id), tipo: M.tele(E.modelo.id).panel } : { ...MUESTRA[E.sim], tipo: E.sim };
@@ -181,7 +184,7 @@
     const h = location.hash.slice(1);
     if (h.startsWith("sala-")) { const v = h.split("-"), r = { d: +v[1] / 10, lado: v[2] === "1", luz: v[3], uso: (v[4] || "").split("_"), precio: v[5], tam: v[6] === "auto" ? "auto" : +v[6], ancho: +v[7], extra: v[8] ? v[8].split("_") : [] }; if (valido(r)) { E.r = r; E.que = r.uso[r.uso.length - 1]; E.modelo = null; guardar(); } }
     vista = h === "todos" || h === "dudas" ? h : "sala"; $("#v-sala").hidden = vista !== "sala"; $("#v-otra").hidden = vista === "sala";
-    if (vista === "sala") { pintarPanel(); pintarBarra(); pintarRes(); montar(); } else $("#v-otra").innerHTML = vista === "todos" ? vTodos() : vDudas();
+    if (vista === "sala") { guardado(); pintarPanel(); pintarBarra(); pintarRes(); montar(); } else $("#v-otra").innerHTML = vista === "todos" ? vTodos() : vDudas();
     document.querySelectorAll(".ar-top nav a").forEach(x => x.getAttribute("href") === "#" + vista ? x.setAttribute("aria-current", "page") : x.removeAttribute("aria-current")); window.scrollTo({ top: 0, behavior: "instant" });
   }
   const codigo = r => `sala-${Math.round(r.d * 10)}-${+r.lado}-${r.luz}-${r.uso.join("_")}-${r.precio}-${r.tam}-${r.ancho}${r.extra.length ? "-" + r.extra.join("_") : ""}`;
@@ -197,7 +200,7 @@
       zona() { irZona(s.z, true); }, aver: aRes, ver() { mirar(s.v); }, zoom() { sala && sala.acercar(+s.k); },
       pausa() { E.viva = !E.viva; sala && sala.animar(E.viva); pintarBarra(); }, sin3d: aplano, con3d() { plano = false; $("#cargando").hidden = false; E.ver = "sala"; pintarBarra(); montar(); },
       enSala() { E.modelo = { id: s.id, s: +s.s }; if (E.zona === "tele") pintarPanel(); mirar(sala ? "sofa" : E.ver); pintarRes(); $(".taller").scrollIntoView({ behavior: suave ? "smooth" : "instant" }); },
-      soltar() { E.modelo = null; E.r = { ...E.r, ...ult.cambios[+s.i].sin }; pintarPanel(); cambio(); }, cero() { E.r = { ...BASE, uso: ["series"], extra: [] }; E.modelo = null; E.contorno = 0; E.zona = "sofa"; E.que = "series"; pintarPanel(); mirar("sala"); cambio(); window.scrollTo({ top: 0, behavior: "instant" }); },
+      soltar() { E.modelo = null; E.r = { ...E.r, ...ult.cambios[+s.i].sin }; pintarPanel(); cambio(); }, cero() { E.r = { ...BASE, uso: ["series"], extra: [] }; E.modelo = null; E.contorno = 0; E.zona = "sofa"; E.que = "series"; guardado(); pintarPanel(); mirar("sala"); cambio(); window.scrollTo({ top: 0, behavior: "instant" }); },
       compartir() { copiar(location.href.split("#")[0] + "#" + codigo(E.r), "Enlace copiado."); }, compres() { comparar(ult.picks); }, comparar() { comparar(E.comp.map(id => ({ p: M.tele(id) }))); }, cerrar() { $("#dialogo").close(); },
       nocomp() { E.comp = []; $("#tabla").innerHTML = tablaHTML(); $("#busca").focus(); }, limpiaf() { E.f = {}; $("#v-otra").innerHTML = vTodos(); $("#busca").focus(); }
     }[s.a]; if (ac) ac();

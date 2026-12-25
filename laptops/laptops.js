@@ -23,6 +23,9 @@
   try { const g = JSON.parse(localStorage.getItem(CLAVE)); if (g && valido({ ...BASE, ...g.r })) { E.r = { ...BASE, ...g.r }; E.visto = !!g.visto; if (Array.isArray(g.hechas)) E.hechas = g.hechas.filter(k => k in BASE); } } catch (e) { /* sin almacenamiento, funciona igual */ }
   const guardar = () => { try { E.visto || E.hechas.length ? localStorage.setItem(CLAVE, JSON.stringify({ r: E.r, visto: E.visto, hechas: E.hechas })) : localStorage.removeItem(CLAVE); } catch (e) { /* sin almacenamiento */ } };
 
+  /* El aviso sale al volver a entrar o al cambiar de pantalla, nunca en medio de una respuesta: movería lo que están tocando */
+  const guardado = () => E.visto || E.hechas.length || JSON.stringify(E.r) !== JSON.stringify(BASE) ? window.GUARDADO.linea("cero", "compartir") : "";
+
   /* ---------- Ficha, precio y tiendas ---------- */
   const si = b => b === null || b === undefined ? "Sin dato" : b ? "Sí" : "No";
   const bat = p => p.h === null ? "Sin dato" : p.hT || M.horas(p.h);
@@ -89,14 +92,14 @@
   }
   function vInicio() {
     return `<section class="ar-hero"><div class="ar-wrap">
-      <div class="tit"><h1>Qué laptop les conviene</h1><p>Toquen la pantalla, el teclado, los puertos o la batería y respondan. De ${D.laptops.length} laptops salen hasta 3, con sus puntos débiles. <a href="#perfil">Prefiero responder en una lista</a></p></div>
+      <div class="tit"><h1>Qué laptop les conviene</h1><p>Toquen la pantalla, el teclado, los puertos o la batería y respondan. De ${D.laptops.length} laptops salen hasta 3, con sus puntos débiles. <a href="#perfil">Prefiero responder en una lista</a></p>${guardado()}</div>
       <div class="expl"><div data-hueco="expl"></div><div id="panel" class="panel"></div></div>
       </div></section>
     <section class="ar-sec"><div class="ar-wrap"><h2>Ir directo a una respuesta</h2><p class="intro">Después pueden cambiar cualquier pregunta.</p>
       <div class="pre">${PRE.map((x, i) => `<button type="button" data-a="pre" data-i="${i}"><b>${x.t}</b><span>${x.d}</span></button>`).join("")}</div></div></section>${dudas()}`;
   }
   function vPerfil() {
-    return `<section class="ar-sec"><div class="ar-wrap"><h1>Una laptop según su uso</h1><p class="intro">Son 5 preguntas. Si algo les da igual, dejen la opción marcada.</p>
+    return `<section class="ar-sec"><div class="ar-wrap"><h1>Una laptop según su uso</h1><p class="intro">Son 5 preguntas. Si algo les da igual, dejen la opción marcada.</p>${guardado()}
       <form id="fperfil">${PREG.map(q => `<fieldset><legend>${q.t}</legend><p class="mini">${q.ay}</p><div class="ops${q.multi ? " multi" : ""}">${q.o.map(([v, n, d]) => `<label><input type="${q.multi ? "checkbox" : "radio"}" id="q-${q.k}-${v}" name="${q.k}" value="${v}"${(q.multi ? E.r[q.k].includes(v) : E.r[q.k] === v) ? " checked" : ""}><span><b>${n}</b>${d ? `<small>${d}</small>` : ""}</span></label>`).join("")}</div></fieldset>`).join("")}
       <button class="btn btn-primary" type="submit" id="ver">Ver mis opciones</button></form>
       <div id="res">${E.visto ? resHTML() : ""}</div></div></section>`;

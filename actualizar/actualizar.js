@@ -8,13 +8,29 @@
   /* ---------- Respuestas ---------- */
   const EJEMPLO = { tipo: "torre", cpu: "r53600", gpu: "gtx1660", ram: "16", mod: "2", tram: "", disco: "sata", lleno: "no", fuente: "550", edad: "media", chip: "?",
     uso: "juegos", res: "1080p", juego: "pesados", hz: "60", molesta: [], presup: 500, lap: "lap20", lapgpu: "no", precios: {}, toco: [], paso: "uso" };
-  const CLAVE = "oc2-actualizar";
+  const CLAVE = "oc2-actualizar", PASOS = ["uso", "cpu", "gpu", "ram", "ssd", "fuente", "placa", "caja", "dinero"];
   let R = { ...EJEMPLO };
+  /* Solo pasa lo que las preguntas ofrecen: las respuestas también pueden llegar en un enlace */
+  const VALE = { tipo: ["torre", "marca", "slim", "laptop"], ram: ["4", "8", "12", "16", "24", "32", "64"], mod: ["1", "2"], disco: ["hdd", "sata", "nvme"], lleno: ["no", "si"], edad: ["nueva", "media", "vieja"],
+    fuente: ["300", "400", "450", "500", "550", "650", "750", "850", "1000", "?"], res: M.RES, juego: ["pesados", "competitivos", "ambos"], hz: ["60", "144", "240"], lapgpu: ["no", "si"],
+    tram: ["", ...Object.values(A.socket).flatMap(x => x.ram), ...A.laptops.flatMap(l => l.ram)], chip: ["?", ...Object.values(A.socket).flatMap(x => x.chips || [])] };
+  function limpio(g) {
+    const r = { ...EJEMPLO, cpu: g.cpu, gpu: g.gpu, uso: g.uso, lap: g.lap, molesta: [], toco: [], precios: {} };
+    for (const k in VALE) if (VALE[k].includes(g[k])) r[k] = g[k];
+    if (Array.isArray(g.molesta)) r.molesta = Object.keys(M.MOLESTA).filter(k => g.molesta.includes(k));
+    if (Array.isArray(g.toco)) r.toco = PASOS.filter(k => g.toco.includes(k));
+    if (PASOS.includes(g.paso)) r.paso = g.paso;
+    if (g.presup >= 0 && g.presup <= 20000) r.presup = Math.round(+g.presup);
+    for (const [id, v] of Object.entries(g.precios || {})) if (typeof v === "number" && v > 0 && M.pieza(id)) r.precios[id] = v;
+    return r;
+  }
   try {
-    const g = JSON.parse(localStorage.getItem(CLAVE) || "null");
-    if (g && A.cpus.some(c => c.id === g.cpu) && (g.gpu === "igpu" || A.gpus.some(c => c.id === g.gpu)) && M.USOS[g.uso] && A.laptops.some(l => l.id === g.lap)) R = { ...EJEMPLO, ...g };
+    const g = window.GUARDADO.leer(CLAVE);
+    if (g && A.cpus.some(c => c.id === g.cpu) && (g.gpu === "igpu" || A.gpus.some(c => c.id === g.gpu)) && Object.hasOwn(M.USOS, g.uso) && A.laptops.some(l => l.id === g.lap)) R = limpio(g);
   } catch (e) { /* sin almacenamiento: se usa el ejemplo */ }
   const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(R)); } catch (e) { /* nada que hacer */ } };
+  /* El aviso se decide al entrar y al empezar de cero, nunca en medio de una respuesta: movería lo que están tocando */
+  const guardado = () => { $("guardado").innerHTML = JSON.stringify({ ...R, paso: "uso" }) !== JSON.stringify(EJEMPLO) ? window.GUARDADO.linea("cero", "enlace") : ""; };
 
   const PARTES = [
     { id: "uso", n: "Uso" }, { id: "cpu", n: "Procesador" }, { id: "gpu", n: "Gráfica" }, { id: "ram", n: "RAM" }, { id: "ssd", n: "Disco" },
@@ -25,7 +41,6 @@
   const NIVEL = { mal: "Frena el equipo", regular: "Se puede mejorar", bien: "Está bien", duda: "Falta un dato" };
   const lap = () => R.tipo === "laptop";
   const partes = () => PARTES.filter(p => !(p.torre && lap()));
-  if (!/^(uso|cpu|gpu|ram|ssd|fuente|placa|caja|dinero)$/.test(R.paso)) R.paso = "uso";
   let D = null, buscas = { cpu: "", gpu: "" }, escena = null;
 
   /* ---------- Controles ---------- */
@@ -258,7 +273,10 @@
     else if (e.target.id === "copiar") {
       const ok = () => avisar("Diagnóstico copiado."), no = () => avisar("El navegador no permitió copiar.");
       try { navigator.clipboard.writeText(texto()).then(ok, no); } catch (x) { no(); }
-    } else if (e.target.id === "cero") { R = { ...EJEMPLO, molesta: [], precios: {}, toco: [] }; buscas = { cpu: "", gpu: "" }; pintarTipo(); pintar(); document.querySelector(".taller").scrollIntoView(); }
+    } else if (e.target.closest('[data-a="enlace"]')) {
+      const ok = () => avisar("Enlace copiado. Quien lo tenga verá estas respuestas."), no = () => avisar("El navegador no permitió copiar.");
+      try { navigator.clipboard.writeText(window.GUARDADO.enlace(R)).then(ok, no); } catch (x) { no(); }
+    } else if (e.target.closest('#cero, [data-a="cero"]')) { R = { ...EJEMPLO, molesta: [], precios: {}, toco: [] }; buscas = { cpu: "", gpu: "" }; guardado(); pintarTipo(); pintar(); document.querySelector(".taller").scrollIntoView(); }
   });
   /* Pasar con "Siguiente" cuenta como confirmar la pieza que estaba abierta */
   function marcarVista() { if (R.toco.length || R.paso !== "uso") marcar(R.paso); }
@@ -280,5 +298,5 @@
 
   /* La escena 3D llega después y reemplaza al dibujo */
   window.ACTUI = { irA, usar(e) { escena = e; $("escena").replaceChildren(e.nodo); e.actualizar(D, R); }, tipo: () => R.tipo, crearDibujo };
-  pintarTipo(); pintar();
+  pintarTipo(); pintar(); guardado(); if (window.GUARDADO.aviso) avisar(window.GUARDADO.aviso);
 })();
