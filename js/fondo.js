@@ -207,20 +207,26 @@
   /* El detalle se gana: empieza en el medio y sube si el equipo va sobrado.
      Si se atrasa al bajar, baja; y si ni con el mínimo alcanza, el fondo se retira y la página queda como antes */
   const DETALLE = [1, .6, .4];
-  let antes = 0, lentos = 0, bien = 0, paso = 1, subio = false;
+  let ritmo = 0, lentos = 0, bien = 0, paso = 1, subio = false;
   function pintar(ahora) {
     pedido = 0;
-    const d = ahora - antes;
-    antes = ahora;
-    if (d > 24 && d < 120) { lentos++; bien = 0; } else if (d <= 24) { bien++; lentos = Math.max(0, lentos - .1); }
-    if (lentos >= 4) {
+    vistas.forEach(dibujar);
+    if (vistas.size) requestAnimationFrame(t => contar(t - ahora));
+  }
+  /* d = lo que tardó en llegar el cuadro que sigue a un dibujo, contra el ritmo normal de esta pantalla */
+  function contar(d) {
+    if (!ritmo || d < 5 || d > 250) return;
+    if (d > ritmo * 1.5) { lentos++; bien = 0; } else { bien++; lentos = Math.max(0, lentos - .1); }
+    if (lentos >= (paso === 2 ? 12 : 4)) {   /* retirarlo pide más pruebas que bajar el detalle */
       lentos = 0; subio = true;
       if (++paso >= DETALLE.length) { cerca.disconnect(); vistas.forEach(quitar); vistas.clear(); removeEventListener("scroll", pedir); return; }
-      medir(); vistas.forEach(poner);
-      return;
-    }
-    if (bien >= 40 && !subio) { subio = true; paso = 0; medir(); vistas.forEach(poner); return; }
-    vistas.forEach(dibujar);
+    } else if (bien >= 40 && !subio) { subio = true; paso = 0; } else return;
+    medir(); vistas.forEach(poner);
+  }
+  function tomarRitmo() {
+    const t = [];
+    const f = h => { t.push(h); if (t.length < 9) requestAnimationFrame(f); else ritmo = t.slice(1).map((x, i) => x - t[i]).sort((a, b) => a - b)[4]; };
+    requestAnimationFrame(f);
   }
   function pedir() { if (!pedido) pedido = requestAnimationFrame(pintar); }
   let reloj = 0;
@@ -270,7 +276,7 @@
     listo = true;
     if (!scrollY) paso = 0;   /* sin moverse no hay prisa: la primera pantalla sale nítida */
     medir(); buscar(); acomodar();
-    if (!quieto) addEventListener("scroll", pedir, { passive: true });
+    if (!quieto) { tomarRitmo(); addEventListener("scroll", pedir, { passive: true }); }
     addEventListener("resize", volverAMedir);
     matchMedia("(prefers-color-scheme: light)").addEventListener("change", volverAMedir);
     if (document.fonts) document.fonts.ready.then(volverAMedir);
