@@ -1,0 +1,14 @@
+{
+  "id": "laptops",
+  "url": "laptops/",
+  "titulo": "Qué laptop les conviene",
+  "corto": "Respondan 5 preguntas y vean hasta 3 laptops, con sus puntos débiles.",
+  "largo": "Toquen una laptop en 3D, digan para qué la quieren y cuánto pueden gastar. La herramienta descarta las que no llegan al mínimo, muestra precio visto y batería medida, y dice qué respuesta cambiar si nada cumple.",
+  "imagen": "laptops/tarjeta.webp",
+  "imagen640": "laptops/tarjeta-640.webp",
+  "guarda": "Lo que marcaron (uso, presupuesto, dónde la usan, sistema y extras) y si prefieren verla sin 3D. El botón “Borrar mis respuestas” lo elimina.",
+  "claveLocalStorage": "oc2laptops y oc2laptops3d",
+  "grupo": "Elegir qué comprar",
+  "articulo": null,
+  "actualizado": "2026-12-24"
+}
