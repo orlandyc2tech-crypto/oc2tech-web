@@ -395,7 +395,7 @@ async function vivo() {
   for (const u of ["http://oc2techhub.com/", "https://www.oc2techhub.com/"]) { const r = await pide(u); if (r.estado !== 200 || r.url !== SITIO) fallo("La página en vivo", `${u} no lleva a la portada (${r.estado || r.porque})`); }
   /* ¿Lo publicado es lo último de main? Si el cambio es reciente, se le da tiempo */
   let igual = false;
-  for (let i = 0; i < 4 && !igual; i++) { if (i) await espera(90); igual = (await pide(SITIO + "?v=" + Date.now())).texto === leer("index.html") && (await pide(SITIO + "asistente/indice.json?v=" + Date.now())).texto === leer("asistente/indice.json"); }
+  for (let i = 0; i < 4 && !igual; i++) { if (i) await espera(90); igual = (await pide(SITIO + "?v=" + Date.now())).texto === leer("index.html") && (await pide(SITIO + "asistente/indice.json?v=" + Date.now())).texto === leer("asistente/indice.json") && (await pide(SITIO + "app/lista.json?v=" + Date.now())).texto === leer("app/lista.json"); }
   if (!igual) fallo("La página en vivo", "Lo que se ve no es lo último que se subió: GitHub Pages no lo publicó");
   /* La aplicación: cada archivo en vivo tiene que ser el de la lista. Si no, los equipos guardarían datos viejos */
   if (igual) {
