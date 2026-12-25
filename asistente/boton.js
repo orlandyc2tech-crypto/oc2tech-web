@@ -1,44 +1,47 @@
-/* Botón «Pregunten». Una sola etiqueta por página:
+/* Guarapo, el personaje que abre el asistente. Una sola etiqueta por página:
      <script src="../asistente/boton.js" defer></script>   (en la portada: asistente/boton.js)
-   Solo pinta el botón. La ventana y el índice se descargan al pulsarlo. */
+   Entra cuando la página ya cargó. La ventana y el índice se descargan al tocarlo. */
 (() => {
   const base = new URL("../", document.currentScript.src).href;
   const casa = base + "asistente/";
   if (location.href.startsWith(casa) || document.getElementById("oc2-asistente")) return;
 
-  /* Una página que prohíbe las conexiones (estafa/) no puede leer el índice: ahí el botón es un enlace */
+  /* Segundos: cuánto espera para salir a saludar y cuánto dura el globo */
+  const SALE = 4, GLOBO = 7;
+
+  /* Saluda una vez por visita, y no guarda nada para saberlo: si llegaron desde otra página
+     de este sitio, recargaron o volvieron atrás, la visita ya había empezado. */
+  const deCasa = () => { try { return new URL(document.referrer).origin === location.origin; } catch { return false; } };
+  const entrada = performance.getEntriesByType("navigation")[0];
+  const saluda = !deCasa() && (!entrada || entrada.type === "navigate");
+
+  /* Una página que prohíbe las conexiones (estafa/) no puede leer el índice: ahí es un enlace */
   const csp = document.querySelector('meta[http-equiv="Content-Security-Policy"]');
   const cerrada = !!csp && /connect-src 'none'/.test(csp.content);
 
+  const nuevo = (etiqueta, clase) => { const n = document.createElement(etiqueta); n.className = clase; return n; };
   const caja = document.createElement("aside");
   caja.id = "oc2-asistente";
-  caja.setAttribute("aria-label", "Asistente de OC²Tech");
+  caja.setAttribute("aria-label", "Guarapo, el asistente de OC²Tech");
   const raiz = caja.attachShadow({ mode: "open" });
-
   const estilo = document.createElement("link");
   estilo.rel = "stylesheet";
   estilo.href = casa + "asistente.css";
 
-  const boton = document.createElement(cerrada ? "a" : "button");
-  boton.className = "pregunten";
-  boton.hidden = true;
+  const esquina = nuevo("div", "esquina");
+  esquina.hidden = true;
+  const boton = nuevo(cerrada ? "a" : "button", "guarapo");
+  boton.setAttribute("aria-label", "Preguntarle a Guarapo");
   if (cerrada) boton.href = casa;
   else { boton.type = "button"; boton.setAttribute("aria-haspopup", "dialog"); }
-  boton.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 4h16v12H10l-5 4v-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 8.5h8M8 12h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-  const texto = document.createElement("span");
-  texto.textContent = "Pregunten";
-  boton.append(texto);
+  esquina.append(boton);
 
-  /* Sin la hoja de estilos el botón saldría suelto al final de la página */
-  estilo.addEventListener("load", () => { boton.hidden = false; subir(); });
-  raiz.append(estilo, boton);
-  document.body.append(caja);
-
-  /* Que el botón no tape lo último del pie */
+  /* Que no tape lo último del pie */
   const pie = document.querySelector("footer");
-  if (pie) pie.style.paddingBottom = parseFloat(getComputedStyle(pie).paddingBottom) + 64 + "px";
+  if (pie) pie.style.paddingBottom = parseFloat(getComputedStyle(pie).paddingBottom) + 104 + "px";
 
-  /* Algunas herramientas tienen su propia barra abajo: el botón se pone encima */
+  /* ---------- Que no estorbe ---------- */
+  /* Algunas herramientas tienen su propia barra abajo: se pone encima */
   const BARRAS = ".barra, .fijo, .compbar, #barra";
   let pedido = 0;
   function subir() {
@@ -52,17 +55,70 @@
       const estorba = r.right > yo.left - 8 && r.left < yo.right + 8 && r.top < innerHeight && r.bottom > innerHeight - yo.height - 28;
       if (estorba) alto = Math.max(alto, innerHeight - r.top);
     });
-    boton.style.setProperty("--subir", alto + "px");
+    esquina.style.setProperty("--subir", alto + "px");
   }
   const mirar = () => { if (!pedido) pedido = requestAnimationFrame(subir); };
   addEventListener("scroll", mirar, { passive: true });
   addEventListener("resize", mirar);
   ["click", "input", "transitionend", "hashchange"].forEach(e => addEventListener(e, () => { mirar(); setTimeout(mirar, 350); }, true));
 
-  if (cerrada) return;
-  let ventana = null;
+  /* Se esconde mientras alguien escribe en la página */
+  const escribe = n => n instanceof Element && n.matches('textarea, [contenteditable]:not([contenteditable="false"]), input:not([type]), input:is([type=text], [type=search], [type=email], [type=url], [type=tel], [type=number], [type=password])');
+  const esconder = si => { esquina.classList.toggle("escondida", si); if (si) callar(); };
+  let callar = () => {};
+  addEventListener("focusin", e => { if (e.target !== caja) esconder(escribe(e.target)); });
+  addEventListener("input", e => { if (e.target !== caja && escribe(e.target)) esconder(true); }, true);
+  addEventListener("focusout", () => esconder(false));
+  addEventListener("submit", () => esconder(false), true);
+
+  /* ---------- Entrar ---------- */
+  const esperar = s => new Promise(r => setTimeout(r, s * 1000));
+  async function entrar() {
+    if (saluda) await esperar(SALE);
+    if (document.visibilityState === "hidden") await new Promise(r => document.addEventListener("visibilitychange", r, { once: true }));
+    const puesto = new Promise((r, no) => { estilo.addEventListener("load", r); estilo.addEventListener("error", no); });
+    raiz.append(estilo, esquina);
+    document.body.append(caja);
+    const [{ guarapo, poner, frase }] = await Promise.all([import(casa + "guarapo.js"), puesto]);
+    const dibujo = guarapo("quieto");
+    boton.append(dibujo);
+    esconder(escribe(document.activeElement));
+    esquina.hidden = false;
+    subir();
+    if (!saluda || abierto || esquina.classList.contains("escondida")) return;
+
+    esquina.classList.add("entra");
+    poner(dibujo, "saluda");
+    const globo = nuevo("div", "globo"), dice = nuevo("p", ""), x = nuevo("button", "");
+    dice.textContent = frase(location.href.split(/[?#]/)[0].slice(base.length).replace(/index\.html$/, ""));
+    x.type = "button";
+    x.textContent = "×";
+    x.setAttribute("aria-label", "Cerrar el globo");
+    globo.append(dice, x);
+    /* Si están leyendo el globo con el puntero o el teclado encima, espera a que salgan */
+    const reloj = setInterval(() => { if (Date.now() > hasta && !globo.matches(":hover, :focus-within")) callar(); }, 250);
+    const hasta = Date.now() + GLOBO * 1000;
+    callar = () => {
+      clearInterval(reloj);
+      callar = () => {};
+      if (globo.contains(raiz.activeElement)) boton.focus();
+      globo.remove();
+      poner(dibujo, "quieto");
+    };
+    x.addEventListener("click", () => callar());
+    dice.addEventListener("click", () => boton.click());
+    esquina.prepend(globo);
+  }
+  /* Después de todo lo demás; si algo externo se queda cargando, no lo espera para siempre */
+  if (document.readyState === "complete") entrar().catch(() => {});
+  else Promise.race([new Promise(r => addEventListener("load", r, { once: true })), esperar(8)]).then(entrar).catch(() => {});
+
+  /* ---------- Abrir ---------- */
+  let ventana = null, abierto = false;
   boton.addEventListener("click", async () => {
-    if (boton.getAttribute("aria-busy")) return;
+    abierto = true;
+    callar();
+    if (cerrada || boton.getAttribute("aria-busy")) return;
     boton.setAttribute("aria-busy", "true");
     try {
       ventana ||= (await import(casa + "ventana.js")).ventana(raiz, base);

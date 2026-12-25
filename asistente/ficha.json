@@ -11,7 +11,8 @@
   "esHerramienta": false,
   "boton": {
     "etiqueta": "<script src=\"asistente/boton.js\" defer></script>",
-    "nota": "Una sola etiqueta antes de </body> en todas las páginas, con ../ o ../../ según la carpeta. Detalles en asistente/LEEME.md."
+    "nota": "Una sola etiqueta antes de </body> en todas las páginas, con ../ o ../../ según la carpeta. Pone a Guarapo en la esquina. Detalles en asistente/LEEME.md.",
+    "personaje": "Guarapo"
   },
   "actualizado": "2026-12-24"
 }
