@@ -1,0 +1,79 @@
+# El vigilante de oc2techhub.com. Solo lee: no publica, no abre avisos y no usa claves ni Claude.
+# Las pruebas están en datos/vigilante.mjs. El repaso diario mira el resultado y arregla lo que falle.
+name: Vigilante
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 1,7,13,19 * * *" # la página en vivo, cada 6 horas
+    - cron: "41 11 * * 1" # lunes: enlaces externos y velocidad
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  HERRAMIENTAS: /tmp/herramientas/node_modules
+
+jobs:
+  codigo:
+    name: Archivos publicados
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 50
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Preparar el navegador
+        run: |
+          npm install --prefix /tmp/herramientas --ignore-scripts --no-audit --no-fund playwright@1.63.0 axe-core@4.14.1
+          node /tmp/herramientas/node_modules/playwright/cli.js install --with-deps chromium
+      - name: Guardar cómo respondían los selectores antes de este cambio
+        env:
+          ANTES: ${{ github.event.before }}
+        run: |
+          if [ -n "$ANTES" ] && git worktree add /tmp/antes "$ANTES" 2>/dev/null; then
+            (cd /tmp/antes && node datos/probar-motores.mjs guardar /tmp/antes.json) || true
+          fi
+      - name: Revisar
+        run: node datos/vigilante.mjs codigo --antes=/tmp/antes.json
+
+  vivo:
+    name: Página en vivo
+    if: github.event_name != 'schedule' || github.event.schedule == '17 1,7,13,19 * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Revisar
+        run: node datos/vigilante.mjs vivo
+
+  semanal:
+    name: Enlaces externos y velocidad
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '41 11 * * 1' || contains(github.event.head_commit.message, '[vigilante completo]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Preparar el navegador
+        run: |
+          npm install --prefix /tmp/herramientas --ignore-scripts --no-audit --no-fund playwright@1.63.0 lighthouse@13.9.1
+          node /tmp/herramientas/node_modules/playwright/cli.js install --with-deps chromium
+      - name: Revisar
+        run: node datos/vigilante.mjs semanal
