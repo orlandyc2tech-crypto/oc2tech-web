@@ -1,0 +1,28 @@
+# Fallos conocidos
+
+Lo que el revisor de la página busca cada semana. Cada fallo nuevo se añade aquí con su fecha. Si una máquina puede medirlo, se convierte además en una prueba de `datos/vigilante.mjs`, para que no vuelva.
+
+| Fallo | Dónde mirar | Lo prueba el vigilante |
+| --- | --- | --- |
+| La primera opción recomendada no cumple lo que pidió la persona | Los 5 selectores | Sí: `datos/probar-motores.mjs` |
+| Una frase explica lo contrario de lo que muestra el resultado | Los «por qué» de cada resultado y los avisos | No |
+| Un precio de otro año usado como actual | Catálogos y artículos. Ejemplo real: el Alienware a $1,449.99 era una oferta de diciembre de 2025 | No |
+| 2 páginas dan cifras distintas para lo mismo sin explicar por qué | Artículos, herramientas, portada y asistente | No |
+| El título o la descripción del video afirma algo que el artículo desmiente | YouTube contra `articulos/` | No |
+| El asistente contesta con algo que no tiene que ver | `asistente/` | En parte: `asistente/probar.js` |
+| Texto cortado en una imagen, un botón o un menú en celular | 360 y 390 píxeles | Botones y menús, sí. Imágenes, no |
+| El contenido salta mientras carga | Con programas y letras que llegan tarde | Sí: salto máximo de 0.10 |
+| Una página publicada que no está en la portada, en Herramientas o en el sitemap | `index.html`, `herramientas/`, `hub/`, `sitemap.xml` | Sí |
+| Una fecha vencida, o un «este mes» que ya pasó | Pies, títulos, portada y `datos/vigilancia.json` | Pies, títulos con el año y las cifras de la portada, sí. Lo demás, no |
+
+## Encontrados después
+
+| Fecha | Fallo | Dónde estaba | Ahora lo prueba |
+| --- | --- | --- | --- |
+| 24 dic 2026 | El contenido saltaba al cargar, sobre todo con mala señal | actualizar, asistente, carga, estafa, herramientas, internet, laptops, primer-dia y telefonos | Vigilante |
+| 24 dic 2026 | Un enlace a una fuente dejó de existir (Juniper) | internet | Vigilante, los lunes |
+| 24 dic 2026 | Decía «Bien» en un punto que medía 0 Mbps, y no avisaba de que no había conexión | internet | `probar-motores.mjs`, 4,800 casos |
+| 24 dic 2026 | Decía «sale de sus mediciones» sin que hubieran medido nada | internet | `probar-motores.mjs` |
+| 24 dic 2026 | Aceptaba sin avisar más velocidad lejos que al lado del router | internet | No |
+| 24 dic 2026 | El asistente no entendía «q», «yamo» o «seris s», no reconocía una llamada del banco que pide el pin, y contestaba otra cosa sobre pantallas marcadas, laptops usadas y datos borrados | asistente | `asistente/probar.js`, 11 preguntas más |
+

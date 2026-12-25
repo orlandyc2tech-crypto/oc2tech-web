@@ -10,5 +10,8 @@
     { "id": "primer-dia-tecnologia", "ultimo": "2026-12-24", "proximo": "2026-12-26", "cada_dias": 30, "vigilar": ["Enlace del video «¿Estrenaste PC, TV o consola? 7 cosas que revisar hoy» cuando esté publicado (25 de diciembre, 8:00 PM)", "Plazos de devolución de la temporada: caducan el 31 de enero de 2027"] },
     { "id": "telefonos-baratos", "ultimo": "2026-12-24", "proximo": "2027-01-15", "cada_dias": 21, "vigilar": ["Informes del cuarto trimestre de Omdia, IDC y Counterpoint", "Peso de la memoria en el costo de la gama baja (54% en noviembre)"] },
     { "id": "cables-usb-c", "ultimo": "2026-12-24", "proximo": "2027-02-24", "cada_dias": 60, "vigilar": ["Cambios en los logotipos y los nombres de USB-IF", "Que los enlaces sigan abiertos"] }
+  ],
+  "otros": [
+    { "id": "conviene-esperar", "ultimo": "2026-12-24", "proximo": "2027-01-10", "cada_dias": 30, "vigilar": ["CES 2027 termina el 9 de enero: poner al día «¿Conviene esperar?» en televisores/televisores.js, telefonos/telefonos.js, laptops/laptops.js y armador/armador.js con lo que se anunció, su fuente y su fecha"] }
   ]
 }

@@ -99,8 +99,8 @@ function calendario() {
   }
   const m = (leer("index.html").match(/id="h-cifras">[^<]*?\bde ([a-z]+)\s*</) || [])[1];
   if (m && !margen && m !== MESES[MES - 1]) fallo(g, `Portada: las cuatro cifras son de ${m}`);
-  const vig = JSON.parse(leer("datos/vigilancia.json")).articulos, hace3 = new Date(Date.parse(miami) - 3 * 864e5).toISOString().slice(0, 10);
-  for (const a of vig) if (a.proximo < hace3) fallo(g, `El artículo ${a.id} tocaba revisarlo el ${a.proximo}`);
+  const { articulos: vig, otros = [] } = JSON.parse(leer("datos/vigilancia.json")), hace3 = new Date(Date.parse(miami) - 3 * 864e5).toISOString().slice(0, 10);
+  for (const a of [...vig, ...otros]) if (a.proximo < hace3) fallo(g, `${a.id} tocaba revisarlo el ${a.proximo}`);
   for (const f of paginas.filter(x => x.startsWith("articulos/"))) if (!vig.some(a => f === `articulos/${a.id}.html`)) fallo(g, `${f} no está en datos/vigilancia.json`);
 }
 function palabras() {
@@ -109,7 +109,7 @@ function palabras() {
 }
 async function programas() {
   const correr = async (nombre, ...a) => {
-    const r = await new Promise(ok => execFile("node", a, { cwd: RAIZ }, (e, stdout, stderr) => ok({ status: e ? 1 : 0, stdout, stderr })));
+    const r = await new Promise(ok => execFile("node", a, { cwd: RAIZ, env: { ...process.env, NODE_PATH: HERRAMIENTAS } }, (e, stdout, stderr) => ok({ status: e ? 1 : 0, stdout, stderr })));
     console.log(r.stdout.trim());
     if (r.status) fallo(nombre, ((r.stdout + r.stderr).match(/^.*(FALLA|falla|Error|viej|mal ).*$/gmi) || [r.stdout.trim().slice(-400)]).slice(0, 8).join("\n"));
   };
@@ -234,7 +234,7 @@ function externos() {
       const d = sinEntidades(u).replace(/[.,;]+$/, "").replace(/#.*$/, "");
       if (d.includes("{") || /[?&/=]$/.test(d) && /[?=]/.test(d)) continue;           /* direcciones a medio armar en el código */
       let h; try { h = new URL(d).hostname; } catch { continue; }
-      if (!h.includes(".") || /(^|\.)(oc2techhub\.com|schema\.org|w3\.org|sitemaps\.org|example\.(com|org)|gstatic\.com|googleapis\.com)$/.test(h)) continue;
+      if (!h.includes(".") || h.endsWith(".example") || /(^|\.)(oc2techhub\.com|schema\.org|w3\.org|sitemaps\.org|example\.(com|org)|gstatic\.com|googleapis\.com)$/.test(h)) continue;
       if (!m.has(d)) m.set(d, f);
     }
   return m;
