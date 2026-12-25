@@ -11,7 +11,7 @@
 2. En la sección: `data-fondo="grafica"` (procesador, grafica, telefono, televisor o camara) o `data-fondo="pistas"`.
    - `data-hasta=".standfirst + *"`: el fondo termina ahí. Obligatorio en los artículos, para que nunca quede detrás del texto largo.
    - `data-ancla="#video"`: la pieza acompaña a ese elemento y no a la sección entera.
-   - `data-hueco`: en celular la pieza va en un espacio al final de la sección (`estilo.css`, y `HUECO` en `fondo.js`).
+   - `data-hueco`: en celular la pieza va en un espacio al final de la sección (`estilo.css`, y `HUECO` en `fondo.js`). La pieza nunca pasa del alto de ese espacio: una pieza nueva necesita su línea en `VISIBLE` (`fondo.js`) y en `PIEZAS` de la prueba `fondos` (`datos/vigilante.mjs`).
 
 ## Reglas
 

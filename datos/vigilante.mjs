@@ -244,6 +244,72 @@ async function personaje(nav, base) {
   ];
   await Promise.all(casos.map(c => c().catch(e => mal(`la prueba se detuvo: ${e.message.split("\n")[0]}`))));
 }
+/* ---------- Fondos de la portada: en pantallas angostas cada pieza cabe entera en el hueco de su sección ---------- */
+async function fondos(nav, base) {
+  const g = "Fondos", PIEZAS = ["procesador", "grafica", "telefono", "televisor", "camara"];
+  const casos = [430, 480, 600, 700, 719].flatMap(w => ["light", "dark"].map(t => [w, t])), cola = [...casos];
+  const uno = async (w, tema) => {
+    const c = await nav.newContext({ serviceWorkers: "block", viewport: { width: w, height: 900 }, colorScheme: tema }), p = await c.newPage();
+    try {
+      await p.addInitScript(() => {
+        /* Un reloj parejo: si el equipo de GitHub va a tirones, el fondo no se retira en plena prueba */
+        const pedir = window.requestAnimationFrame.bind(window); let real = 0, falso = 0;
+        window.requestAnimationFrame = f => pedir(h => { if (h !== real) { real = h; falso += 16.7; } f(falso); });
+        /* Se apunta dónde cae el dibujo de cada cuadro, sin contar el borde transparente de la imagen */
+        const dibujar = CanvasRenderingContext2D.prototype.drawImage, cajas = new WeakMap();
+        window.__piezas = [];
+        const caja = (im, sx, sy, cw, ch) => {
+          if (!cajas.has(im)) cajas.set(im, {});
+          const k = sx + "," + sy, m = cajas.get(im);
+          if (m[k]) return m[k];
+          const l = document.createElement("canvas"); l.width = cw; l.height = ch;
+          const x = l.getContext("2d", { willReadFrequently: true }); dibujar.call(x, im, sx, sy, cw, ch, 0, 0, cw, ch);
+          const d = x.getImageData(0, 0, cw, ch).data, z = [];
+          /* La silueta: primer y último punto visible de cada fila */
+          for (let j = 0; j < ch; j++) { let a = -1, b = -1; for (let i = 0; i < cw; i++) if (d[(j * cw + i) * 4 + 3] > 8) { if (a < 0) a = i; b = i + 1; } if (a >= 0) z.push([a / cw, j / ch], [b / cw, (j + 1) / ch]); }
+          return m[k] = z;
+        };
+        CanvasRenderingContext2D.prototype.drawImage = function (im, ...a) {
+          const el = this.canvas.closest && this.canvas.closest("[data-hueco]");
+          if (el && a.length === 8 && im.width >= 2400) {
+            const [sx, sy, cw, ch, x, y, w, h] = a, t = this.getTransform(), e = this.canvas.width / this.canvas.clientWidth;
+            const Y = caja(im, sx, sy, cw, ch).map(([u, v]) => (t.b * (x + u * w) + t.d * (y + v * h) + t.f) / e), s = el.getBoundingClientRect(), hueco = parseFloat(getComputedStyle(el).paddingBottom);
+            window.__piezas.push([el.dataset.fondo, Math.max(...Y) - s.bottom, s.bottom - hueco - Math.min(...Y), Math.max(...Y) - Math.min(...Y), hueco]);
+          }
+          return dibujar.call(this, im, ...a);
+        };
+      });
+      await p.goto(base + "index.html", { waitUntil: "load" });
+      await p.addStyleTag({ content: "html { scroll-behavior: auto !important }" });
+      for (const n of PIEZAS) {
+        const vista = async () => p.evaluate(n => window.__piezas.some(x => x[0] === n), n);
+        for (let vuelta = 0; vuelta < 6 && !await vista(); vuelta++) {   /* hasta que la pieza baje */
+          await p.evaluate(async n => {
+            const s = document.querySelector(`[data-hueco][data-fondo="${n}"]`), dos = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+            for (let k = 0; k <= 14; k++) { scrollTo(0, s.getBoundingClientRect().bottom + scrollY - 1140 + k * 80); await dos(); }
+          }, n);
+          if (!await vista()) await p.waitForTimeout(400);
+        }
+      }
+      /* Una vuelta más con las piezas ya bajadas, para verlas en todo su recorrido */
+      const z = await p.evaluate(async PIEZAS => {
+        for (const n of PIEZAS) {
+          const s = document.querySelector(`[data-hueco][data-fondo="${n}"]`), y = s.getBoundingClientRect().bottom + scrollY - 1140;
+          for (let k = 0; k <= 28; k++) { scrollTo(0, y + k * 40); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); }
+        }
+        return window.__piezas;
+      }, PIEZAS);
+      for (const n of PIEZAS) {
+        const m = z.filter(x => x[0] === n), abajo = Math.max(...m.map(x => x[1])), arriba = Math.max(...m.map(x => x[2]));
+        if (!m.length) fallo(g, `${n} no se ve a ${w} px (${tema})`);
+        else if (abajo > .5 || arriba > .5) fallo(g, `${n} no cabe en su hueco de ${m[0][4]} px a ${w} px (${tema}): mide ${Math.round(Math.max(...m.map(x => x[3])))} y se sale ${Math.round(Math.max(abajo, arriba))}`);
+      }
+    } catch (e) { fallo(g, `a ${w} px (${tema}) la prueba se detuvo: ${e.message.split("\n")[0]}`); }
+    finally { await c.close(); }
+  };
+  await Promise.all([1, 2, 3].map(async () => { while (cola.length) await uno(...cola.shift()); }));
+  console.log(`Fondos: ${PIEZAS.length} piezas en ${casos.length} pantallas`);
+}
 async function navegador() {
   const { chromium } = pedir("playwright"), axe = readFileSync(path.join(HERRAMIENTAS, "axe-core/axe.min.js"), "utf8");
   const s = await servidor(), base = `http://127.0.0.1:${s.address().port}/`, nav = await chromium.launch();
@@ -262,6 +328,7 @@ async function navegador() {
   };
   await Promise.all(Array.from({ length: Math.max(3, os.cpus().length) }, obrero));
   if (!opcion("solo") || "asistente".includes(opcion("solo"))) await personaje(nav, base);
+  if (!opcion("solo") || "index.html".includes(opcion("solo"))) await fondos(nav, base);
   await nav.close(); s.close();
   for (const [f, u] of enlaces) {
     const i = u.startsWith(base) ? u.replace(base, SITIO) : u;
