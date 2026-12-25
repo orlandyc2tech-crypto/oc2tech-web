@@ -127,7 +127,7 @@ export function placa(p) {
   vrm(itx ? 24 : 28, itx ? 62 : 92, cx - 52, cy); if (!itx || claro) vrm(itx ? 62 : 86, itx ? 18 : 24, cx, cy + (itx ? 50 : 58));
   /* Cubierta de los puertos */
   add(caja(itx ? 18 : 24, itx ? 120 : 152, 38, claro ? MAT.blanco : MAT.negro, 9, itx ? -72 : -86, 19, 3));
-  add(rotulo(p.n.split(" ")[0] === "ASUS" ? (tuf ? "TUF" : "ROG") : p.n.split(" ")[0].toUpperCase(), 66, 14, itx ? 9 : 10, itx ? -72 : -90, 38.4, { color: claro ? "#20262e" : "#dfe7f2" }, 0, 0, Math.PI / 2));
+  add(rotulo(p.n.split(" ")[0] === "ASUS" ? (tuf ? "TUF" : /\bROG\b/.test(p.n) ? "ROG" : "ASUS") : p.n.split(" ")[0].toUpperCase(), 66, 14, itx ? 9 : 10, itx ? -72 : -90, 38.4, { color: claro ? "#20262e" : "#dfe7f2" }, 0, 0, Math.PI / 2));
   /* Ranuras de memoria */
   for (let i = 0; i < p.slots; i++) { add(caja(6, 140, 8, i % 2 && p.slots > 2 ? MAT.grafito : MAT.plastico, d.ram + i * 9.6, cy - 2, 4, .8)); }
   /* PCIe: la principal lleva refuerzo metálico */
@@ -179,7 +179,8 @@ export function modulo(p) {
 }
 
 /* ---------- Tarjeta gráfica. x: largo desde el soporte; z: hacia el frente; -y: grosor ---------- */
-const GR = { rtx5050: [40, 122], rx7600: [42, 118], b580: [42, 122], rtx5060: [48, 122], rx9060xt: [45, 124], rtx5060ti: [48, 122], rx9070: [51.5, 128], rtx5070: [50, 126], rx9070xt: [61.6, 128], rtx5070ti: [50, 126], rtx5080: [50, 126], rtx5090: [72, 146] };
+const GR = { rtx5050: [40, 122], rx7600: [42, 118], b580: [42, 122], rtx5060: [48, 122], rx9060xt: [45, 124], rtx5060ti: [48, 122], rx9070: [51.5, 128], rtx5070: [50, 126], rx9070xt: [61.6, 128], rtx5070ti: [50, 126], rtx5080: [50, 126], rtx5090: [72, 146],
+  rtx5060msi: [40, 120], rx9060xtgb: [40, 118], rtx5060tigb: [40, 120], rtx5070msi: [49, 121], rx9070xtas: [58, 131], rtx5070tigb: [70, 142] };
 export const grosorGPU = p => (GR[p.id] || [50, 124])[0];
 export function gpu(p) {
   const g = new T.Group(), L = p.mm - 12, [G, H] = GR[p.id] || [50, 124], n = p.fans || 2;

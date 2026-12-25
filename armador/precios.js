@@ -6,12 +6,17 @@
    - b580: TweakTown y TechPowerUp, finales de noviembre de 2026.
    - x870etomahawk: la versión PZ, porque la normal estaba agotada.
    - b860tomahawk: vendedor externo; la mayoría de las tiendas ya no la tiene.
+   r75700x, i514600k e i714700k también están en ACT.precios con fechas anteriores: aquí manda lo visto el 24 de diciembre.
    flare128d5 queda sin precio a propósito: ese día no apareció a la venta. */
 OC2.precios = {
+  r75700x: [200, 200], i514600k: [245, 245], i714700k: [391, 391],
   r55600gt: [194, 229], r58600g: [190, 190], r57600x: [169, 169], r57500x3d: [300, 300], r79850x3d: [454, 454], i514400f: [153, 153], u5225: [160, 160],
   b550mpro: [90, 90], b550tuf: [120, 120], b850mrs: [130, 130], b850aorus: [230, 260], b850tomahawk: [230, 230], x870etomahawk: [300, 337, 1],
   b850istrix: [318, 318], b760mp: [127, 127], b860mtuf: [204, 204], b860tomahawk: [370, 370], z890tuf: [280, 280], z890iedge: [280, 601],
   veng32d5: [645, 645],
+  b760mayw: [100, 100], b760mprors: [140, 140], b760gplus: [160, 160], b550mp6e: [80, 80], b550mitx: [176, 176],
+  rtx5060msi: [500, 500], rx9060xtgb: [760, 760], rtx5060tigb: [830, 830], rtx5070msi: [920, 920], rx9070xtas: [1000, 1000], rtx5070tigb: [1450, 1450],
+  pp13m750: [90, 90], a850gls: [110, 110], century850: [80, 80],
   rx7600: [430, 430], b580: [500, 600, 1],
   sn71001t: [161, 161], evoplus1t: [238, 238], sn71002t: [288, 288], s990pro2t: [405, 405], sn81002t: [343, 343], sn81004t: [681, 681],
   x2sn71002t: [288, 288], x2barra4t: [160, 160], x2iron8t: [429, 429],

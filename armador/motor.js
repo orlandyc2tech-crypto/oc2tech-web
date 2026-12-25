@@ -176,8 +176,6 @@
 
     let cpu = CPU[r.uso][marca][n];
     if (r.tam === "ITX") cpu = { r55600: "r57600x", r55600gt: "r58600g", i514400f: "u5250kp" }[cpu] || cpu;
-    /* En el catálogo no hay placa LGA1700 con Wi-Fi: se pasa a la plataforma siguiente. */
-    if (cpu === "i514400f" && r.wifi === "si") cpu = "u5225";
     L.cpu = cpu;
     let gpu = r.uso === "juegos" ? GPUJ[r.res][n] : r.uso === "stream" ? GPUS[r.res][n] : GPU[r.uso][n];
     if (gpu === "rtx5090" && r.tam === "ITX") gpu = "rtx5080";
