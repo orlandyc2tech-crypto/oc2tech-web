@@ -132,7 +132,7 @@ button.btn-primary, .btn-primary { border: 0; }
 .total span { font: 400 1rem var(--body); color: var(--muted); }
 
 .freno { align-self: start; padding: 22px; border-radius: 14px; background: #00142D; color: #EAF1FB; --muted: #A9BCD6; --silk: #EAF1FB; }
-.freno h3 { font-size: 1.25rem; }
+.freno h3 { font-size: 1.25rem; } .freno h4 { margin: 24px 0 0; padding-top: 18px; border-top: 1px solid #24487F; font: 600 1.05rem var(--display); } .freno h4 + .carril { margin-top: 12px; }
 .freno p { margin: 8px 0 0; color: var(--muted); font-size: .94rem; line-height: 1.5; }
 .carril { position: relative; margin-top: 18px; padding-right: 0; }
 .carril > div { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 5px; font-size: .97rem; } .carril b { font-variant-numeric: tabular-nums; white-space: nowrap; }

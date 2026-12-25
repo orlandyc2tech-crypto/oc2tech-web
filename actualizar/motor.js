@@ -65,9 +65,30 @@
     if (E.gb < 16 && !comp) cpu *= .9;
     if (E.gpu.x8 && E.gpu.v <= 8 && E.cpu.pcie <= 3) gpu *= E.cpu.pcie < 3 ? .8 : .9;
     const fps = Math.pow(Math.pow(cpu, -6) + Math.pow(gpu, -6), -1 / 6);
-    return { cpu, gpu, fps, frena: Math.abs(cpu - gpu) / Math.max(cpu, gpu) < .12 ? "ambos" : cpu < gpu ? "cpu" : "gpu" };
+    return { cpu, gpu, fps };
   }
   const meta = (r, comp) => comp ? +r.hz : { 60: 60, 144: 90, 240: 120 }[r.hz];
+
+  /* Qué frena en cada tipo de juego que marcaron. El panel, el estado de las piezas y los
+     textos salen de aquí: si algo dice por su cuenta qué frena, acaba contradiciendo al resto.
+     frena: "nada" si las dos piezas llegan al objetivo; "ambos" si no llegan y van a la par. */
+  const LLEGA = .95;
+  function frenos(E, r) {
+    if (!USOS[r.uso].pesos.fps) return [];
+    return (r.juego === "ambos" ? [false, true] : [r.juego === "competitivos"]).map(comp => {
+      const L = limites(E, r, comp), m = meta(r, comp), c = L.cpu >= m * LLEGA, g = L.gpu >= m * LLEGA;
+      const frena = c && g ? "nada" : c ? "gpu" : g ? "cpu" : Math.abs(L.cpu - L.gpu) / Math.max(L.cpu, L.gpu) < .12 ? "ambos" : L.cpu < L.gpu ? "cpu" : "gpu";
+      return { ...L, comp, meta: m, frena, justo: frena === "nada" && L.fps < m * LLEGA };
+    });
+  }
+  const FRENA = { cpu: "frena el procesador", gpu: "frena la gráfica", ambos: "frenan por igual el procesador y la gráfica", nada: "nada frena por debajo del objetivo" };
+  /* Una frase con lo que frena. Por ejemplo: "en juegos exigentes frena la gráfica; en competitivos, frena el procesador" */
+  function resumen(l) {
+    if (l.length === 2 && l[0].frena !== l[1].frena) return `en juegos exigentes ${FRENA[l[0].frena]}; en competitivos, ${FRENA[l[1].frena]}`;
+    return `${l.length === 2 ? "en los dos tipos de juego" : "en sus juegos"} ${FRENA[l[0].frena]}`;
+  }
+  const mayus = t => t.replace(/^./, c => c.toUpperCase());
+
   const cumple = (x, m) => x < m ? .9 * x / m : .9 + .1 * Math.min(1, (x / m - 1) / .5);
 
   function vramOk(v, r) {
@@ -221,18 +242,29 @@
     for (let i = 0; i < 3; i++) {
       const o = (i ? opciones(e, r) : lista).find(o => vale(o) && libre(o) && o.costo.medio <= queda);
       if (!o) break;
-      o.antes = e; pasos.push(o); e = o.tras; queda -= o.costo.medio; o.cats.forEach(c => ya.add(c));
+      o.antes = e; o.previos = i > 0; o.rival = rival(o, i ? opciones(e, r) : lista, queda, ya); pasos.push(o); e = o.tras; queda -= o.costo.medio; o.cats.forEach(c => ya.add(c));
     }
     const resto = opciones(e, r).filter(o => vale(o) && libre(o) && (!pasos.length || o.costo.medio <= Math.max(tope, 600) * 1.5));
-    const luego = resto[0] ? { ...resto[0], antes: e } : null;
+    const luego = resto[0] ? { ...resto[0], antes: e, previos: pasos.length > 0, rival: rival(resto[0], resto, Infinity, ya) } : null;
     const mejor = pasos[0] || null;
     return {
       E, nota: Math.round(nota(E, r) * 100), notaTras: Math.round(nota(e, r) * 100), pasos, luego, queda, final: e,
       veredicto: mejor ? "mejora" : luego ? "ahorrar" : "nada",
       alternativas: mejor || luego ? alternativas(lista, mejor || luego) : [],
-      estados: estados(E, r), limite: USOS[r.uso].pesos.fps ? limites(E, r) : null, meta: meta(r, false),
+      estados: estados(E, r), frenos: frenos(E, r),
       gratis: gratis(E, r), avisos: E.lap ? [] : baseVieja(E, r)
     };
+  }
+  /* Si se recomienda el procesador, qué pasa con la gráfica, y al revés. Sirve para explicar
+     por qué no se empieza por la otra. */
+  function rival(o, lista, queda, ya) {
+    const k = o.cats[0] === "cpu" ? "gpu" : o.cats[0] === "gpu" ? "cpu" : "";
+    if (!k || o.doble) return null;
+    if (ya.has(k)) return { ya: 1 };
+    const m = lista.filter(x => x.cats[0] === k && !x.doble && vale(x));
+    if (!m.length) return { nada: 1 };
+    const barata = m.reduce((a, x) => x.costo.medio < a.costo.medio ? x : a);
+    return barata.costo.medio <= queda ? { cabe: 1 } : { desde: barata.costo.medio, con: barata.base ? ", con su placa," : barata.cats.includes("fuente") ? ", con la fuente que pide," : "" };
   }
   function alternativas(lista, o) {
     const m = lista.filter(x => x.cats[0] === o.cats[0] && !!x.base === !!o.base && !!x.doble === !!o.doble && x.clave !== o.clave && vale(x));
@@ -245,18 +277,32 @@
   function estados(E, r) {
     const s = partes(E, r), U = USOS[r.uso], z = {}, di = (c, nivel, t) => { z[c] = { nivel, t }; };
     const sal = E.lap ? "" : A.socket[E.cpu.s].fut;
-    const juega = !!U.pesos.fps, L = juega ? limites(E, r, r.juego === "competitivos") : null, M = juega ? meta(r, r.juego === "competitivos") : 0;
+    const juega = !!U.pesos.fps, F = frenos(E, r);
     const semaforo = (v, a, b) => v >= a ? "bien" : v >= b ? "regular" : "mal";
-    const n = Math.round;
+    const n = Math.round, PEOR = ["bien", "regular", "mal"], OTRA = { cpu: "la gráfica", gpu: "el procesador" };
+    /* Procesador o gráfica en juegos: se queda con el peor nivel de los tipos de juego que marcaron */
+    const enJuegos = k => {
+      const x = F.map(f => {
+        const v = f[k] / f.meta, mia = f.frena === k || f.frena === "ambos", pct = `se queda en ${n(v * 100)} % del objetivo`;
+        let nivel = semaforo(v, LLEGA, .75);
+        if (nivel === "mal" && !mia) nivel = "regular";
+        return { nivel, t: v >= LLEGA ? "alcanza el objetivo" : f.frena === "ambos" ? `${pct} y frena a la par que ${OTRA[k]}` : mia ? `${pct} y es lo que frena` : `${pct}, pero ${OTRA[k]} frena antes` };
+      });
+      const nivel = PEOR[Math.max(...x.map(y => PEOR.indexOf(y.nivel)))];
+      const t = x.length === 1 ? x[0].t : x[0].t === x[1].t ? `en los dos tipos de juego ${x[0].t}` : `en juegos exigentes ${x[0].t}; en competitivos ${x[1].t}`;
+      return { nivel, t: mayus(t) + "." };
+    };
 
     /* Procesador */
     let c = "bien", t = "";
     if (juega) {
-      c = semaforo(L.cpu / M, .95, .75);
-      t = c === "bien" ? "Le alcanza para el objetivo que marcaron." : L.frena === "gpu" ? "Se queda por debajo del objetivo, pero la gráfica frena antes." : "Es la pieza que frena los juegos: la gráfica se queda esperando.";
-      if (c === "mal" && L.frena === "gpu") c = "regular";
+      ({ nivel: c, t } = enJuegos("cpu"));
     }
-    if (U.multi) { const k = semaforo(s.multi, .85, .6); if (!juega || k === "mal") { c = k; t = { bien: "Tiene núcleos suficientes para este trabajo.", regular: "Cumple, aunque los trabajos largos tardan más de lo necesario.", mal: "Se queda corto cuando el programa usa todos los núcleos." }[k]; } }
+    if (U.multi) {
+      const k = semaforo(s.multi, .85, .6);
+      if (!juega) { c = k; t = { bien: "Tiene núcleos suficientes para este trabajo.", regular: "Cumple, aunque los trabajos largos tardan más de lo necesario.", mal: "Se queda corto cuando el programa usa todos los núcleos." }[k]; }
+      else if (k === "mal") { c = k; t += " Para transmitir también se queda corto: le faltan núcleos."; }
+    }
     if (!juega && !U.multi) { c = semaforo(s.agil, .9, .62); t = { bien: "Le sobra para este uso.", regular: "Cumple, sin mucho margen.", mal: "Ya se queda corto incluso en tareas básicas." }[c]; }
     if (!E.cpu.w11) { if (c === "bien") c = "regular"; t += " No está en la lista de procesadores de Windows 11. Con Windows 10, los parches de seguridad ampliados llegan hasta el 12 de octubre de 2027."; }
     if (E.lap) t += " En una laptop va soldado y no se cambia.";
@@ -264,11 +310,9 @@
 
     /* Gráfica */
     if (juega) {
-      let g = semaforo(L.gpu / M, .95, .75);
-      t = g === "bien" ? "Alcanza el objetivo que marcaron." : L.frena === "cpu" ? "No llega al objetivo, pero el procesador frena antes." : `Se queda en ${n(L.gpu / M * 100)} % del objetivo. Es la que frena.`;
-      if (g === "mal" && L.frena === "cpu") g = "regular";
+      let g; ({ nivel: g, t } = enJuegos("gpu"));
       if (E.gpu.v && vramOk(E.gpu.v, r) < .9) { if (g === "bien") g = "regular"; t += ` Sus ${E.gpu.v} GB de VRAM son pocos para juegos nuevos en ${r.res}.`; }
-      if (E.gpu.x8 && E.gpu.v <= 8 && E.cpu.pcie <= 3) t += " Usa 8 carriles y la placa es PCIe 3.0, así que pierde rendimiento cuando se llena su memoria.";
+      if (E.gpu.x8 && E.gpu.v <= 8 && E.cpu.pcie <= 3) t += ` Usa 8 carriles y este equipo trabaja en PCIe ${E.cpu.pcie}.0, así que pierde rendimiento cuando se llena su memoria.`;
       z.gpu = { nivel: g, t };
     } else if (U.acel) {
       const g = semaforo(s.acel, .85, .5);
@@ -368,21 +412,67 @@
     return z;
   }
 
-  /* Frase principal: por qué esta mejora y no otra */
+  /* Cuánto cambian los juegos. En competitivos solo hay porcentaje: los cuadros varían mucho entre títulos */
+  function efecto(a, b) {
+    const x = a.map((f, i) => {
+      const p = Math.round((b[i].fps / f.fps - 1) * 100);
+      return p < 3 ? "" : f.comp ? `los competitivos suben cerca de un ${p} %` : `los exigentes pasan de unos ${Math.round(f.fps)} a ${Math.round(b[i].fps)} fps`;
+    }).filter(Boolean);
+    return x.length ? mayus(x.join(" y ")) + ". " : "";
+  }
+  /* Por qué esta pieza, sea o no la que frena */
+  function razon(o, r, a) {
+    const E = o.antes, T = o.tras, c = o.cats[0], otra = c === "cpu" ? "gpu" : "cpu", V = o.rival || {}, z = [];
+    const mia = a.filter(f => f.frena === c || f.frena === "ambos"), ajena = a.filter(f => f.frena === otra);
+    const ESTA = c === "cpu" ? "el procesador" : "la gráfica", OTRA = c === "cpu" ? "la gráfica" : "el procesador";
+    const va = `${ajena.length < a.length ? "" : "aun así "}${o.previos ? "ahora toca" : "va primero"} ${ESTA}`;
+    if (mia.length && !ajena.length) z.push(`Por eso ${o.previos ? "ahora toca" : "conviene empezar por"} ${ESTA}.`);
+    else if (ajena.length) {
+      const una = c === "cpu" ? "una gráfica" : "un procesador";
+      z.push(V.ya ? `${mayus(OTRA)} ya entra en un paso anterior, así que ahora toca ${ESTA}.`
+        : V.nada ? `${mayus(va)}: no hay ${una} de reemplazo que mejore lo suficiente este equipo.`
+        : V.desde ? `${mayus(va)}: ${una} que mejore lo suficiente${V.con} cuesta desde unos $${(Math.ceil(V.desde / 10) * 10).toLocaleString("en-US")} y no entra en el presupuesto${o.previos ? " que queda" : ""}.`
+        : `${mayus(va)}: por lo que cuesta, mejora más que cambiar ${OTRA}.`);
+    } else z.push(`Cambiar ${ESTA} no es urgente, pero da margen.`);
+    /* Otras ventajas que pesan en la cuenta */
+    if (c === "gpu" && vramOk(T.gpu.v, r) > vramOk(E.gpu.v, r)) z.push(E.gpu.v ? `La memoria de video pasa de ${E.gpu.v} a ${T.gpu.v} GB, que ayuda con los juegos nuevos en ${r.res}.` : `Trae ${T.gpu.v} GB de memoria de video propia.`);
+    if (c === "cpu" && E.gpu.x8 && E.gpu.v <= 8 && E.cpu.pcie <= 3 && T.cpu.pcie > 3) z.push(`El procesador actual deja la gráfica en PCIe ${E.cpu.pcie}.0, y ella usa solo 8 carriles. El nuevo admite PCIe ${T.cpu.pcie}.0${o.base ? "" : ", si la placa también"}.`);
+    if (c === "cpu" && USOS[r.uso].multi && T.cpu.m > E.cpu.m * 1.15) z.push(`Para transmitir, con todos los núcleos rinde ${(T.cpu.m / E.cpu.m).toFixed(1)} veces lo que rinde el actual, según nuestro índice.`);
+    if (c === "cpu" && !E.cpu.w11 && T.cpu.w11) z.push("El equipo queda dentro de la lista de Windows 11.");
+    return z.join(" ");
+  }
+  /* Procesador y gráfica en la misma compra: qué pasaría cambiando solo una */
+  function juntos(o, r) {
+    const E = o.antes, T = o.tras, g = frenos({ ...T, cpu: E.cpu, gb: E.gb, mod: E.mod }, r), c = frenos({ ...T, gpu: E.gpu }, r);
+    if (g.some(f => f.frena === "cpu" || f.frena === "ambos")) return `Si cambian solo la gráfica, ${resumen(g)}. Por eso van juntos.`;
+    if (c.some(f => f.frena === "gpu" || f.frena === "ambos")) return `Si cambian solo el procesador, ${resumen(c)}. Por eso van juntos.`;
+    return "Comprar las dos piezas a la vez mejora más, por lo que cuesta, que cualquiera por separado.";
+  }
+  /* Texto cuando no conviene comprar nada */
+  function porqueNada(D, r) {
+    const N = { cpu: "el procesador", gpu: "la tarjeta gráfica", ram: "la memoria RAM", ssd: "el disco", placa: "la placa madre", fuente: "la fuente" };
+    const flojos = Object.keys(D.estados).filter(c => D.estados[c].nivel === "mal" && N[c]).map(c => N[c]), falta = D.frenos.some(f => f.frena !== "nada");
+    const juegos = falta ? ` ${mayus(resumen(D.frenos))}.` : "";
+    if (flojos.length) return { corto: "Ninguna pieza suelta resuelve lo que le falta", t: [`Lo flojo de este equipo es ${flojos.join(" y ")}, pero no hay una pieza a la venta que lo resuelva sin cambiar el equipo completo.${juegos}`, "Guarden ese dinero para un equipo nuevo."] };
+    return falta ? { corto: "Ninguna pieza lo mejora lo suficiente", t: [`El equipo queda por debajo del objetivo que marcaron.${juegos} Aun así, ninguna pieza compatible lo mejora lo suficiente como para pagarla.`], guarda: 1 }
+      : { corto: "El equipo ya cubre lo que piden", t: ["Su equipo ya cubre lo que piden. Cambiar una pieza costaría dinero y casi no se notaría."], guarda: 1 };
+  }
+
+  /* Frase principal: por qué esta mejora y no otra. La primera frase se usa sola en "El orden completo" */
   function porque(o, r) {
     const E = o.antes, T = o.tras, U = USOS[r.uso], z = [];
     const c = o.cats[0];
-    if (c === "ssd") z.push(E.disco === "hdd" ? "El disco duro es lo que hace esperar a todo lo demás. Con un SSD cambian el arranque, los programas y los tiempos de carga, sin tocar otra pieza." : "La velocidad actual está bien. Aquí se compra espacio, y se puede agregar como segundo disco sin reinstalar nada.");
+    if (c === "ssd") z.push(E.disco === "hdd" ? `El disco duro es lo que más demora el arranque, los programas y las cargas. Un SSD acorta esas esperas sin tocar otra pieza.${U.pesos.fps ? " No sube los cuadros por segundo." : ""}` : "La velocidad actual está bien. Aquí se compra espacio, y se puede agregar como segundo disco sin reinstalar nada.");
     if (c === "ram") z.push(o.suma ? `Con un segundo módulo igual pasan de ${E.gb} a ${T.gb} GB y activan el doble canal. Es la forma más barata de ampliar.` : `De ${E.gb} a ${T.gb} GB. Con la memoria llena, Windows mueve datos al disco, y eso se siente como tirones o ventanas que tardan en responder.`);
     if ((c === "gpu" || c === "cpu") && U.pesos.fps) {
-      const comp = r.juego === "competitivos", a = limites(E, r, comp), b = limites(T, r, comp);
-      z.push(o.doble ? `Hoy ${a.frena === "ambos" ? "el procesador y la gráfica frenan casi por igual" : a.frena === "gpu" ? "frena la gráfica, pero con una nueva el freno pasaría a ser el procesador" : "frena el procesador, pero con uno nuevo el freno pasaría a ser la gráfica"}. Por eso van juntos.` : c === "gpu" ? "La gráfica es la que frena sus juegos. El procesador todavía tiene margen." : "El procesador es el que frena: una gráfica más cara esperaría igual.");
-      z.push(b.frena === "ambos" ? "Después del cambio quedan equilibrados." : `Después del cambio, el límite pasa a ser ${b.frena === "cpu" ? "el procesador" : "la gráfica"}.`);
+      const a = frenos(E, r), b = frenos(T, r);
+      z.push(`${o.previos ? "Con lo anterior ya montado, " + resumen(a) : mayus(resumen(a))}. ${o.doble ? juntos(o, r) : razon(o, r, a)}`);
+      z.push(`${efecto(a, b)}Después del cambio, ${resumen(b)}.`);
     } else if (c === "gpu") z.push(r.uso === "ia" ? `La memoria de video decide qué modelos caben completos. Pasan a ${T.gpu.v} GB.` : `Los programas de este uso aceleran con la gráfica. Pasan a ${T.gpu.v} GB de VRAM.`);
     else if (c === "cpu") z.push(U.multi ? `En trabajos que usan todos los núcleos rinde ${(T.cpu.m / E.cpu.m).toFixed(1)} veces lo que rinde el actual, según nuestro índice.` : "El procesador actual ya frena las tareas básicas, y el equipo queda dentro de la lista de Windows 11.");
     if (o.base) z.push(`Obliga a cambiar también placa${o.cats.includes("ram") ? " y memoria" : ""}, porque el zócalo ${E.cpu.s} no tiene un procesador nuevo que resuelva esto. AMD prometió procesadores para AM5 hasta 2029.`);
     return z;
   }
 
-  window.ACTMOTOR = { analizar, equipo, limites, meta, partes, opciones, revisar, porque, pieza, precioDe, costo, USOS, MOLESTA, RES };
+  window.ACTMOTOR = { analizar, equipo, limites, meta, frenos, resumen, porqueNada, partes, opciones, revisar, porque, pieza, precioDe, costo, USOS, MOLESTA, RES };
 })();

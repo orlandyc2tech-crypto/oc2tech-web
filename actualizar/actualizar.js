@@ -151,17 +151,21 @@
   }
 
   function panelFreno(o) {
-    if (!D.limite) {
+    if (!D.frenos.length) {
       return `<aside class="freno"><h3>Qué tan bien cubre su uso</h3><p class="aguja">${D.nota}${o && D.veredicto === "mejora" ? ` <small>pasa a</small> <em>${Math.round(D.nota + o.gana * 100)}</em>` : ""}<small>de 100</small></p><p>Es un puntaje propio. Compara el equipo con lo que pide «${esc(M.USOS[R.uso].n.toLowerCase())}»: velocidad del disco, memoria, procesador${M.USOS[R.uso].pesos.acel ? ", gráfica" : ""} y soporte de Windows.</p></aside>`;
     }
-    const comp = R.juego === "competitivos", a = M.limites(D.E, R, comp), b = o ? M.limites(o.tras, R, comp) : a, meta = M.meta(R, comp);
-    const cambia = o && (Math.abs(b.fps - a.fps) > 1.5), max = Math.max(a.cpu, a.gpu, cambia ? b.cpu : 0, cambia ? b.gpu : 0, meta) * 1.04, pct = v => (v / max * 100).toFixed(1) + "%", n = v => Math.round(v);
-    const carril = (k, t) => `<div class="carril${a.frena === k || a.frena === "ambos" ? " frena" : ""}"><div><span>${t}</span>${comp ? "" : `<b>${n(a[k])}${cambia && n(b[k]) !== n(a[k]) ? " a " + n(b[k]) : ""} fps</b>`}</div><div class="via">${cambia ? `<i class="tras" style="width:${pct(b[k])}"></i>` : ""}<i class="hoy" style="width:${pct(Math.min(a[k], cambia ? Math.max(a[k], 0) : a[k]))}"></i><u style="left:${pct(meta)}"></u></div></div>`;
-    return `<aside class="freno"><h3>${a.fps >= meta * .95 ? "Nada frena por debajo de su objetivo" : { cpu: "En juegos frena el procesador", gpu: "En juegos frena la gráfica", ambos: "En juegos frenan los dos por igual" }[a.frena]}</h3>
-      ${carril("cpu", "Lo que permite el procesador")}${carril("gpu", "Lo que permite la gráfica")}
-      <p class="meta">Objetivo: ${meta} fps${comp ? "" : ` en ${R.res}`}</p>
-      ${comp ? "<p>En juegos competitivos los números cambian mucho de un título a otro. Las barras solo sirven para comparar.</p>" : `${cambia ? `<p class="aguja">${n(a.fps)} <small>a</small> <em>${n(b.fps)}</em> <small>fps</small></p>` : ""}<p>Promedio aproximado en juegos exigentes con calidad ultra, sin reescalado. No es una promesa para un juego concreto: bajando a calidad alta suben los cuadros de la gráfica.</p>`}
-      ${cambia ? "<p>El tramo azul oscuro es lo que se gana.</p>" : ""}</aside>`;
+    const F = D.frenos, G = o ? M.frenos(o.tras, R) : F, dos = F.length > 1, n = v => Math.round(v);
+    let gana = false;
+    const bloque = (a, b) => {
+      const { comp, meta } = a, cambia = o && Math.abs(b.fps - a.fps) > 1.5, max = Math.max(a.cpu, a.gpu, cambia ? b.cpu : 0, cambia ? b.gpu : 0, meta) * 1.04, pct = v => (v / max * 100).toFixed(1) + "%";
+      if (cambia) gana = true;
+      const carril = (k, t) => `<div class="carril${a.frena === k || a.frena === "ambos" ? " frena" : ""}"><div><span>${t}</span>${comp ? "" : `<b>${n(a[k])}${cambia && n(b[k]) !== n(a[k]) ? " a " + n(b[k]) : ""} fps</b>`}</div><div class="via">${cambia ? `<i class="tras" style="width:${pct(b[k])}"></i>` : ""}<i class="hoy" style="width:${pct(a[k])}"></i><u style="left:${pct(meta)}"></u></div></div>`;
+      return `${dos ? `<h4>${comp ? "Juegos competitivos" : "Juegos exigentes"}</h4>` : ""}${carril("cpu", "Lo que permite el procesador")}${carril("gpu", "Lo que permite la gráfica")}
+      <p class="meta">Objetivo: ${meta} fps${comp ? "" : ` en ${R.res}`}${a.justo ? ". Llega justo" : ""}</p>
+      ${comp ? "<p>En juegos competitivos los números cambian mucho de un título a otro. Las barras solo sirven para comparar.</p>" : `${cambia ? `<p class="aguja">${n(a.fps)} <small>a</small> <em>${n(b.fps)}</em> <small>fps</small></p>` : ""}<p>Promedio aproximado en juegos exigentes con calidad ultra, sin reescalado. No es una promesa para un juego concreto: bajando a calidad alta suben los cuadros de la gráfica.</p>`}`;
+    };
+    const cuerpo = F.map((a, i) => bloque(a, G[i])).join("");
+    return `<aside class="freno"><h3>${M.resumen(F).replace(/^./, c => c.toUpperCase())}</h3>${cuerpo}${gana ? "<p>El tramo azul oscuro es lo que se gana.</p>" : ""}</aside>`;
   }
 
   function pintarResultado() {
@@ -176,13 +180,13 @@
       cab = `<div><h2 id="h-res">Con ${usd(R.presup)}, mejor esperen</h2><p class="por">Ninguna pieza de ese precio les daría un cambio que se note. Lo que más les conviene es ${titulo(L).replace(/^./, c => c.toLowerCase())}, y cuesta ${rango(L.costo)}.</p><p class="por">${esc(M.porque(L, R).join(" "))}</p>${compra(L)}</div>${panelFreno(L)}`;
       cuerpo = `<div class="bloque"><h2>Cuando tengan el dinero, revisen esto</h2><ul class="checa">${M.revisar(L, D.E).map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>`;
     } else {
-      const flojos = Object.entries(D.estados).filter(([, e]) => e.nivel === "mal").map(([c]) => ARTICULO[c]).filter(Boolean);
-      cab = `<div><h2 id="h-res">No compren nada</h2><p class="por">${flojos.length ? `Lo flojo de este equipo es ${flojos.join(" y ")}, pero no hay una pieza a la venta que lo resuelva sin cambiar el equipo completo.` : `Su equipo ya cubre lo que piden. Cambiar una pieza costaría dinero y casi no se notaría.`}</p><p class="por">${flojos.length ? "Guarden ese dinero para un equipo nuevo." : `Guarden los ${usd(R.presup)}. Vuelvan cuando cambien de monitor, de uso o cuando un programa nuevo empiece a ir lento.`}</p></div>${panelFreno(null)}`;
+      const N = M.porqueNada(D, R);
+      cab = `<div><h2 id="h-res">No compren nada</h2>${N.t.map(t => `<p class="por">${esc(t)}</p>`).join("")}${N.guarda ? `<p class="por">Guarden los ${usd(R.presup)}. Vuelvan cuando cambien de monitor, de uso o cuando un programa nuevo empiece a ir lento.</p>` : ""}</div>${panelFreno(null)}`;
     }
     const pasos = [...D.pasos.slice(1).map(p => ({ p })), ...(L && D.veredicto === "mejora" ? [{ p: L, luego: 1 }] : [])];
     if (o && pasos.length) cuerpo += `<div class="bloque"><h2>El orden completo</h2><p>Un cambio a la vez. Prueben el equipo entre uno y otro: quizás no necesiten el siguiente.</p><ol class="ruta"><li><h3>${titulo(o)}</h3><p>${esc(corto(o))}, ${rango(o.costo)}.</p></li>${pasos.map(({ p, luego }) => `<li class="${luego ? "luego" : ""}"><h3>${titulo(p)}${luego ? ", más adelante" : ""}</h3><p>${esc(corto(p))}, ${rango(p.costo)}. ${esc(M.porque(p, R)[0])}${luego ? " No entra en el presupuesto de hoy." : ""}</p><details class="ayuda"><summary>Ver piezas y tiendas</summary>${compra(p)}<ul class="checa">${M.revisar(p, p.antes).map(t => `<li>${esc(t)}</li>`).join("")}</ul></details></li>`).join("")}</ol></div>`;
     if (D.alternativas.length) cuerpo += `<div class="bloque"><h2>Otras opciones para esa pieza</h2><div class="duo">${D.alternativas.map(x => {
-      const f = D.limite && R.juego !== "competitivos" && x.cats[0] !== "ssd" && x.cats[0] !== "ram" ? ` Llegaría a unos ${Math.round(M.limites(x.tras, R).fps)} fps, y la principal a ${Math.round(M.limites((o || L).tras, R).fps)}.` : "";
+      const f = D.frenos.length && R.juego !== "competitivos" && x.cats[0] !== "ssd" && x.cats[0] !== "ram" ? ` Llegaría a unos ${Math.round(M.limites(x.tras, R).fps)} fps, y la principal a ${Math.round(M.limites((o || L).tras, R).fps)}.` : "";
       return `<div class="opc"><span class="rol">${x.rol}</span><h3>${esc(corto(x))}</h3><p>${rango(x.costo).replace(/^./, c => c.toUpperCase())}${x.ids.some(i => M.pieza(i).cat === "fuente") ? ", con fuente" : ""}.${f}</p>${enlaces(M.pieza(x.ids[0]))}</div>`;
     }).join("")}</div></div>`;
     if (D.avisos.length) cuerpo += `<div class="bloque"><h2>Sobre este equipo</h2>${D.avisos.map(t => `<p class="por">${esc(t)}</p>`).join("")}</div>`;
@@ -190,7 +194,7 @@
     cuerpo += `<div class="bloque"><h2>Pieza por pieza</h2><ul class="piezas">${Object.entries(D.estados).map(([c, e]) => `<li class="n-${e.nivel}"><h3><i class="punto"></i>${NOMBRE[c]}<span>${NIVEL[e.nivel]}</span></h3><p>${esc(e.t)}</p></li>`).join("")}</ul></div>
       <div class="acc"><button type="button" class="b2" id="copiar">Copiar el diagnóstico</button><button type="button" class="b2" id="cero">Empezar de cero</button><a class="btn btn-primary" href="../armador/">Armar un PC nuevo</a></div>`;
     $("resultado").innerHTML = `<div class="ac-wrap">${aviso}<div class="vd">${cab}</div>${cuerpo}</div>`;
-    const t = D.veredicto === "mejora" ? [titulo(o), `${corto(o)}, ${rango(o.costo)}`] : D.veredicto === "ahorrar" ? ["Mejor esperen", `Lo que conviene cuesta ${rango(L.costo)}`] : ["No compren nada", Object.values(D.estados).some(e => e.nivel === "mal") ? "Ninguna pieza suelta resuelve lo que le falta" : "El equipo ya cubre lo que piden"];
+    const t = D.veredicto === "mejora" ? [titulo(o), `${corto(o)}, ${rango(o.costo)}`] : D.veredicto === "ahorrar" ? ["Mejor esperen", `Lo que conviene cuesta ${rango(L.costo)}`] : ["No compren nada", M.porqueNada(D, R).corto];
     $("barra").innerHTML = `<span>${esc(t[0])}<small>${esc(t[1])}</small></span><em>Ver</em>`;
   }
 

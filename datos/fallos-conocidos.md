@@ -5,7 +5,7 @@ Lo que el revisor de la página busca cada semana. Cada fallo nuevo se añade aq
 | Fallo | Dónde mirar | Lo prueba el vigilante |
 | --- | --- | --- |
 | La primera opción recomendada no cumple lo que pidió la persona | Los 5 selectores | Sí: `datos/probar-motores.mjs` |
-| Una frase explica lo contrario de lo que muestra el resultado | Los «por qué» de cada resultado y los avisos | No |
+| Una frase explica lo contrario de lo que muestra el resultado | Los «por qué» de cada resultado y los avisos | En parte: «¿Qué actualizo primero?», en `datos/probar-motores.mjs` |
 | Un precio de otro año usado como actual | Catálogos y artículos. Ejemplo real: el Alienware a $1,449.99 era una oferta de diciembre de 2025 | No |
 | 2 páginas dan cifras distintas para lo mismo sin explicar por qué | Artículos, herramientas, portada y asistente | No |
 | El título o la descripción del video afirma algo que el artículo desmiente | YouTube contra `articulos/` | No |
@@ -25,4 +25,4 @@ Lo que el revisor de la página busca cada semana. Cada fallo nuevo se añade aq
 | 24 dic 2026 | Decía «sale de sus mediciones» sin que hubieran medido nada | internet | `probar-motores.mjs` |
 | 24 dic 2026 | Aceptaba sin avisar más velocidad lejos que al lado del router | internet | No |
 | 24 dic 2026 | El asistente no entendía «q», «yamo» o «seris s», no reconocía una llamada del banco que pide el pin, y contestaba otra cosa sobre pantallas marcadas, laptops usadas y datos borrados | asistente | `asistente/probar.js`, 11 preguntas más |
-
+| 24 dic 2026 | El texto culpaba siempre a la pieza recomendada y el panel decía otra cosa. Con juegos «De los dos», el panel y el estado de cada pieza solo miraban los exigentes | actualizar | `probar-motores.mjs`, 73,728 casos |
