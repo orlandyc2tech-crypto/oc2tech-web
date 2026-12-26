@@ -201,6 +201,7 @@
   .article .wrap { max-width: 764px; }
   .article a { color: inherit; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
   .article a.btn { color: var(--btn-fg); text-decoration: none; }
+  .article .meta a { white-space: nowrap; } /* el nombre no se parte: así no cambia de línea cuando llegan las letras */
   .back { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 20px; font-weight: 600; }
   .article h1 { margin: 12px 0 16px; font-family: var(--display); font-weight: 700; font-size: clamp(2rem, 6.4vw, 3.1rem); line-height: 1.08; letter-spacing: -0.015em; text-wrap: balance; }
   .article h1:focus { outline: none; }

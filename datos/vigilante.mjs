@@ -161,7 +161,7 @@ async function mirar(nav, base, axe, f, ancho) {
       };
     });
     if (r.desborde > 0) mal.push(["Desborde", `${r.desborde} píxeles de más`]);
-    if (r.salto > .02) mal.push(["El contenido salta al cargar", `salto de ${r.salto.toFixed(2)} (máximo 0.10). Se movió: ${r.movio}`]);
+    if (r.salto > .1) mal.push(["El contenido salta al cargar", `salto de ${r.salto.toFixed(2)} (máximo 0.10). Se movió: ${r.movio}`]);
     r.cortados.forEach(t => mal.push(["Texto cortado", `«${t}»`]));
     r.chicos.forEach(t => mal.push(["Menú", `«${t}» mide menos de 44 píxeles o se sale`]));
     if (r.cabecera !== 1) mal.push(["Cabecera", `hay ${r.cabecera} cabeceras`]);
