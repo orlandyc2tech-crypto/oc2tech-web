@@ -26,7 +26,7 @@ Una sola etiqueta justo antes de `</body>`. Cambia solo la ruta:
 Hay que hacerlo **en cada publicación**, después de cambiar un texto, un precio o un catálogo y antes de subirlo:
 
 ```
-node asistente/crear-indice.js            # escribe asistente/indice.json y app/lista.json: hay que subir los dos
+node asistente/crear-indice.js            # escribe asistente/indice.json, asistente/indice.js y app/lista.json: hay que subir los tres
 node asistente/crear-indice.js --revisar  # no escribe; termina con error si el índice quedó viejo
 node asistente/probar.js                  # unas 160 preguntas de control; termina con error si alguna falla
 ```
@@ -44,6 +44,8 @@ Necesita Node y Playwright. Encuentra solo las páginas de la raíz, `articulos/
 
 - `boton.js`: cuándo entra, saluda y se esconde. Es lo único que carga cada página.
 - `guarapo.js`: sus estados y sus frases. `guarapo/`: sus imágenes, una por estado. `fijo.webp` es la única que se copia para usar sin internet.
-- `ventana.js`: la ventana. `contestar()` es el único punto que hay que cambiar para otra forma de responder.
+- `ventana.js`: la ventana. `contestar` es el único punto que hay que cambiar para otra forma de responder.
+- `consulta.js`: carga el índice y el motor para la ventana y para la búsqueda de la cabecera.
+- `indice.js`: el mismo `indice.json`, para `estafa/`.
 - `motor.js`: el buscador. `datos.js`: sinónimos, reglas y ejemplos.
 - `index.html`, `pagina.js`, `pagina.css`: la página `asistente/`.

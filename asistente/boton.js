@@ -76,13 +76,16 @@
 
   /* ---------- Entrar ---------- */
   const esperar = s => new Promise(r => setTimeout(r, s * 1000));
+  let puesto = null;
+  const montar = () => puesto ||= new Promise((r, no) => {
+    estilo.addEventListener("load", r); estilo.addEventListener("error", no);
+    raiz.append(estilo, esquina);
+    document.body.append(caja);
+  });
   async function entrar() {
     if (saluda) await esperar(SALE);
     if (document.visibilityState === "hidden") await new Promise(r => document.addEventListener("visibilitychange", r, { once: true }));
-    const puesto = new Promise((r, no) => { estilo.addEventListener("load", r); estilo.addEventListener("error", no); });
-    raiz.append(estilo, esquina);
-    document.body.append(caja);
-    const [{ guarapo, poner, frase }] = await Promise.all([import(casa + "guarapo.js"), puesto]);
+    const [{ guarapo, poner, frase }] = await Promise.all([import(casa + "guarapo.js"), montar()]);
     const dibujo = guarapo("quieto");
     boton.append(dibujo);
     esconder(escribe(document.activeElement));
@@ -118,18 +121,22 @@
 
   /* ---------- Abrir ---------- */
   let ventana = null, abierto = false;
-  boton.addEventListener("click", async () => {
+  async function abrir(pregunta) {
     abierto = true;
     callar();
     if (cerrada || boton.getAttribute("aria-busy")) return;
     boton.setAttribute("aria-busy", "true");
     try {
+      await montar();
       ventana ||= (await import(casa + "ventana.js")).ventana(raiz, base);
-      ventana.abrir();
+      ventana.abrir(pregunta);
     } catch {
       location.href = casa;
     } finally {
       boton.removeAttribute("aria-busy");
     }
-  });
+  }
+  boton.addEventListener("click", () => abrir());
+  /* «Preguntarle a Guarapo», desde la búsqueda de la cabecera. En estafa/ no contesta: la cabecera abre asistente/ */
+  if (!cerrada) addEventListener("oc2-preguntar", e => { e.preventDefault(); abrir(e.detail); });
 })();

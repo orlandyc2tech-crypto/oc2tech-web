@@ -2,6 +2,7 @@
    preparar(indice) devuelve contestar(pregunta), que responde:
      { propia: true } si preguntan quién contesta o solo saludan, o
      { herramienta: { u, h, t, c } | null, trozos: [{ u, h, t, pagina, tipo, fecha, texto }] }
+   contestar.sugerir(texto) sirve mientras se escribe y devuelve { herramientas, articulos, otras }, listas de { u, h, t, pagina, tipo, c }.
    Si las dos partes vienen vacías, el tema no está publicado. Nunca arma frases propias. */
 import { SINONIMOS, VACIAS, REGLAS, COMPRAR, IDENTIDAD, SIN_PUBLICAR } from "./datos.js";
 
@@ -116,7 +117,7 @@ export function preparar(indice) {
   }
   const dar = (i, ps) => { const [p, t, h, x] = indice.trozos[i], pg = indice.paginas[p]; return { u: pg.u, h, t, pagina: pg.t, tipo: pg.k, fecha: pg.f, texto: recortar(x, t, ps) }; };
 
-  return function contestar(pregunta) {
+  function contestar(pregunta) {
     const ps = partir(String(pregunta).slice(0, 400)).map(corregir).flatMap(p => p.split(" ")), frase = ps.join(" ");
     if (IDENTIDAD.test(frase)) return { propia: true, herramienta: null, trozos: [] };
     const r = regla(frase);
@@ -133,5 +134,31 @@ export function preparar(indice) {
     if (r && r.trozo) { const i = indice.trozos.findIndex(t => t[1] === r.trozo); if (i >= 0) ok = [{ i }]; }
     const pg = r && indice.paginas.find(p => p.u === r.u);
     return { herramienta: pg ? { u: pg.u, h: r.h || "", t: pg.t, c: pg.c, tipo: pg.k } : null, trozos: ok.slice(0, 3).map(x => dar(x.i, ps)) };
+  }
+
+  /* Mientras se escribe: la última palabra puede estar a medias, así que se prueba también con las que empiezan igual */
+  const titulos = indice.paginas.map(p => partir(p.t)), todas = new Set([...conocidas, ...titulos.flat()]);
+  contestar.sugerir = texto => {
+    const ps = partir(String(texto).slice(0, 200)), ultima = ps.pop(), antes = ps.map(corregir).flatMap(p => p.split(" ")), notas = new Map();
+    const vacio = { herramientas: [], articulos: [], otras: [] };
+    if (!ultima || (ultima.length < 2 && !antes.length)) return vacio;
+    const usos = p => palabras.get(p) || 0, empiezan = VACIA.has(ultima) ? [] : [...todas].filter(p => p !== ultima && p.startsWith(ultima)).sort((a, b) => usos(b) - usos(a)).slice(0, 5);
+    const conoce = conNumero(ultima) || VACIA.has(ultima) || donde.has(raiz(ultima)) || GRUPO.has(raiz(ultima));
+    const finales = conoce || empiezan.length ? [...(conoce ? [ultima] : []), ...empiezan] : corregir(ultima).split(" ").slice(0, 1);
+    const anotar = (n, s, i) => { const x = notas.get(n); if (!x) notas.set(n, { s, i }); else { if (x.i === undefined) x.i = i; x.s = Math.max(x.s, s); } };
+    /* Nombre de la página: lo que se busca más a menudo */
+    const claves = [...antes, ultima].filter(p => !VACIA.has(p)), base = 100;
+    if (claves.length) titulos.forEach((t, n) => { const de = f => claves.every(c => t.some(p => p.startsWith(f(c)))), h = indice.paginas[n].k === "herramienta" ? 1 : 0; if (de(c => c)) anotar(n, base * 2 + h); else if (de(c => raiz(c).length > 2 ? raiz(c) : c)) anotar(n, base * 1.2 + h); });
+    finales.forEach((f, k) => {
+      const frase = [...antes, f], r = regla(frase.join(" ")), l = buscar(frase), alto = l.length ? l[0].s : 0;
+      if (r) anotar(indice.paginas.findIndex(p => p.u === r.u), base * 1.5 - k);
+      l.filter(x => x.c >= .63 && x.n >= Math.min(2, x.de) && x.s >= alto * .35).forEach(x => anotar(indice.trozos[x.i][0], Math.min(base, x.s) * (conoce && !k ? 1 : .8), x.i));
+    });
+    for (const [n, x] of [...notas].sort((a, b) => b[1].s - a[1].s)) {
+      const p = indice.paginas[n], t = x.i === undefined || x.s > base ? null : indice.trozos[x.i];
+      vacio[p.k === "herramienta" ? "herramientas" : p.k === "articulo" ? "articulos" : "otras"].push({ u: p.u, h: t ? t[2] : "", t: t ? t[1] : p.t, pagina: p.t, tipo: p.k, c: p.c });
+    }
+    return { herramientas: vacio.herramientas.slice(0, 4), articulos: vacio.articulos.slice(0, 5), otras: vacio.otras.slice(0, 2) };
   };
+  return contestar;
 }

@@ -2,20 +2,13 @@
    página asistente/ (panel). Todo el texto se pinta con textContent. */
 import { EJEMPLOS } from "./datos.js";
 import { guarapo, poner } from "./guarapo.js";
+import { consultar, direccion } from "./consulta.js";
 
 const CORREO = "admin@oc2techhub.com", CANAL = "https://www.youtube.com/@oc2tech-z7y";
 
 /* Lo que hay detrás de la ventana. Para cambiar quién contesta (fase 2) basta con
-   cambiar esta función: recibe la pregunta y devuelve lo que describe motor.js. */
-let motor = null;
-async function contestar(pregunta) {
-  motor ||= (async () => {
-    const [{ preparar }, r] = await Promise.all([import("./motor.js"), fetch(new URL("indice.json", import.meta.url), { cache: "no-cache" })]);
-    if (!r.ok) throw new Error("indice " + r.status);
-    return preparar(await r.json());
-  })();
-  try { return (await motor)(pregunta); } catch (e) { motor = null; throw e; }
-}
+   cambiar esta línea: recibe la pregunta y devuelve lo que describe motor.js. */
+const contestar = consultar;
 
 const el = (etiqueta, clase, ...dentro) => { const n = document.createElement(etiqueta); if (clase) n.className = clase; n.append(...dentro); return n; };
 const enlace = (href, texto, clase) => { const a = el("a", clase, texto); a.href = href; return a; };
@@ -25,13 +18,6 @@ const donde = base => location.pathname.slice(new URL(base).pathname.length).rep
 function ejemplos(pagina) {
   for (let p = pagina; p; p = p.replace(/[^/]*\/?$/, "")) if (EJEMPLOS[p]) return EJEMPLOS[p];
   return EJEMPLOS[""];
-}
-
-function direccion(base, t) {
-  const url = base + t.u;
-  if (t.h) return url + "#" + t.h;
-  /* Los artículos no llevan anclas: este formato lleva directo al subtítulo en los navegadores que lo entienden */
-  return t.tipo === "articulo" && t.t !== t.pagina ? url + "#:~:text=" + encodeURIComponent(t.t).replace(/-/g, "%2D") : url;
 }
 
 function fragmento(base, t) {
@@ -142,14 +128,14 @@ export function panel(caja, base, dibujo, alIr = () => {}) {
   caja.append(charla, forma);
   /* Se adelanta la descarga del índice para que la primera respuesta salga enseguida */
   contestar("").catch(() => {});
-  return { campo };
+  return { campo, preguntar };
 }
 
 /* La conversación dentro de una página (asistente/) */
 export function fijo(caja, base) {
   const { dibujo, fila } = cabeza("quieto", el("h2", "", "Pregúntenme"));
   caja.append(fila);
-  panel(caja, base, dibujo);
+  return panel(caja, base, dibujo);
 }
 
 /* La misma conversación en una ventana que se abre encima de la página */
@@ -164,7 +150,7 @@ export function ventana(raiz, base) {
   cerrar.addEventListener("click", () => dialogo.close());
   const { dibujo, fila } = cabeza("escucha", titulo, cerrar);
   dialogo.append(fila);
-  const { campo } = panel(dialogo, base, dibujo, () => dialogo.close());
+  const { campo, preguntar } = panel(dialogo, base, dibujo, () => dialogo.close());
   /* Tocar fuera también cierra */
   dialogo.addEventListener("click", e => { if (e.target === dialogo) dialogo.close(); });
   raiz.append(dialogo);
@@ -179,11 +165,12 @@ export function ventana(raiz, base) {
   if (vista) ["resize", "scroll"].forEach(e => vista.addEventListener(e, ajustar));
 
   return {
-    abrir() {
+    abrir(pregunta) {
       if (!dialogo.open) dialogo.showModal();
       if (vista) ajustar();
       /* En pantallas táctiles no se abre el teclado de golpe: taparía los ejemplos */
       (matchMedia("(pointer: fine)").matches ? campo : titulo).focus();
+      if (pregunta) preguntar(pregunta);
     }
   };
 }

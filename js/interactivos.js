@@ -35,6 +35,14 @@ filtros.forEach((b) => b.addEventListener('click', () => {
   $$('.cards [data-tema]').forEach((c) => { c.hidden = b.dataset.filtro !== 'todos' && c.dataset.tema !== b.dataset.filtro; });
 }));
 
+/* El menú de la cabecera lleva directo a una categoría: #articulos-hardware */
+const categoria = () => {
+  const b = filtros.find((q) => location.hash === `#articulos-${q.dataset.filtro}`);
+  if (b) b.click();
+  return b && document.getElementById('articulos');
+};
+addEventListener('hashchange', () => categoria()?.scrollIntoView());
+
 /* ---------- bloques por artículo ---------- */
 
 const BLOQUES = {
@@ -378,7 +386,7 @@ $$('[data-bloque]').forEach((c) => BLOQUES[c.dataset.bloque]?.(c));
 
 // Los bloques de arriba cambian de altura al activarse: se vuelve a la sección pedida en el enlace
 if (location.hash.length > 1) {
-  const destino = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  const destino = categoria() || document.getElementById(decodeURIComponent(location.hash.slice(1)));
   let tocado = false;
   ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((e) => addEventListener(e, () => { tocado = true; }, { once: true, passive: true }));
   const ir = () => { if (!tocado) destino?.scrollIntoView({ behavior: 'instant' }); };

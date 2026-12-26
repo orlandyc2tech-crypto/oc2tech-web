@@ -16,22 +16,6 @@ button.btn-primary { border: 0; }
 .b2:hover { border-color: var(--focus); }
 .botones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 
-.ar-top { background: var(--hd-bg); color: var(--hd-fg); }
-.ar-top .ar-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; padding-block: 10px; }
-.ar-marca { display: flex; align-items: center; gap: 10px; min-height: 44px; color: inherit; text-decoration: none; font: 700 1.25rem var(--display); }
-.ar-marca img { border-radius: 50%; }
-.ar-top nav { display: flex; gap: 4px; max-width: 100%; }
-.ar-top nav a { flex: none; display: flex; align-items: center; min-height: 44px; padding: 6px 10px; color: var(--hd-muted); text-decoration: none; font-weight: 500; }
-.ar-top nav a:hover { color: var(--hd-fg); }
-.ar-top .ar-sitio { margin-left: auto; }
-@media (max-width: 760px) { .ar-top .ar-sitio { order: -1; gap: 10px; } .ar-marca { order: -2; } }
-@media (max-width: 480px) {
-  .ar-top .ar-wrap { column-gap: 8px; } .ar-marca { gap: 6px; font-size: 1.1rem; } .ar-marca img { width: 28px; height: 28px; }
-  .ar-top nav:not(.ar-sitio) { width: 100%; justify-content: space-between; } .ar-top nav a { padding-inline: 4px; font-size: .92rem; }
-  .ar-top .ar-sitio { gap: 6px; } .ar-top .ar-sitio a { padding-inline: 2px; font-size: .84rem; }
-}
-@media (max-width: 345px) { .ar-marca span { display: none; } }
-
 .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ---------- La cadena y los pasos (siempre sobre fondo oscuro) ---------- */
@@ -39,7 +23,7 @@ button.btn-primary { border: 0; }
 .banda p { margin: 8px 0 0; color: #C3D2E8; }
 .taller { display: grid; gap: 18px 32px; margin-top: 18px; }
 .taller > * { min-width: 0; }
-@media (min-width: 900px) { .taller { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; } .escena { position: sticky; top: 14px; } }
+@media (min-width: 900px) { .taller { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; } .escena { position: sticky; top: calc(var(--cab) + 14px); } }
 .marco3d { position: relative; aspect-ratio: 420 / 220; border-radius: 12px; background: radial-gradient(ellipse at 50% 42%, #12407F 0%, #062551 58%, #021A3A 100%); overflow: hidden; }
 @media (min-width: 900px) { .marco3d { aspect-ratio: 16 / 10; } }
 .marco3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }

@@ -102,7 +102,7 @@
     if (ev.target.id === "usar") { E.w = M.vxa($("#vv").value, $("#aa").value); ajustar(); guardar(); pintarPanel(); pintarTabs(); pintarResultado(); avisar(`Cargador de ${E.w} W.`); $("#panel [name=w]").focus({ preventScroll: true }); }
     if (b) {
       if (b.dataset.ir === "resultado") { $("#resultado").scrollIntoView({ behavior: suave() }); $("#h-res").focus({ preventScroll: true }); }
-      else { ir(b.dataset.ir, true); if (b.closest(".escena, #res") || $("#panel").getBoundingClientRect().top < 0) $("#tabs").scrollIntoView({ behavior: suave(), block: "start" }); }
+      else { ir(b.dataset.ir, true); if (b.closest(".escena, #res") || $("#panel").getBoundingClientRect().top < 56) $("#tabs").scrollIntoView({ behavior: suave(), block: "start" }); }
     }
     if (!a) return;
     if (a.dataset.a === "copiar") copiar(M.texto(E), "Resultado copiado.");

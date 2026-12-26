@@ -21,7 +21,7 @@ Cada equipo borra su copia la próxima vez que abra la página con internet. La 
 
 ## En cada publicación
 
-`node asistente/crear-indice.js` crea también `app/lista.json`. Hay que subir los dos. Si solo cambió algo que no está en el índice, basta `node app/crear-lista.js`.
+`node asistente/crear-indice.js` crea también `app/lista.json`. Hay que subirlos, junto con `asistente/indice.js`. Si solo cambió algo que no está en el índice, basta `node app/crear-lista.js`.
 
 ## Herramienta nueva
 

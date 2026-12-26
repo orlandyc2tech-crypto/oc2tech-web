@@ -468,7 +468,7 @@
     puesta = vista;
     const n = elegidas().length;
     $("#cuenta").textContent = n;
-    document.querySelectorAll(".ar-top nav a").forEach(x => x.getAttribute("href") === "#" + vista ? x.setAttribute("aria-current", "page") : x.removeAttribute("aria-current"));
+    document.querySelectorAll(".cab-propio a").forEach(x => x.getAttribute("href") === "#" + vista ? x.setAttribute("aria-current", "page") : x.removeAttribute("aria-current"));
     situar();
     if (id) { const e = document.getElementById(id); if (e && e !== document.activeElement) e.focus({ preventScroll: true }); }
     guardar();

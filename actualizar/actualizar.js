@@ -236,7 +236,7 @@
     R.paso = paso; pintarPasos(); pintarEditor(); pintarEscena(); guardar();
     if (foco) $("editor").focus({ preventScroll: true });
     const y = $("editor").getBoundingClientRect();
-    if (foco && (y.top > innerHeight * .8 || y.top < 0)) document.querySelector(".ficha").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
+    if (foco && (y.top > innerHeight * .8 || y.top < 56)) document.querySelector(".ficha").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
   }
   const marcar = p => { if (!R.toco.includes(p)) R.toco.push(p); };
 

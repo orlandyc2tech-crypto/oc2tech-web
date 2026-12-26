@@ -17,6 +17,8 @@ import { fileURLToPath } from "node:url";
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SALIDA = join(RAIZ, "asistente/indice.json");
+/* El mismo índice como programa, para la búsqueda en estafa/, que prohíbe las conexiones */
+const COPIA = join(RAIZ, "asistente/indice.js");
 const FUERA = ["404.html", "asistente/", "herramientas/"];
 const TOPE = 300 * 1024, LARGO = 520;
 
@@ -189,6 +191,11 @@ async function crear() {
     await cx.route(u => u.hostname !== "127.0.0.1" || /three-oc2|\.(webp|png)$/.test(u.pathname), r => r.abort());
     const sitemap = await readFile(join(RAIZ, "sitemap.xml"), "utf8"), portada = {};
     for (const x of JSON.parse(await readFile(join(RAIZ, "hub/ficha.json"), "utf8")).paginas) portada[x.url] = { t: x.titulo, c: "" };
+    /* Las herramientas se llaman igual en Herramientas, en el menú y en la búsqueda */
+    const hr = await cx.newPage();
+    await hr.goto(base + "herramientas/", { waitUntil: "load" });
+    const nombres = await hr.evaluate(() => Object.fromEntries([...document.querySelectorAll(".grupo a.card[href^='../']")].map(a => [a.getAttribute("href").slice(3), a.querySelector("h3").textContent.trim()])));
+    await hr.close();
     for (const u of await paginas()) {
       const pg = await cx.newPage(), tipo = tipoDe(u), n = out.paginas.length, vistos = new Set();
       await pg.goto(base + u, { waitUntil: "load" });
@@ -197,7 +204,7 @@ async function crear() {
       const inf = await pg.evaluate(() => ({ h1: (document.querySelector("main h1") || {}).textContent, d: (document.querySelector("meta[name=description]") || {}).content || "", x: document.body.innerText, rev: [window.TVS, window.TEL, window.LAP, window.OC2, window.ACT, window.CD, window.IND, window.PD, window.ED].filter(Boolean).map(z => z.revisado)[0] }));
       const sm = sitemap.match(new RegExp(`oc2techhub\\.com/${u.replace(/[.]/g, "\\.")}</loc><lastmod>([\\d-]+)`));
       const f = (inf.x.match(new RegExp("Actualizado el " + FECHA)) || [])[1] || inf.rev || (tipo === "articulo" && (inf.x.match(new RegExp(FECHA)) || [])[1]) || (ficha && ficha.actualizado && enLetras(ficha.actualizado)) || (sm && enLetras(sm[1])) || enLetras(execFileSync("git", ["log", "-1", "--format=%cs", "--", u || "index.html"], { cwd: RAIZ, encoding: "utf8" }).trim() || new Date().toISOString().slice(0, 10));
-      const nombre = u === "" ? "OC²Tech" : (ficha && ficha.titulo) || (portada[u] && portada[u].t) || (inf.h1 || "").trim();
+      const nombre = u === "" ? "OC²Tech" : nombres[u] || (ficha && ficha.titulo) || (portada[u] && portada[u].t) || (inf.h1 || "").trim();
       out.paginas.push({ u, t: nombre, k: tipo, f, c: (ficha && ficha.corto) || (portada[u] && portada[u].c) || inf.d });
       const poner = l => { for (const [t, a, x, ficha] of l) { const id = t + "|" + x; if (!x || vistos.has(id)) continue; vistos.add(id); out.trozos.push([n, t.replace(/^\d+\.\s+/, ""), a, x, ...(ficha === 1 ? [1] : [])]); } };
       if (tipo === "articulo" || (tipo === "sitio" && u !== "")) poner(unir((await pg.evaluate(leerSecciones, "")).filter(s => s[0] !== "El tema en video")));
@@ -206,7 +213,7 @@ async function crear() {
       else {
         poner([[nombre, "", (ficha && ficha.largo) || (portada[u] && portada[u].l) || inf.d]]);
         poner(await pg.evaluate(leerDudas));
-        const enlaces = await pg.evaluate(() => [...document.querySelectorAll(".ar-top a[href^='#']")].map(a => a.getAttribute("href")));
+        const enlaces = await pg.evaluate(() => [...document.querySelectorAll(".cab-propio a[href^='#']")].map(a => a.getAttribute("href")));
         for (const h of ["#dudas", "#todos"]) if (enlaces.includes(h)) {
           await pg.evaluate(x => { location.hash = x; }, h); await pg.waitForTimeout(150);
           poner((await pg.evaluate(leerDudas)).map(x => [x[0], h.slice(1), x[2]]));
@@ -222,12 +229,13 @@ async function crear() {
 }
 
 const indice = await crear(), texto = JSON.stringify(indice).replace(/\],\[/g, "],\n[").replace(/\},\{/g, "},\n{") + "\n", kb = Buffer.byteLength(texto) / 1024;
+const enPrograma = "/* Lo escribe crear-indice.js: es indice.json. No cambiar aquí */\nexport default " + texto.trimEnd() + ";\n";
 const vacias = indice.paginas.filter((p, i) => p.u && !indice.trozos.some(t => t[0] === i));
 console.log(`${indice.paginas.length} páginas, ${indice.trozos.length} trozos, ${kb.toFixed(0)} KB`);
 if (vacias.length) { console.error("Sin texto: " + vacias.map(p => p.u).join(", ")); process.exitCode = 1; }
 else if (kb * 1024 > TOPE) { console.error("Pasa de 300 KB: no se guardó."); process.exitCode = 1; }
-else if (process.argv.includes("--revisar")) { if (!existsSync(SALIDA) || await readFile(SALIDA, "utf8") !== texto) { console.error("El índice está viejo. Vuelvan a crearlo: node asistente/crear-indice.js"); process.exitCode = 1; } else console.log("El índice está al día."); }
-else await writeFile(SALIDA, texto);
+else if (process.argv.includes("--revisar")) { if (!existsSync(SALIDA) || await readFile(SALIDA, "utf8") !== texto || !existsSync(COPIA) || await readFile(COPIA, "utf8") !== enPrograma) { console.error("El índice está viejo. Vuelvan a crearlo: node asistente/crear-indice.js"); process.exitCode = 1; } else console.log("El índice está al día."); }
+else { await writeFile(SALIDA, texto); await writeFile(COPIA, enPrograma); }
 
 /* La lista de la aplicación lleva la huella de cada archivo, también la de este índice: va siempre detrás */
 const { crearLista } = await import("../app/crear-lista.js");

@@ -7,8 +7,6 @@
   --hd-bg: #4A1238; --hd-fg: #FFF5F3; --hd-muted: #F0C3D2; --carta: #FFFFFF; --aviso: #9A3412;
   --display: "Baloo 2", "Segoe UI", system-ui, sans-serif;
 }
-.mch .ar-top { --accent: #FFB627; }
-.mch .ar-marca { font-family: "Outfit", sans-serif; }
 .mch main h1 { font-size: clamp(2.5rem, 7.4vw, 4.4rem); line-height: .98; letter-spacing: -.02em; }
 .mch h2 { font-weight: 700; font-size: clamp(1.9rem, 5vw, 2.9rem); line-height: 1.05; }
 .mch h2:focus { outline: none; }
@@ -48,8 +46,8 @@
 .bajo .b2 { border: 1.5px solid var(--silk); background: transparent; color: var(--silk); }
 #est-d { min-height: 1.6em; } #est-d a, .con-diseno button { color: inherit; font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
 .raya-corte { display: inline-block; width: 26px; height: 0; margin-right: 8px; border-top: 3px solid #E6007E; vertical-align: middle; }
-@media (min-width: 900px) { .dis { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .dis > .izquierda { position: sticky; top: 16px; } .prueba canvas { max-width: min(100%, 58vh); } }
-@media (max-width: 899px) { .dis > .izquierda { display: contents; } .prueba { position: sticky; top: 8px; z-index: 3; padding: 10px; } .prueba canvas { max-width: min(62vw, 34vh); } .bajo { order: 3; } }
+@media (min-width: 900px) { .dis { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .dis > .izquierda { position: sticky; top: calc(var(--cab) + 16px); } .prueba canvas { max-width: min(100%, 58vh); } }
+@media (max-width: 899px) { .dis > .izquierda { display: contents; } .prueba { position: sticky; top: calc(var(--cab) + 8px); z-index: 3; padding: 10px; } .prueba canvas { max-width: min(62vw, 34vh); } .bajo { order: 3; } }
 
 .cortas { grid-template-columns: repeat(auto-fill, minmax(min(130px, 100%), 1fr)); }
 .l-redonda b { font: 700 1.15rem "Baloo 2"; } .l-cursiva b { font: 400 1.1rem Pacifico; } .l-mano b { font: 400 1.3rem "Caveat Brush"; } .l-clasica b { font: 400 1.15rem "Abril Fatface"; }

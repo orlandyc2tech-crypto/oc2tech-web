@@ -185,7 +185,7 @@
     if (h.startsWith("sala-")) { const v = h.split("-"), r = { d: +v[1] / 10, lado: v[2] === "1", luz: v[3], uso: (v[4] || "").split("_"), precio: v[5], tam: v[6] === "auto" ? "auto" : +v[6], ancho: +v[7], extra: v[8] ? v[8].split("_") : [] }; if (valido(r)) { E.r = r; E.que = r.uso[r.uso.length - 1]; E.modelo = null; guardar(); } }
     vista = h === "todos" || h === "dudas" ? h : "sala"; $("#v-sala").hidden = vista !== "sala"; $("#v-otra").hidden = vista === "sala";
     if (vista === "sala") { guardado(); pintarPanel(); pintarBarra(); pintarRes(); montar(); } else $("#v-otra").innerHTML = vista === "todos" ? vTodos() : vDudas();
-    document.querySelectorAll(".ar-top nav a").forEach(x => x.getAttribute("href") === "#" + vista ? x.setAttribute("aria-current", "page") : x.removeAttribute("aria-current")); window.scrollTo({ top: 0, behavior: "instant" });
+    document.querySelectorAll(".cab-propio a").forEach(x => x.getAttribute("href") === "#" + vista ? x.setAttribute("aria-current", "page") : x.removeAttribute("aria-current")); window.scrollTo({ top: 0, behavior: "instant" });
   }
   const codigo = r => `sala-${Math.round(r.d * 10)}-${+r.lado}-${r.luz}-${r.uso.join("_")}-${r.precio}-${r.tam}-${r.ancho}${r.extra.length ? "-" + r.extra.join("_") : ""}`;
   let reloj;

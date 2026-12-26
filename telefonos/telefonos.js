@@ -200,7 +200,7 @@
   function pintar(foco) {
     const id = foco || (document.activeElement && document.activeElement.id);
     $("#vista").innerHTML = `<p class="pais"><span class="ar-wrap"><b>Modelos y precios de Estados Unidos.</b> Son precios de lista en dólares, sin impuestos, revisados el ${D.revisado}.</span></p>` + VISTAS[vista](); montar();
-    document.querySelectorAll(".ar-top nav a").forEach(x => x.getAttribute("href") === "#" + vista ? x.setAttribute("aria-current", "page") : x.removeAttribute("aria-current"));
+    document.querySelectorAll(".cab-propio a").forEach(x => x.getAttribute("href") === "#" + vista ? x.setAttribute("aria-current", "page") : x.removeAttribute("aria-current"));
     if (id) { const e = document.getElementById(id); if (e && e !== document.activeElement) e.focus({ preventScroll: true }); }
     guardar();
   }
