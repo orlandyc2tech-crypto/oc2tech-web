@@ -82,6 +82,10 @@ trump firmo la ley de los chips | .articulos/rastreo-chips-nvidia.html
 ¿Cómo reconozco un cable USB-C rápido? | .articulos/cables-usb-c.html
 que cable compro para un ssd externo | +articulos/cables-usb-c.html
 por que mi disco de 1 tb marca 931 gb | +articulos/disco-1tb-931gb.html
+¿Por qué mi teléfono frena la carga al 80%? | +articulos/carga-80-por-ciento.html
+¿Conviene el límite del 80%? | +articulos/carga-80-por-ciento.html
+¿Qué es Skydive de ChatGPT? | +articulos/chatgpt-skydive-windows.html
+¿Skydive guarda lo que ve en mi pantalla? | +articulos/chatgpt-skydive-windows.html
 que es un gibibyte | +articulos/disco-1tb-931gb.html
 ¿Ya puedo instalar el controlador NVMe nativo? | +articulos/driver-nvme-windows-11.html
 ¿Van a quitar el scroll infinito de TikTok? | +articulos/tiktok-scroll-infinito.html

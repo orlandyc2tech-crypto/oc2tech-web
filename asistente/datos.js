@@ -66,6 +66,8 @@ const COMPRA = /\b(compr\w*|conviene\w*|recomiend\w*|recomendacion\w*|mejor(es)?
 /* Cada regla: a dónde lleva, si es de compra, y las expresiones que la activan.
    Una regla solo funciona si su página está en el índice. */
 export const REGLAS = [
+  { u: "articulos/carga-80-por-ciento.html", si: /\b(carga\w*|bateria|frena|telefono|celular|limite)\b.*\b80\b|\b80\b.*\b(carga\w*|bateria|limite)\b/, no: /\b(laptop|hz|gb)\b/ },
+  { u: "articulos/chatgpt-skydive-windows.html", si: /\bskydive\b|\bchatgpt\b.*\b(mouse|pantalla|controla\w*|maneja\w*|windows|pc|computadora)\b/ },
   { u: "estafa/", h: "ya", si: /\bya (pague|di|deposite|transferi|envie|mande|puse|compre las tarjetas)|\bme (estafaron|robaron|enganaron|timaron)|\b(di|puse|entregue) (mis|los|el|la) (datos|clave|contrasena|tarjeta|codigo)|\bcai en (una|la) (estafa|trampa)/ },
   { u: "estafa/", si: /\b(estafa|fraude|phishing|timo|engano|sospechos\w*)\b|\b(mensaje|correo|sms|texto|llamada|enlace|link|whatsapp)\b.*\b(raro|rara|extrano|falso|falsa|sospech\w*|confiable|segur\w*|verdad\w*|real)\b|\bme (escribio|llamo|escriben|llaman|escribieron|llamaron|llego)\b.*\b(banco|premio|paquete|codigo|dinero|multa|familiar|hijo|nieto)\b|\b(paquete) (retenido|detenido)|\bpiden? (un|el|mi) codigo\b|\bbanco\b.*\b(llamo|llamaron|escribio|pidio|piden?)\b|\b(pidio|pidieron|piden?)\b.*\b(pin|clave|contrasena)\b|\bpid(en|io|ieron|iendo) (un|el|mi) codigo\b|\btarjetas? de regalo\b/ },
   { u: "carga/", si: /\b(carga|cargan|cargar|cargando|cargador)\b.*\b(lento|lenta|despacio|tarda|demora|no carga|mucho|horas)\b|\b(lento|lenta|despacio|tarda|demora)\b.*\b(carga|cargar|cargando|cargador)\b|\bno (me )?carga\b|\b(que|cual) (cargador|cable)\b/, no: /\b(pagina|web|video|juego|copiar|copia|ssd|datos|externo|hdmi)\b/ },
@@ -133,6 +135,8 @@ export const EJEMPLOS = {
   "articulos/telefonos-baratos.html": ["¿Qué miro si compro un teléfono barato?", "¿Por qué subió Xiaomi sus precios?", "¿Qué celular me conviene?", "¿Y Xiaomi, OnePlus o Honor?"],
   "articulos/driver-nvme-windows-11.html": ["¿Ya puedo instalar el controlador NVMe nativo?", "¿Por qué mi disco de 1 TB marca 931 GB?", "¿Qué trae la KB5135566?", "¿Qué actualizo primero en mi PC?"],
   "articulos/tiktok-scroll-infinito.html": ["¿Van a quitar el scroll infinito de TikTok?", "¿Cuánto es la multa a TikTok?", "¿Qué celular me conviene?", "Me llegó un mensaje raro del banco"],
+  "articulos/chatgpt-skydive-windows.html": ["¿Qué es Skydive de ChatGPT?", "¿Skydive guarda lo que ve en mi pantalla?", "¿Qué trae la KB5135566?", "Me llegó un mensaje raro del banco"],
+  "articulos/carga-80-por-ciento.html": ["¿Por qué mi teléfono frena la carga al 80%?", "¿Conviene el límite del 80%?", "¿Un cargador más potente daña el equipo?", "¿Por qué carga lento mi teléfono?"],
   "articulos/disco-1tb-931gb.html": ["¿Por qué mi disco de 1 TB marca 931 GB?", "¿Qué es un gibibyte?", "¿Ya puedo instalar el controlador NVMe nativo?", "¿Por qué un cable carga rápido y copia lento?"],
   "articulos/windows-11-diciembre.html": ["¿Qué trae la KB5135566?", "¿Ya salió el buscador nuevo en español?", "¿Cómo guardo la clave de Windows?", "¿Qué actualizo primero en mi PC?"]
 };
