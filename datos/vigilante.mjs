@@ -141,7 +141,7 @@ async function mirar(nav, base, axe, f, ancho) {
     p.on("pageerror", e => mal.push(["Errores en la consola", e.message.slice(0, 200)]));
     p.on("console", m => m.type() === "error" && local(m.location().url) && mal.push(["Errores en la consola", m.text().slice(0, 200)]));
     p.on("response", r => r.status() >= 400 && local(r.url()) && mal.push(["Archivos que faltan", `${r.status()} ${r.url().replace(base, "")}`]));
-    await p.addInitScript(() => { window.__salto = 0; new PerformanceObserver(l => l.getEntries().forEach(e => { if (!e.hadRecentInput) window.__salto += e.value; })).observe({ type: "layout-shift", buffered: true }); });
+    await p.addInitScript(() => { window.__salto = 0; window.__movio = []; new PerformanceObserver(l => l.getEntries().forEach(e => { if (e.hadRecentInput) return; window.__salto += e.value; e.sources.forEach(x => window.__movio.push(`${x.node?.className || x.node?.nodeName || "?"} de ${Math.round(x.previousRect.y)} a ${Math.round(x.currentRect.y)}`)); })).observe({ type: "layout-shift", buffered: true }); });
     /* Programas y letras llegan tarde, como en un celular con mala señal: así se ven los saltos */
     await p.route(u => /\.(js|woff2)$/.test(u.pathname), async r => { await espera(/\.js$/.test(new URL(r.request().url()).pathname) ? .15 : .5); await r.continue().catch(() => {}); });
     await p.goto(base + f.replace(/(^|\/)index\.html$/, "$1"), { waitUntil: "load", timeout: 45000, referer: base }); /* como quien ya estaba en el sitio: Guarapo entra sin saludar */
@@ -152,7 +152,7 @@ async function mirar(nav, base, axe, f, ancho) {
       const pulsables = [...document.querySelectorAll("button, header a, nav a, summary, .btn, [role=button]")].filter(seVe);
       const a = document.querySelector("#oc2-asistente"), b = a && a.shadowRoot && a.shadowRoot.querySelector(".guarapo img");
       return {
-        desborde: document.documentElement.scrollWidth - innerWidth, salto: window.__salto,
+        desborde: document.documentElement.scrollWidth - innerWidth, salto: window.__salto, movio: window.__movio.slice(0, 6).join("; "),
         cortados: pulsables.filter(e => { const s = getComputedStyle(e); return (s.overflowX !== "visible" && e.scrollWidth > e.clientWidth + 2 && s.overflowX !== "auto" && s.overflowX !== "scroll") || (s.overflowY === "hidden" && e.scrollHeight > e.clientHeight + 4); }).map(nombre),
         chicos: [...document.querySelectorAll("header a, header button")].filter(e => seVe(e) && (e.getBoundingClientRect().height < 43.5 || e.getBoundingClientRect().right > innerWidth + 1)).map(nombre),
         cabecera: document.querySelectorAll(".cabecera").length, boton: !!(b && b.getBoundingClientRect().height >= 44 && b.checkVisibility()),
@@ -161,7 +161,7 @@ async function mirar(nav, base, axe, f, ancho) {
       };
     });
     if (r.desborde > 0) mal.push(["Desborde", `${r.desborde} píxeles de más`]);
-    if (r.salto > .1) mal.push(["El contenido salta al cargar", `salto de ${r.salto.toFixed(2)} (máximo 0.10)`]);
+    if (r.salto > .02) mal.push(["El contenido salta al cargar", `salto de ${r.salto.toFixed(2)} (máximo 0.10). Se movió: ${r.movio}`]);
     r.cortados.forEach(t => mal.push(["Texto cortado", `«${t}»`]));
     r.chicos.forEach(t => mal.push(["Menú", `«${t}» mide menos de 44 píxeles o se sale`]));
     if (r.cabecera !== 1) mal.push(["Cabecera", `hay ${r.cabecera} cabeceras`]);
