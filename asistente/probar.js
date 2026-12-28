@@ -84,6 +84,8 @@ que cable compro para un ssd externo | +articulos/cables-usb-c.html
 por que mi disco de 1 tb marca 931 gb | +articulos/disco-1tb-931gb.html
 ¿Por qué mi teléfono frena la carga al 80%? | +articulos/carga-80-por-ciento.html
 ¿Conviene el límite del 80%? | +articulos/carga-80-por-ciento.html
+¿Cuántas cámaras tendría el S27 Ultra? | +articulos/galaxy-s27-ultra-o-s26.html
+¿Cuándo sale el Galaxy S27? | +articulos/galaxy-s27-ultra-o-s26.html
 ¿Cuándo se enciende la luz de las gafas de Meta? | +articulos/gafas-meta-luz.html
 ¿Por qué prohibieron las gafas de Meta en Países Bajos? | +articulos/gafas-meta-luz.html
 ¿Qué es Skydive de ChatGPT? | +articulos/chatgpt-skydive-windows.html
