@@ -68,6 +68,8 @@ const COMPRA = /\b(compr\w*|conviene\w*|recomiend\w*|recomendacion\w*|mejor(es)?
 export const REGLAS = [
   { u: "articulos/carga-80-por-ciento.html", si: /\b(carga\w*|bateria|frena|telefono|celular|limite)\b.*\b80\b|\b80\b.*\b(carga\w*|bateria|limite)\b/, no: /\b(laptop|hz|gb)\b/ },
   { u: "articulos/galaxy-s27-ultra-o-s26.html", si: /\bs27\b.*\b(ultra|pro|camara\w*|bateria|esper\w*|fecha|cuando|sale|precio)\b|\b(esper\w*|cuando|conviene)\b.*\bs27\b/ },
+  { u: "articulos/bateria-silicio-carbono.html", si: /\bsilicio\b.*\b(carbono|bateria\w*|hincha\w*|telefono\w*)\b|\bbateria\w*\b.*\bsilicio\b|\boppo\b|\b12 ?000 ?mah\b/ },
+  { u: "articulos/byd-manejo-ciudad-gratis.html", si: /\bbyd\b|\blidar\b|\bseagull\b|\bdolphin mini\b|\btesla\b.*\b(maneja\w*|manejo|conduc\w*|cobra|cuesta)\b/ },
   { u: "articulos/gafas-meta-luz.html", si: /\b(gafas|lentes)\b.*\b(meta|ray ?ban|oakley|camara|luz|graba\w*)\b|\b(ray ?ban|oakley)\b.*\b(meta|luz|graba\w*|prohib\w*)\b/ },
   { u: "articulos/chatgpt-skydive-windows.html", si: /\bskydive\b|\bchatgpt\b.*\b(mouse|pantalla|controla\w*|maneja\w*|windows|pc|computadora)\b/ },
   { u: "estafa/", h: "ya", si: /\bya (pague|di|deposite|transferi|envie|mande|puse|compre las tarjetas)|\bme (estafaron|robaron|enganaron|timaron)|\b(di|puse|entregue) (mis|los|el|la) (datos|clave|contrasena|tarjeta|codigo)|\bcai en (una|la) (estafa|trampa)/ },
@@ -138,6 +140,8 @@ export const EJEMPLOS = {
   "articulos/driver-nvme-windows-11.html": ["¿Ya puedo instalar el controlador NVMe nativo?", "¿Por qué mi disco de 1 TB marca 931 GB?", "¿Qué trae la KB5135566?", "¿Qué actualizo primero en mi PC?"],
   "articulos/tiktok-scroll-infinito.html": ["¿Van a quitar el scroll infinito de TikTok?", "¿Cuánto es la multa a TikTok?", "¿Qué celular me conviene?", "Me llegó un mensaje raro del banco"],
   "articulos/galaxy-s27-ultra-o-s26.html": ["¿Cuántas cámaras tendría el S27 Ultra?", "¿Cuándo sale el Galaxy S27?", "¿Qué celular me conviene?", "¿Por qué mi teléfono frena la carga al 80%?"],
+  "articulos/bateria-silicio-carbono.html": ["¿Qué es una batería de silicio-carbono?", "¿Cuánta batería trae el Oppo A7 Ultra?", "¿Por qué mi teléfono frena la carga al 80%?", "¿Cuándo sale el Galaxy S27?"],
+  "articulos/byd-manejo-ciudad-gratis.html": ["¿BYD maneja solo en la ciudad?", "¿Qué es el LiDAR?", "¿Cuándo se enciende la luz de las gafas de Meta?", "¿Qué es Skydive de ChatGPT?"],
   "articulos/gafas-meta-luz.html": ["¿Cuándo se enciende la luz de las gafas de Meta?", "¿Por qué prohibieron las gafas de Meta en Países Bajos?", "¿Cuánto es la multa a TikTok?", "¿Qué es Skydive de ChatGPT?"],
   "articulos/chatgpt-skydive-windows.html": ["¿Qué es Skydive de ChatGPT?", "¿Skydive guarda lo que ve en mi pantalla?", "¿Qué trae la KB5135566?", "Me llegó un mensaje raro del banco"],
   "articulos/carga-80-por-ciento.html": ["¿Por qué mi teléfono frena la carga al 80%?", "¿Conviene el límite del 80%?", "¿Un cargador más potente daña el equipo?", "¿Por qué carga lento mi teléfono?"],
