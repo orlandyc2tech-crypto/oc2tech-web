@@ -88,6 +88,9 @@ por que mi disco de 1 tb marca 931 gb | +articulos/disco-1tb-931gb.html
 ¿Cuánta batería trae el Oppo A7 Ultra? | +articulos/bateria-silicio-carbono.html
 ¿BYD maneja solo en la ciudad? | +articulos/byd-manejo-ciudad-gratis.html
 ¿Qué es el LiDAR? | +articulos/byd-manejo-ciudad-gratis.html
+¿Por qué un código QR roto sigue funcionando? | +articulos/codigo-qr-roto.html
+¿Cómo reconozco un QR falso? | +articulos/codigo-qr-roto.html
+¿Qué es la MTT S180? | +articulos/mtt-s180-96-gb.html
 ¿Compro ahora o espero al CES? | +articulos/comprar-ahora-o-ces-2027.html
 ¿A qué hora presenta Intel en el CES? | +articulos/comprar-ahora-o-ces-2027.html
 ¿Cuántas cámaras tendría el S27 Ultra? | +articulos/galaxy-s27-ultra-o-s26.html

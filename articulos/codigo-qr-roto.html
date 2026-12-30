@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>¿Por qué un código QR roto funciona? | OC²Tech</title>
+<meta name="description" content="Un QR puede perder un pedazo y seguir abriendo su enlace. Cómo calcula lo que falta, qué daño no soporta y cómo reconocer uno falso.">
+<link rel="preload" href="../letras/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../letras/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../estilo.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A un código QR le falta un pedazo y sigue abriendo: no adivina, calcula">
+<meta property="og:description" content="Un QR puede perder un pedazo y seguir abriendo su enlace. Cómo calcula lo que falta, qué daño no soporta y cómo reconocer uno falso.">
+<meta property="og:image" content="https://oc2techhub.com/img/articulos/codigo-qr-roto.webp">
+<link rel="canonical" href="https://oc2techhub.com/articulos/codigo-qr-roto.html">
+<meta property="og:url" content="https://oc2techhub.com/articulos/codigo-qr-roto.html">
+<meta property="og:site_name" content="OC²Tech">
+<meta property="og:locale" content="es_US">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-29">
+<meta property="article:modified_time" content="2026-12-29">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "A un código QR le falta un pedazo y sigue abriendo: no adivina, calcula",
+ "description": "Un QR puede perder un pedazo y seguir abriendo su enlace. Cómo calcula lo que falta, qué daño no soporta y cómo reconocer uno falso.",
+ "image": [
+  "https://oc2techhub.com/img/articulos/codigo-qr-roto.webp"
+ ],
+ "datePublished": "2026-12-29",
+ "dateModified": "2026-12-29",
+ "inLanguage": "es",
+ "mainEntityOfPage": "https://oc2techhub.com/articulos/codigo-qr-roto.html",
+ "author": {
+  "@type": "Person",
+  "@id": "https://oc2techhub.com/sobre.html#orlandy",
+  "name": "Orlandy Concepción",
+  "url": "https://oc2techhub.com/sobre.html",
+  "image": "https://oc2techhub.com/img/perfil.webp",
+  "sameAs": [
+   "https://www.youtube.com/@oc2tech-z7y",
+   "https://www.instagram.com/oc2tech/",
+   "https://www.tiktok.com/@oc2tech",
+   "https://www.facebook.com/profile.php?id=61575388315237"
+  ]
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://oc2techhub.com/#organizacion",
+  "name": "OC²Tech",
+  "url": "https://oc2techhub.com/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://oc2techhub.com/img/perfil.webp",
+   "width": 480,
+   "height": 480
+  },
+  "sameAs": [
+   "https://www.youtube.com/@oc2tech-z7y",
+   "https://www.instagram.com/oc2tech/",
+   "https://www.tiktok.com/@oc2tech",
+   "https://www.facebook.com/profile.php?id=61575388315237"
+  ],
+  "email": "admin@oc2techhub.com"
+ }
+}
+</script>
+<link rel="icon" href="../img/perfil.webp">
+</head>
+<body>
+
+<!-- cabecera: la escribe cabecera/poner.js, no cambiar aquí -->
+<header class="cabecera">
+  <div class="cab-fila">
+    <button class="cab-boton" id="cab-abrir" type="button" aria-haspopup="dialog" aria-label="Abrir el menú"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="cab-logo" href="../index.html"><img src="../img/perfil.webp" width="36" height="36" alt=""><span>OC²Tech</span></a>
+    <nav class="cab-nav" aria-label="Principal"><a href="../index.html#articulos">Artículos</a><a href="../herramientas/">Herramientas</a><a href="../index.html#por-dentro">Por dentro</a><a href="../hub/">OC2 Tech Hub</a><a href="https://www.youtube.com/@oc2tech-z7y" target="_blank" rel="noopener noreferrer">YouTube</a><a href="../sobre.html">Sobre</a></nav>
+    <form class="cab-buscar" role="search"><input id="cab-pregunta" type="search" placeholder="Buscar en OC²Tech" aria-label="Buscar en OC²Tech" maxlength="200" autocomplete="off" enterkeyhint="search"></form>
+    <button class="cab-boton" id="cab-lupa" type="button" aria-haspopup="dialog" aria-label="Buscar en OC²Tech"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+  </div>
+</header>
+<script src="../cabecera/cabecera.js" defer></script>
+<!-- /cabecera -->
+
+<main class="article" data-fondo="telefono" data-hasta=".standfirst + *">
+  <div class="wrap">
+    <a class="back" href="../index.html#articulos">Volver a los artículos</a>
+    <p class="meta">Software, 29 de diciembre de 2026. Por <a href="../sobre.html">Orlandy Concepción</a></p>
+    <h1>A un código QR le falta un pedazo y sigue abriendo: no adivina, calcula</h1>
+    <p class="standfirst">Casi dos tercios de un código QR pueden ser respaldo. Aguanta manchas y roturas, pero no una esquina tapada ni una calcomanía falsa.</p>
+    <button type="button" class="video" data-yt="BUu-ZUm-JIM" data-titulo="A un código QR le falta un pedazo y sigue abriendo: no adivina, calcula"><img class="hero" src="../img/articulos/codigo-qr-roto.webp" srcset="../img/articulos/codigo-qr-roto-640.webp 640w, ../img/articulos/codigo-qr-roto.webp 1280w" sizes="(min-width: 764px) 720px, calc(100vw - 44px)" width="1280" height="720" alt="Miniatura del video: una mano arranca un pedazo de un código QR y el teléfono lo lee, con el texto Le falta un pedazo"><span>Ver el video aquí</span></button>
+    <p>Al código QR del video le falta casi el 18% y todavía abre el canal de OC²Tech. El teléfono no adivina lo que falta. Lo calcula con datos de respaldo que el código lleva repartidos por toda su superficie.</p>
+    <h2>Nació para una fábrica</h2>
+    <p>Denso Wave, entonces una división de la japonesa Denso, lo presentó en 1994. Lo desarrolló un equipo de dos personas dirigido por Masahiro Hara, cuenta <a href="https://www.qrcode.com/en/history/">la propia empresa</a>. En una planta las etiquetas se ensucian, y por eso Denso recomienda allí los niveles de respaldo más altos.</p>
+    <p>Los tres cuadros grandes de las esquinas no guardan su enlace. Sirven para que el lector encuentre el código y sepa cómo está girado. Su patrón de negro y blanco, 1:1:3:1:1, se eligió por ser el menos común en los impresos.</p>
+    <h2>Cómo recupera lo que falta</h2>
+    <p>Piensen en una línea recta. Con dos puntos se dibuja entera. Si guardan cinco puntos de la misma línea y se borran tres, los dos que quedan bastan. El QR hace algo parecido con curvas más complejas. El método se llama Reed-Solomon.</p>
+    <p>Tiene un costo. Para reparar un bloque dañado sin saber de antemano cuál es, hacen falta dos de respaldo, explica <a href="https://www.qrcode.com/en/about/error_correction.html">Denso Wave</a>. Así queda un código mediano, de 33 por 33 cuadritos, con 100 bloques en total:</p>
+    <div class="tabla"><table>
+      <thead><tr><th>Nivel</th><th>Datos</th><th>Respaldo</th><th>Puede reparar</th></tr></thead>
+      <tbody>
+        <tr><td>L (7%)</td><td>80</td><td>20</td><td>10</td></tr>
+        <tr><td>M (15%)</td><td>64</td><td>36</td><td>18</td></tr>
+        <tr><td>Q (25%)</td><td>48</td><td>52</td><td>26</td></tr>
+        <tr><td>H (30%)</td><td>36</td><td>64</td><td>32</td></tr>
+      </tbody>
+    </table></div>
+    <p>Cálculo de OC²Tech con la <a href="https://www.thonky.com/qr-code-tutorial/error-correction-table">tabla de la versión 4</a>. Los porcentajes entre paréntesis son los nominales de cada nivel; cada bloque son 8 cuadritos. El código del video usa el nivel H.</p>
+    <p>Más respaldo deja menos sitio para los datos. Con el mismo enlace, el código sale más apretado y cuesta más leerlo de lejos.</p>
+    <h2>El 30% no es la superficie</h2>
+    <p>No significa que se pueda tapar un tercio de cualquier QR. La cifra cuenta bloques, no centímetros, y solo vale para el nivel H. Importa cuánto se pierde y dónde: un código puede quedar ilegible con bastante menos cubierto, aclara <a href="https://www.maketecheasier.com/how-qr-codes-survive-damage/">Make Tech Easier</a>.</p>
+    <p>Las esquinas son el punto débil. En un código de 33 por 33, uno de esos cuadros ocupa 49 de los 1,089 cuadritos: el 4.5%. En la prueba del video, quitar uno solo bastó para que dejara de abrir. El respaldo no ayuda si el teléfono no encuentra el código.</p>
+    <p>Los logotipos en el centro funcionan por lo mismo. No hay un hueco reservado: tapan datos y el respaldo los repone. Si hacen uno para su negocio, usen el nivel H, un logotipo pequeño y prueben la copia impresa con varios teléfonos.</p>
+    <h2>Protege del daño, no de una trampa</h2>
+    <p>Un QR falso se lee igual de bien que uno legítimo. La Comisión Federal de Comercio de Estados Unidos <a href="https://www.consumer.ftc.gov/consumer-alerts/2026/09/see-qr-code-parked-somewhere-dont-scan-ityet">avisó el 3 de septiembre de 2026</a> sobre los códigos en estacionamientos. Los estafadores pegan el suyo encima del verdadero en los parquímetros y llevan a una página que roba dinero o datos, resume <a href="https://www.wsmv.com/2026/09/08/look-twice-before-you-scan-scammers-are-replacing-qr-codes-parking-lots-feds-warn-heres-what-know/">WSMV</a>.</p>
+    <dl class="rows">
+      <div class="row"><dt>Antes de escanear</dt><dd>Pasen el dedo por el borde. Si es una calcomanía pegada sobre otra, no lo usen.</dd></div>
+      <div class="row"><dt>Antes de abrir</dt><dd>Lean la dirección que muestra el teléfono. Busquen letras cambiadas o un nombre que no corresponde.</dd></div>
+      <div class="row"><dt>Para pagar</dt><dd>Escriban ustedes la dirección o abran la aplicación oficial del estacionamiento.</dd></div>
+      <div class="row"><dt>Si ya pusieron sus datos</dt><dd>Cambien esa contraseña en todos los sitios donde la usen y revisen los movimientos de la tarjeta.</dd></div>
+    </dl>
+
+    <h2>El tema en video</h2>
+    <p>El canal lo explica con animaciones en 3D en poco más de dos minutos.</p>
+    <a class="btn btn-primary" href="https://www.youtube.com/watch?v=BUu-ZUm-JIM" target="_blank" rel="noopener noreferrer">Ver el video en YouTube</a>
+
+    <aside class="con-herr" aria-label="Herramienta relacionada">
+      <p><b>¿Esto es una estafa?</b> Peguen el enlace o el mensaje y vean qué señales tiene.</p>
+      <a class="btn btn-primary" href="../estafa/">Abrir la herramienta</a>
+    </aside>
+
+    <section class="seguir" aria-labelledby="h-seguir">
+      <h2 id="h-seguir">Sigan leyendo</h2>
+      <div class="cards">
+        <a class="card" href="disco-1tb-931gb.html">
+          <img src="../img/articulos/disco-1tb-931gb-640.webp" width="640" height="360" loading="lazy" alt="">
+          <p class="meta">Hardware, 24 de diciembre de 2026</p>
+          <h3>Un disco de 1 TB marca 931 GB en Windows y no le falta ni un byte</h3>
+          <p>El fabricante cuenta de 1,000 en 1,000 y Windows, de 1,024 en 1,024. Cuánto debe marcar cada tamaño y cuándo sí hay que revisar.</p>
+          <p class="more">Leer el artículo</p>
+        </a>
+        <a class="card" href="cables-usb-c.html">
+          <img src="../img/articulos/cables-usb-c-640.webp" width="640" height="360" loading="lazy" alt="">
+          <p class="meta">Hardware, 24 de diciembre de 2026</p>
+          <h3>Dos cables USB-C idénticos por fuera: uno copia en 20 segundos y el otro tarda 28 minutos</h3>
+          <p>El conector solo define la forma. Qué cambia por dentro y cómo reconocer un cable rápido antes de comprarlo.</p>
+          <p class="more">Leer el artículo</p>
+        </a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>© 2026 OC²Tech</p>
+    <nav aria-label="Pie de página"><a href="../sobre.html">Sobre OC²Tech</a><a href="mailto:admin@oc2techhub.com">Contacto</a><a href="../privacidad.html">Privacidad</a><a href="../correcciones.html">Correcciones</a><a href="../hub/">OC2 Tech Hub</a></nav>
+  </div>
+</footer>
+
+<script type="module" src="../js/interactivos.js"></script>
+<script src="../js/fondo.js" defer></script>
+<script src="../asistente/boton.js" defer></script>
+</body>
+</html>
