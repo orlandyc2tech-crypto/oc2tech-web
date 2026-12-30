@@ -20,7 +20,7 @@
 <meta property="og:image:height" content="720">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="article:published_time" content="2026-12-24">
-<meta property="article:modified_time" content="2026-12-24">
+<meta property="article:modified_time" content="2026-12-29">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -31,7 +31,7 @@
   "https://oc2techhub.com/img/articulos/windows-11-diciembre.webp"
  ],
  "datePublished": "2026-12-24",
- "dateModified": "2026-12-24",
+ "dateModified": "2026-12-29",
  "inLanguage": "es",
  "mainEntityOfPage": "https://oc2techhub.com/articulos/windows-11-diciembre.html",
  "author": {
@@ -88,7 +88,7 @@
 <main class="article" data-fondo="procesador" data-hasta=".standfirst + *">
   <div class="wrap">
     <a class="back" href="../index.html#articulos">Volver a los artículos</a>
-    <p class="meta">Software, 24 de diciembre de 2026. Por <a href="../sobre.html">Orlandy Concepción</a></p>
+    <p class="meta">Software, 24 de diciembre de 2026. Por <a href="../sobre.html">Orlandy Concepción</a>. Actualizado el 29 de diciembre de 2026</p>
     <h1>Windows 11 cierra el año con un buscador nuevo, y es posible que todavía no lo vean</h1>
     <p class="standfirst">La actualización KB5135566 salió el 8 de diciembre. Corrige cientos de fallos de seguridad y reparte sus novedades por etapas.</p>
     <button type="button" class="video" data-yt="4gju7TJlsYs" data-titulo="Windows 11 cierra el año con un buscador nuevo, y es posible que todavía no lo vean"><img class="hero" src="../img/articulos/windows-11-diciembre.webp" srcset="../img/articulos/windows-11-diciembre-640.webp 640w, ../img/articulos/windows-11-diciembre.webp 1280w" sizes="(min-width: 764px) 720px, calc(100vw - 44px)" width="1280" height="720" alt="Miniatura del video: los nuevos cambios de Windows 11 y el modo Xbox"><span>Ver el video aquí</span></button>
@@ -110,8 +110,18 @@
     </figure>
     <p>Hay más ajustes menores. Windows Hello sube el brillo de la pantalla si falta luz para reconocer la cara. Este equipo usa la búsqueda indexada. Los subtítulos en directo dejan elegir la fuente de audio.</p>
     <h2>Los errores reportados</h2>
-    <p>Algunos usuarios no logran instalarla y reciben los códigos 0x800f0989, 0x80070306 o 0x800f0993. También hay conflictos con Autodesk Desktop Connector, según el seguimiento de <a href="https://windowsforum.com/news/windows-11-december-2026-patch-tuesday-kb5135566-and-kb5135564-updates-by-version.455948/">Windows Forum</a>.</p>
+    <p>Microsoft ya reconoce varios en la <a href="https://support.microsoft.com/en-us/servicing/os/windows-11/2026/12/kb5135566-windows-11-24h2-25h2-26h2-security-update">página de la actualización</a>, revisada el 18 de diciembre:</p>
+    <dl class="rows">
+      <div class="row"><dt>Llamadas por Bluetooth</dt><dd>Corregido. Phone Link y otras aplicaciones no podían hacer ni recibir llamadas. Lo arregla la KB5143899 del 11 de diciembre, o la KB5143901 si tienen la 26H1. Son opcionales: salen al pulsar «Buscar actualizaciones» en Windows Update, indica <a href="https://pureinfotech.com/kb5143899-windows-11-december-2026-oob-update/">Pureinfotech</a>.</dd></div>
+      <div class="row"><dt>Error 0x800f081f</dt><dd>Sin arreglo definitivo. La instalación falla, a veces al 99%. Algunos equipos se reparan solos con Windows Update. Si no, vayan a Configuración, Sistema, Recuperación y elijan «Reinstalar ahora».</dd></div>
+      <div class="row"><dt>Autodesk Desktop Connector</dt><dd>En investigación. Algunos archivos sincronizados quedan ilegibles.</dd></div>
+      <div class="row"><dt>Administrador de tareas</dt><dd>Puede mostrar mal la velocidad del procesador. El rendimiento no cambia.</dd></div>
+    </dl>
+    <p>Otros usuarios reportan los códigos 0x800f0989, 0x80070306 o 0x800f0993, según el seguimiento de <a href="https://windowsforum.com/news/windows-11-december-2026-patch-tuesday-kb5135566-and-kb5135564-updates-by-version.455948/">Windows Forum</a>.</p>
     <p>Otro caso es menos claro. La actualización corrige un bucle de arranque causado por controladores antiguos de grabación de discos, pero circulan reportes contradictorios sobre uno de esos archivos, PxHlpa64.sys. Si conservan un programa de grabación de hace años, desinstálenlo antes de actualizar.</p>
+    <h2>Un fallo de red que sigue sin parche</h2>
+    <p>Microsoft avisó alrededor del 23 de diciembre de un fallo en SMB 3.1.1, el sistema con el que Windows comparte archivos en red. Es el CVE-2026-126983 y afecta a Windows 11 desde la 23H2 hasta la 26H2. Alguien capaz de interceptar esa conexión podría leer, cambiar o borrar archivos compartidos, explica <a href="https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html">The Hacker News</a>.</p>
+    <p>Microsoft prepara el parche, sin fecha, y no tiene constancia de ataques. Mientras llega, eviten abrir carpetas compartidas desde una red Wi-Fi pública. En una empresa, el administrador puede exigir el cifrado de SMB.</p>
     <h2>Qué versión les toca</h2>
     <div class="tabla"><table>
       <thead><tr><th>Versión</th><th>Actualización</th><th>Compilación</th></tr></thead>
@@ -131,9 +141,9 @@
     <p>Guarden una copia de sus archivos y dejen que Windows Update haga el trabajo. Si aparece uno de los códigos de error, reiniciar y volver a intentarlo es el primer paso, antes de buscar soluciones más drásticas. No habrá versión preliminar a finales de diciembre; las novedades opcionales regresan en enero.</p>
     <h2>Qué se sabe y qué falta</h2>
     <dl class="rows">
-      <div class="row"><dt>Confirmado</dt><dd>Las compilaciones, los parches de seguridad y la lista de cambios.</dd></div>
-      <div class="row"><dt>Reportes de usuarios</dt><dd>Los códigos de error y el conflicto con Autodesk Desktop Connector. No indican cuántos equipos están afectados.</dd></div>
-      <div class="row"><dt>Por resolver</dt><dd>La fecha en que el buscador nuevo llegará en español a la versión estable.</dd></div>
+      <div class="row"><dt>Confirmado</dt><dd>Las compilaciones, los parches de seguridad, la lista de cambios y los errores que reconoce Microsoft.</dd></div>
+      <div class="row"><dt>Reportes de usuarios</dt><dd>Los códigos 0x800f0989, 0x80070306 y 0x800f0993. No indican cuántos equipos están afectados.</dd></div>
+      <div class="row"><dt>Por resolver</dt><dd>El parche del fallo de SMB y la fecha en que el buscador nuevo llegará en español a la versión estable.</dd></div>
     </dl>
 
     <h2>El tema en video</h2>
