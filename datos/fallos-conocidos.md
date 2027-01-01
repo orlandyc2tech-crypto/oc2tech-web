@@ -30,3 +30,4 @@ Lo que el revisor de la página busca cada semana. Cada fallo nuevo se añade aq
 | 31 dic 2026 | No veía señales en un peaje falso, en «paypa1» o «amaz0n» ni en «deposita 200 y retiras 2000» | estafa | `probar-motores.mjs`, 13 mensajes |
 | 31 dic 2026 | Contestaba la batería de la MacBook Air a quien preguntaba por el iPhone Air, y la luz de la sala a quien preguntaba cuánta luz gasta una tele; no entendía «cuánto dura la batería», una fuente para una gráfica, un peaje ni un carro que maneja solo | asistente | `asistente/probar.js`, 8 preguntas más |
 | 31 dic 2026 | Escribía «ia local» y «3d, cad y render» en minúsculas | armador | No |
+| 31 dic 2026 | Con pantalla de 600 píxeles, la frase de arriba pasaba de una línea a dos al llegar las letras y empujaba todo; solo a veces | carga | Vigilante |

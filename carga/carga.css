@@ -21,6 +21,8 @@ button.btn-primary { border: 0; }
 /* ---------- La cadena y los pasos (siempre sobre fondo oscuro) ---------- */
 .banda { padding-block: 26px 34px; background: linear-gradient(180deg, #00142D, #052A5C); color: var(--hd-fg); --focus: #EAF1FB; }
 .banda p { margin: 8px 0 0; color: #C3D2E8; }
+/* A 600 px la frase cabía en una línea o en dos según la letra: con este ancho siempre son dos y nada se mueve al cargar */
+@media (min-width: 560px) and (max-width: 680px) { .banda p { max-width: 31em; } }
 .taller { display: grid; gap: 18px 32px; margin-top: 18px; }
 .taller > * { min-width: 0; }
 @media (min-width: 900px) { .taller { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; } .escena { position: sticky; top: calc(var(--cab) + 14px); } }
