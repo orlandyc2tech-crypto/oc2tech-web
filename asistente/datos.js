@@ -67,6 +67,7 @@ const COMPRA = /\b(compr\w*|conviene\w*|recomiend\w*|recomendacion\w*|mejor(es)?
    Una regla solo funciona si su página está en el índice. */
 export const REGLAS = [
   { u: "articulos/carga-80-por-ciento.html", si: /\b(carga\w*|bateria|frena|telefono|celular|limite)\b.*\b80\b|\b80\b.*\b(carga\w*|bateria|limite)\b/, no: /\b(laptop|hz|gb)\b/ },
+  { u: "articulos/herramientas-cuando-no-comprar.html", si: /\b(nueve|9) herramientas\b|\bcuando no (comprar|gastar)\b|\bquien (hizo|creo|programo) (la|esta) (pagina|web)\b/ },
   { u: "articulos/codigo-qr-roto.html", si: /\bqr\b/, no: /\b(pague|robaron|estafaron)\b/ },
   { u: "articulos/mtt-s180-96-gb.html", si: /\bmoore threads\b|\bmtt\b|\bs180\b|\bgrafica\w* chinas?\b/ },
   { u: "articulos/comprar-ahora-o-ces-2027.html", si: /\bces\b|\b(core )?ultra series 4\b|\blga ?1954\b|\bz990\b|\brtx spark\b/ },
@@ -142,6 +143,7 @@ export const EJEMPLOS = {
   "articulos/telefonos-baratos.html": ["¿Qué miro si compro un teléfono barato?", "¿Por qué subió Xiaomi sus precios?", "¿Qué celular me conviene?", "¿Y Xiaomi, OnePlus o Honor?"],
   "articulos/driver-nvme-windows-11.html": ["¿Ya puedo instalar el controlador NVMe nativo?", "¿Por qué mi disco de 1 TB marca 931 GB?", "¿Qué trae la KB5135566?", "¿Qué actualizo primero en mi PC?"],
   "articulos/tiktok-scroll-infinito.html": ["¿Van a quitar el scroll infinito de TikTok?", "¿Cuánto es la multa a TikTok?", "¿Qué celular me conviene?", "Me llegó un mensaje raro del banco"],
+  "articulos/herramientas-cuando-no-comprar.html": ["¿Cuáles son las nueve herramientas?", "¿Quién hizo esta página?", "¿Qué actualizo primero en mi PC?", "Me llegó un mensaje raro del banco"],
   "articulos/codigo-qr-roto.html": ["¿Por qué un código QR roto sigue funcionando?", "¿Cómo reconozco un QR falso?", "¿Cómo leo un enlace?", "¿Por qué mi disco de 1 TB muestra 931 GB?"],
   "articulos/mtt-s180-96-gb.html": ["¿Qué es la MTT S180?", "¿Qué tan rápida es la gráfica china de Moore Threads?", "¿Compro ahora o espero al CES?", "¿Qué actualizo primero en mi PC?"],
   "articulos/comprar-ahora-o-ces-2027.html": ["¿Compro ahora o espero al CES?", "¿A qué hora presenta Intel en el CES?", "¿Cuánto cuesta la RAM?", "¿Cuándo sale el Galaxy S27?"],

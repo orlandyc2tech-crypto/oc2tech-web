@@ -88,6 +88,8 @@ por que mi disco de 1 tb marca 931 gb | +articulos/disco-1tb-931gb.html
 ¿Cuánta batería trae el Oppo A7 Ultra? | +articulos/bateria-silicio-carbono.html
 ¿BYD maneja solo en la ciudad? | +articulos/byd-manejo-ciudad-gratis.html
 ¿Qué es el LiDAR? | +articulos/byd-manejo-ciudad-gratis.html
+¿Cuáles son las nueve herramientas? | +articulos/herramientas-cuando-no-comprar.html
+¿Quién hizo esta página? | +articulos/herramientas-cuando-no-comprar.html
 ¿Por qué un código QR roto sigue funcionando? | +articulos/codigo-qr-roto.html
 ¿Cómo reconozco un QR falso? | +articulos/codigo-qr-roto.html
 ¿Qué es la MTT S180? | +articulos/mtt-s180-96-gb.html
