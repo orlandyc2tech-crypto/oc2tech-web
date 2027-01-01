@@ -222,7 +222,7 @@
     if (juega) L.monitor = { "1080p": "m1080", "1440p": n === 2 ? "m1440oled" : "m1440", "4K": n === 2 ? "m4koled" : "m4k" }[r.res];
 
     /* Explicación */
-    const b = abrir(L), nom = USOS.find(u => u.id === r.uso).n.toLowerCase();
+    const b = abrir(L), nom = USOS.find(u => u.id === r.uso).n.replace(/^[A-Z](?=[a-záéíóú])/, x => x.toLowerCase()); /* «IA» y «CAD» quedan en mayúsculas */
     por("cpu", {
       juegos: b.cpu.x3d ? "En juegos la caché pesa más que la cantidad de núcleos, y los X3D llevan 96 MB o más." : `Alcanza para acompañar a esta gráfica en ${r.res}. En juegos, el dinero adicional rinde más en la tarjeta que en el procesador.`,
       stream: "La codificación del directo la hace la tarjeta gráfica (NVENC). El procesador queda libre para el juego y los programas de escena.",
