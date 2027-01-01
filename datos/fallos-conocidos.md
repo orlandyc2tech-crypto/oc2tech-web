@@ -26,3 +26,7 @@ Lo que el revisor de la página busca cada semana. Cada fallo nuevo se añade aq
 | 24 dic 2026 | Aceptaba sin avisar más velocidad lejos que al lado del router | internet | No |
 | 24 dic 2026 | El asistente no entendía «q», «yamo» o «seris s», no reconocía una llamada del banco que pide el pin, y contestaba otra cosa sobre pantallas marcadas, laptops usadas y datos borrados | asistente | `asistente/probar.js`, 11 preguntas más |
 | 24 dic 2026 | El texto culpaba siempre a la pieza recomendada y el panel decía otra cosa. Con juegos «De los dos», el panel y el estado de cada pieza solo miraban los exigentes | actualizar | `probar-motores.mjs`, 73,728 casos |
+| 31 dic 2026 | Si el botón no recibe el foco, como puede pasar en iPhone, el resultado se escondía nada más aparecer | estafa | Vigilante |
+| 31 dic 2026 | No veía señales en un peaje falso, en «paypa1» o «amaz0n» ni en «deposita 200 y retiras 2000» | estafa | `probar-motores.mjs`, 13 mensajes |
+| 31 dic 2026 | Contestaba la batería de la MacBook Air a quien preguntaba por el iPhone Air, y la luz de la sala a quien preguntaba cuánta luz gasta una tele; no entendía «cuánto dura la batería», una fuente para una gráfica, un peaje ni un carro que maneja solo | asistente | `asistente/probar.js`, 8 preguntas más |
+| 31 dic 2026 | Escribía «ia local» y «3d, cad y render» en minúsculas | armador | No |

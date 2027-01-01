@@ -10,7 +10,7 @@ const sinAcentos = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f
 /* Nombres que se escriben de varias maneras pasan a una sola */
 const JUNTAR = [
   [/\busb[\s-]?c\b|\btipo c\b/g, "usbc"], [/\b(wi[\s-]?ff?i|wi[\s-]?fy|guifi|waifi)\b/g, "wifi"], [/\be[\s-]?sim\b/g, "esim"], [/\bplay\s?station\s?(\d)\b|\bplay\s?(\d)\b|\bps\s(\d)\b/g, (m, a, b, c) => "ps" + (a || b || c)],
-  [/\bq\b|\bqe\b|\bke\b/g, "que"], [/\bpal\b/g, "para el"], [/\bkiero\b/g, "quiero"], [/\by(am(?:o|an|aron|ada|adas)|eg(?:o|a|an))\b/g, "ll$1"], [/\bseri(?:es|e|s)\s([xs])\b/g, "series$1"], [/\be[\s-]marker\b/g, "emarker"], [/\bs\.\s?(\d{4})\b/g, "s$1"], [/\bs\s(2\d)\b/g, "s$1"],
+  [/\bq\b|\bqe\b|\bke\b/g, "que"], [/\bpal\b/g, "para el"], [/\bkiero\b/g, "quiero"], [/\bmuxo\b/g, "mucho"], [/\bbale\b/g, "vale"], [/\b(dura|aguanta|rinde) (la |su )?bateria\b/g, "bateria"], [/\by(am(?:o|an|aron|ada|adas)|eg(?:o|a|an))\b/g, "ll$1"], [/\bseri(?:es|e|s)\s([xs])\b/g, "series$1"], [/\be[\s-]marker\b/g, "emarker"], [/\bs\.\s?(\d{4})\b/g, "s$1"], [/\bs\s(2\d)\b/g, "s$1"],
   [/\b(rtx|gtx|rx|arc|iphone|galaxy|pixel|windows|ryzen|win|moto|switch|macbook|hdmi|ddr)(\d)/g, "$1 $2"], [/\bwin (1[01])\b/g, "windows $1"], [/\b(nueva|proxima) xbox\b|\bxbox (nueva|proxima)\b/g, "project helix"], [/\bburn[\s-]in\b/g, "quemado"],
   [/(\d)\s?(ghz|hz|gb|tb|mbps|gbps|w|pulgadas|dolares)\b/g, "$1 $2"], [/(\d{4})(ti|xt|x3d|x)\b/g, "$1 $2"], [/(\d),(\d{3})\b/g, "$1$2"], [/\bnits?\b/g, "nits"], [/\bgama (baja|media|alta)\b/g, "gama$1"], [/\bvale la pena\b/g, "conviene"], [/\bpc[\s-]gamer\b/g, "pc gamer"]
 ];
@@ -84,6 +84,7 @@ export function preparar(indice) {
       const r = raiz(p), fijo = conNumero(p) && !blando(i);
       /* "iphone 17" y "s26 ultra" se buscan juntos: un 16 suelto no es un iPhone 16 */
       if (fijo && ps[i - 1] && !VACIA.has(ps[i - 1]) && !conNumero(ps[i - 1]) && !VARIANTE.test(ps[i - 1]) && !(GRUPO.get(raiz(ps[i - 1])) || []).includes(PRECIO)) juntas.push(`${ps[i - 1]} ${p}`);
+      if (p === "air" && ps[i - 1] === "iphone") juntas.push("iphone air"); /* un MacBook Air no lo contesta */
       if (fijo && VARIANTE.test(ps[i + 1] || "")) juntas.push(`${p} ${ps[i + 1]}`);
       if (VACIA.has(p) || visto.has(r) || (p.length < 2 && !fijo)) return;
       visto.add(r); quiere.push({ r, alt: GRUPO.get(r) || [r], fijo });

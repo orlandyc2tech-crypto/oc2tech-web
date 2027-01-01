@@ -160,6 +160,14 @@ quién es Guarapo | =
 hola guarapo | =
 cómo se llama el perrito | =
 guarapo, qué tele compro para la sala | +televisores/
+cuanto dura la bateria del s26 ultra | .telefonos/
+que bateria trae el iphone air | -
+se puede poner una 5090 con una fuente de 750 | +armador/
+me llego un sms de un peaje sin pagar | +estafa/
+un carro electrico chino maneja solo | +articulos/byd-manejo-ciudad-gratis.html
+cuanto consume de luz una tele de 75 | -
+mi cargador se calienta muxo es normal | +carga/
+me llego un sms de correos q pague el envio de un paquete | +estafa/
 mejor receta de arroz con pollo | -`;
 
 const contestar = preparar(JSON.parse(await readFile(new URL("./indice.json", import.meta.url), "utf8")));
