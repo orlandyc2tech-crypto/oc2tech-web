@@ -236,7 +236,7 @@ async function personaje(nav, base) {
       await pregunta("receta de arroz con pollo", "nada");
       if (!/Ese tema todavía no está en la página/.test(await d.innerText())) mal("ya no dice que el tema no está en la página");
     },
-    async () => { /* estafa/: sin conexiones, es un enlace; se esconde mientras escriben y se sube con la barra */
+    async () => { /* estafa/: sin conexiones, es un enlace; el resultado no se esconde solo; se esconde mientras escriben y se sube con la barra */
       const p = await abrir("estafa/", {}, { referer: base });
       await guarapo(p).waitFor();
       if (await guarapo(p).getAttribute("href") !== base + "asistente/") mal("en estafa/ no lleva al asistente");
@@ -247,6 +247,10 @@ async function personaje(nav, base) {
       const tapa = async () => { const a = await guarapo(p).boundingBox(), b = await p.locator("#fijo").boundingBox(); return !!b && a.y + a.height > b.y + 1 && a.x < b.x + b.width && b.y < 740; };
       for (let i = 0; i < 15 && await tapa(); i++) await p.waitForTimeout(200);
       if (await tapa()) mal("tapa la barra de abajo en estafa/");
+      /* Como en iPhone: el botón no recibe el foco, así que el cuadro lo suelta cuando el resultado ya está puesto */
+      await p.fill("#texto", "Mi número nuevo es este, mamá. Necesito que me transfieras 300 dólares hoy");
+      await p.locator("#f [type=submit]").evaluate(b => b.click());
+      if (await p.locator("#res").isHidden()) mal("en estafa/ el resultado se esconde al enviar");
     },
     async () => { /* quien pide menos movimiento lo ve quieto */
       const p = await abrir("internet/", { reducedMotion: "reduce" });

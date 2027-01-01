@@ -25,6 +25,8 @@
   }
   $("#f").addEventListener("change", ev => {
     const t = ev.target;
+    /* El mensaje ya se atiende al escribir. En iPhone su "change" llega al enviar, cuando el foco pasa al resultado, y lo escondía */
+    if (t.id === "texto") return;
     if (t.name === "tipo") { E.tipo = t.value; pintarMarcas(); }
     else if (t.value === "nada" && t.type === "checkbox") { E.nada = t.checked; if (t.checked) E.marcadas.clear(); pintarMarcas(); }
     else if (t.type === "checkbox") { t.checked ? E.marcadas.add(t.value) : E.marcadas.delete(t.value); if (t.checked && E.nada) { E.nada = false; $("#m-nada").checked = false; } }

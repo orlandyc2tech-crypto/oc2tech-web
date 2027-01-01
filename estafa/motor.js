@@ -51,6 +51,8 @@ window.EM = (function () {
 
   /* ¿El enlace usa el nombre de una empresa sin ser su página? */
   const trozos = s => s.split(/[.\-_]/).filter(Boolean);
+  /* paypa1 y amaz0n: un número en el lugar de una letra */
+  const disfraz = x => /\d/.test(x) && /[a-z]/.test(x) ? x.replace(/0/g, "o").replace(/1/g, "l").replace(/3/g, "e").replace(/5/g, "s") : "";
   function imita(e, quien) {
     if (e.avisos.includes("arroba") && /[\/]?[\w-]+\.[a-z]{2,}[^/]*@/i.test(e.texto)) return { fuerte: true, n: "" };
     if (e.ip || e.avisos.includes("corto")) return null;
@@ -59,6 +61,7 @@ window.EM = (function () {
     }
     const base = e.dominio.split(".")[0], ganchos = trozos(e.host).some(x => D.gancho.includes(x));
     for (const m of D.marcas) {
+      if (trozos(e.host).some(x => m.p.some(p => p.length > 4 && p === disfraz(x)))) return { fuerte: true, n: m.n };
       const suelto = trozos(e.host).some(x => m.p.includes(x.replace(/\d+$/, "")));
       const completo = m.d.some(d => (e.delante + base).includes(d) || e.delante.includes(d.replace(/\./g, "-")));
       if (completo || (suelto && base !== m.p[0] && ganchos)) return { fuerte: true, n: m.n };
@@ -101,7 +104,7 @@ window.EM = (function () {
     { id: "responderclave", avisa: 1, re: /\b(?:respond(?:a|e|er)|envi(?:a|e|enos|enoslo|ar|ame|eme)|mand(?:a|e|enos|ame|eme)|escrib(?:a|e)nos|indique(?:nos)?|diga(?:me|nos)|reply|send|tell)\b.{0,60}\b(?:contrasena|clave|cvv|cvc|numero de (?:su |tu |la )?tarjeta|(?:foto|datos) de (?:su |tu |la )?tarjeta|seguro social|password|ssn|social security|card number)\b/g, si: f => !/\btarjeta de (?:regalo|embarque|presentacion|cumpleanos)\b|\b(?:instrucciones|enlace|link|correo) para\b/.test(f) },
     { id: "datos", avisa: 1, re: /\b(?:confirm\w+|ingres\w+|verifi\w+|valid\w+|actualic\w+|actualiza|introdu\w+|complet\w+|proporcion\w+|verify|update|enter)\b.{0,50}\b(?:contrasena|clave|cvv|numero de (?:su |tu |la )?tarjeta|datos (?:de (?:su |tu |la )?(?:tarjeta|cuenta)|bancarios|personales|de pago)|seguro social|identidad|password|ssn|social security|card (?:number|details)|(?:bank|payment|billing|account) (?:information|details|info)|identity)\b|\b(?:solicit\w+|recib\w+|cobr\w+)\b.{0,30}\bcon (?:su|tu) tarjeta\b/g },
     { id: "secreto", re: /\bno (?:se )?(?:(?:lo|la|le|les|se lo) )?(?:digas?|cuentes?|digan|cuenten|coment\w+|mencion\w+)(?: \w+){0,3} (?:a |con )?(?:nadie|papa|mama|tu \w+|su \w+|mi \w+|familia|banco)\b|\bno hable(?:s)? con nadie\b|\b(?:guard\w+|mant\w+).{0,20}\bsecreto\b|\b(?:queda|quede) entre (?:nosotros|tu y yo)\b|\b(?:don't|do not) tell (?:anyone|anybody|your|mom|dad)\b|\bkeep (?:this|it) (?:a )?(?:secret|between us|quiet)\b/g },
-    { id: "ganancia", re: /\b(?:gana\w*|rendimientos?|retornos?|rentabilidad|beneficios|profits?|returns?|income)\b.{0,40}\b(?:garantizad\w+|asegurad\w+|guaranteed|diari[ao]s?)\b|\bguaranteed (?:profits?|returns?|income)\b|\b(?:sin (?:ningun )?riesgo|cero riesgo|risk[- ]free|no risk)\b|\b(?:duplic|triplic|multiplic)\w+ (?:su|tu|el|your) (?:dinero|inversion|capital)\b|\bdouble your (?:money|investment)\b/g, si: f => !/\b(?:prueba|cancel\w*|devoluci\w+|trial|cancel)\b/.test(f) },
+    { id: "ganancia", re: /\b(?:deposit(?:a|e|as|en)|inviert(?:e|a|as|es|an)|invest)\b.{0,15}\d.{0,45}\b(?:retir(?:a|e|as|es|en|aras?)|recib(?:e|a|es|as|an|iras?)|gan(?:a|e|as|es|en|aras?)|obten(?:ga|gan|dras?)|withdraw|receive|get)\b.{0,20}\d|\b(?:gana\w*|rendimientos?|retornos?|rentabilidad|beneficios|profits?|returns?|income)\b.{0,40}\b(?:garantizad\w+|asegurad\w+|guaranteed|diari[ao]s?)\b|\bguaranteed (?:profits?|returns?|income)\b|\b(?:sin (?:ningun )?riesgo|cero riesgo|risk[- ]free|no risk)\b|\b(?:duplic|triplic|multiplic)\w+ (?:su|tu|el|your) (?:dinero|inversion|capital)\b|\bdouble your (?:money|investment)\b/g, si: f => !/\b(?:prueba|cancel\w*|devoluci\w+|trial|cancel)\b/.test(f) },
     { id: "ventana", avisa: 1, re: /\b(?:computadora|ordenador|equipo|pc|laptop|dispositivo|telefono|computer|device|windows)\b.{0,60}\b(?:infectad[oa]|virus|hackead[oa]|comprometid[oa]|bloquead[oa]|infected|hacked|compromised|locked)\b/g, si: (f, n) => /\b(?:llam(?:e|a|ar|en)|call|marque|comuniquese)\b/.test(n) && /\d[\d\s().-]{6,}\d/.test(n) },
     { id: "cheque", re: /\b(?:devuelv\w+|devolver\w*|regres(?:a|e|ame|eme)|reembols(?:a|e|ame|eme)|send back|return|refund)\b.{0,40}\b(?:diferencia|sobrante|exceso|resto|difference|extra|rest)\b/g, si: (f, n) => /\b(?:de mas|cheque|por error|equivoc\w+|check|overpa\w+|too much|deposit\w+)\b/.test(n) },
     { id: "antesver", re: /\b(?:deposito|reserva|senal|adelanto|anticipo|primer mes|apartar\w*|deposit|first month)\b/g, si: (f, n) => /\b(?:alquil\w+|arriend\w+|rent\w*|apartamento|departamento|piso|casa|habitacion|apartment|house|room)\b/.test(n) && /\b(?:antes de (?:ver|visitar|mostrar\w*|ensenar\w*)|(?:fuera del|en otro) pais|en el extranjero|no (?:se )?puedo? (?:mostrar\w*|ensenar\w*|visitar)|(?:llaves?|keys?).{0,30}(?:correo|mensajeria|paqueteria|mail|courier)|(?:despues|luego|y entonces).{0,30}\b(?:cita|visita|verl[ao]|mostramos|ensenamos)\b|out of (?:the )?(?:country|town)|before (?:viewing|seeing|you see))\b/.test(n) },
@@ -139,6 +142,11 @@ window.EM = (function () {
     if (/\b(?:paquetes?|envio|encomienda|entrega|aduana|package|parcel|delivery|customs)\b/.test(n)) {
       const m = /\b(?:pag(?:ue|ar|a|uen)|abone|tarifa|cargos?|fee|pay)\b.{0,30}(?:[$€]\s?\d[\d.,]*|\d[\d.,]* ?(?:euros|dolares|pesos|€))|\b(?:actualic\w+|confirm\w+|complet\w+|corrij\w+|update|confirm)\b.{0,40}\b(?:direccion|datos|address|details)\b/.exec(n);
       if (m) s.push({ id: "paquete", ini: m.index, fin: m.index + m[0].length });
+    }
+    /* Peaje sin pagar. Un recibo que solo informa no pide pagar */
+    if (/\b(?:peajes?|tolls?|e-?z-?pass|sunpass|fastrak|txtag)\b/.test(n)) {
+      const m = /\b(?:pag(?:ue|ar|a|uen|o)|abone|salde|regularice|pay|settle|payment)\b/.exec(n);
+      if (m && /\b(?:pendientes?|impagos?|sin pagar|vencid[oa]s?|adeud\w+|debe|recargos?|multas?|unpaid|outstanding|overdue|owe|late fees?|past due)\b/.test(n)) s.push({ id: "peaje", ini: m.index, fin: m.index + m[0].length });
     }
     /* Dinero ya mismo, sin otra explicación */
     if (hay("prisa") || hay("secreto")) { const m = /\b(?:transfier\w+|transferirme|hazme (?:un|una) (?:transferencia|deposito|bizum)|haga (?:un|una) (?:transferencia|deposito)|envi(?:ame|eme|a|e) (?:el |un )?(?:dinero|deposito)|una transferencia|send (?:me )?money|wire)\b/.exec(n); if (m) s.push({ id: "urgetransfer", ini: m.index, fin: m.index + m[0].length }); }

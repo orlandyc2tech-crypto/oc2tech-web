@@ -50,6 +50,7 @@ window.ED = {
     premio: { f: 1, t: "Dice que ganaron un premio", p: "Si no participaron en un sorteo, no pudieron ganarlo.", s: "premio" },
     trabajofacil: { f: 1, t: "Ofrece mucho dinero por poco trabajo", p: "Es el gancho habitual de los empleos falsos.", s: "trabajo" },
     paquete: { f: 1, t: "Pide un pago o datos por un paquete", p: "Puede ser un cargo de aduana real. Compruébenlo entrando ustedes a la página del envío.", s: "paquete" },
+    peaje: { f: 1, t: "Pide pagar un peaje pendiente", p: "Es un engaño muy repetido en Estados Unidos. Compruébenlo entrando ustedes a la página de su peaje, sin usar el enlace.", s: "peaje" },
     urgetransfer: { f: 1, t: "Pide enviar dinero", p: "Una transferencia sale en segundos y cuesta mucho recuperarla. Hablen antes con la persona.", s: "evitar" },
     acortado: { f: 1, t: "El enlace está acortado", p: "No deja ver a qué página lleva.", s: "evitar" },
     raro: { f: 1, t: "El enlace tiene una forma rara", p: "Está escrito de un modo que oculta a dónde lleva.", s: "evitar" }
@@ -126,6 +127,7 @@ window.ED = {
     alquiler: ["FTC: alquileres falsos (en inglés)", "https://consumer.ftc.gov/articles/rental-listing-scams"],
     mover: ["FTC: llamadas falsas del banco (en inglés)", "https://consumer.ftc.gov/consumer-alerts/2024/06/got-call-about-fraud-activity-your-bank-account-it-could-be-scammer"],
     paquete: ["Inspección Postal de EE. UU.: mensajes falsos de paquetes (en inglés)", "https://www.uspis.gov/news/scam-article/smishing-package-tracking-text-scams"],
+    peaje: ["FTC: mensajes sobre peajes sin pagar (en inglés)", "https://consumer.ftc.gov/consumer-alerts/2025/01/got-text-about-unpaid-tolls-its-probably-scam"],
     correos: ["Correos: qué es el phishing", "https://www.correos.es/es/es/atencion-al-cliente/seguridad-de-la-informacion/phishing"]
   }
 };

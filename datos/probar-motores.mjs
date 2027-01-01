@@ -45,6 +45,23 @@ const PRUEBAS = {
     const casos = cruzar({ uso: M.USOS.map(u => u.id), res: ["1080p", "1440p", "4K"], costo: ["0", "1", "2"], tam: ["libre", "mATX", "ITX"], wifi: ["si", "no"], marca: ["libre", "AMD", "Intel"] });
     return casos.map(r => { const l = M.sugerir(r).lista; return caso(r, Object.values(l).join("+"), !M.revisar(l).some(x => x.nivel === "error") && Object.keys(l).every(k => M.pieza(k, l[k]))); });
   },
+  /* Mensajes escritos para la prueba, con empresas reales solo para comparar sus enlaces. Los normales no deben dar alarma */
+  estafa() {
+    const w = { URL }; w.window = w; const c = vm.createContext(w);
+    for (const a of ["estafa/datos.js", "estafa/motor.js"]) vm.runInContext(readFileSync(RAIZ + a, "utf8"), c, { filename: a });
+    const l = [
+      ["E-ZPass: you have an unpaid toll of $6.99. Pay now to avoid late fees https://ezpass-toll.example", "peaje"],
+      ["Tiene un peaje pendiente de $4.15, pague hoy para evitar recargos", "peaje"],
+      ["Entre a https://www.paypa1.com/login", "enlacefalso"], ["Su pedido: https://amaz0n.com/x", "enlacefalso"],
+      ["Mi mentora te enseña. Deposita 200 y en una semana retiras 2000", "ganancia"],
+      ["Invierte 100 dólares hoy y recibe 900 mañana", "ganancia"],
+      ["Mamá, perdí el celular, este es mi número nuevo. Necesito que me transfieras 300 dólares hoy", "familiar"],
+      ["SunPass: su recarga de $10 fue aprobada. Gracias.", ""], ["El peaje de la autopista cuesta 3 dólares", ""],
+      ["Depósito de $500 recibido. Saldo: $1,200", ""], ["Su pedido de Amazon llega hoy. Sígalo en https://www.amazon.com/orders", ""],
+      ["Su recibo de luz de $120.50 vence el 5 de enero", ""], ["Cita con el dentista mañana a las 9. Responda C para confirmar.", ""]
+    ];
+    return l.map(([t, id]) => { const ids = w.EM.revisar({ texto: t, marcadas: [], nada: false }).senales.map(s => s.id); return caso(t, ids[0], id ? ids.includes(id) : !ids.length, "salió: " + (ids.join(", ") || "nada")); });
+  },
   internet() {
     const w = abrir("internet/datos.js", "internet/motor.js"), M = w.INM;
     const casos = cruzar({ sintomas: [["lento"], ["corta"], ["juegos"], ["lento", "corta", "juegos", "video"]], equipos: ["todos", "uno"], cuando: ["siempre", "noche"], plan: [null, 100, 1000], cable: [null, 0, 93, 100, 940], cerca: [null, 0, 20, 90, 500], lejos: [null, 0, 5, 300] });
