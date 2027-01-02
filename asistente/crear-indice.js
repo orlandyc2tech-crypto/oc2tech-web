@@ -34,7 +34,7 @@ async function paginas() {
   for (const f of await readdir(join(RAIZ, "hub"), { withFileTypes: true })) if (f.isDirectory() && existsSync(join(RAIZ, "hub", f.name, "index.html"))) l.push(`hub/${f.name}/`);
   return l.filter(u => !FUERA.includes(u)).sort();
 }
-const tipoDe = u => u === "articulos/" || u === "ces-2027/" ? "sitio" : u.startsWith("articulos/") ? "articulo" : u.startsWith("hub/") ? "empresa" : u.endsWith("/") ? "herramienta" : "sitio";
+const tipoDe = u => u === "articulos/" || u === "ces-2027/" || u === "como-funciona/" ? "sitio" : u.startsWith("articulos/") ? "articulo" : u.startsWith("hub/") ? "empresa" : u.endsWith("/") ? "herramienta" : "sitio";
 
 /* ---------- Lo que corre dentro de cada página ---------- */
 /* Texto por secciones: [título de la sección, ancla, párrafo] */

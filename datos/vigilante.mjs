@@ -125,6 +125,15 @@ function especial() {
   for (const [, a] of h.matchAll(/href="#([\w-]+)"/g)) if (!ids.includes(a)) fallo(g, `un enlace lleva a #${a}, que no existe`);
   for (const [, t] of h.matchAll(/<time datetime="([^"]+)"/g)) if (isNaN(new Date(t))) fallo(g, `hora mal escrita: ${t}`);
 }
+/* Serie «Cómo funciona»: cada artículo de la página existe, sale una vez y enlaza de vuelta */
+function serie() {
+  const g = "Cómo funciona", l = [...leer("como-funciona/index.html").matchAll(/<a class="card" href="\.\.\/(articulos\/[\w-]+\.html)"/g)].map(m => m[1]);
+  if (l.length < 11) fallo(g, `solo tiene ${l.length} artículos`);
+  if (new Set(l).size !== l.length) fallo(g, "hay un artículo repetido");
+  for (const f of visibles.filter(esArticulo)) if (l.includes(f) !== /href="\.\.\/como-funciona\/"/.test(leer(f).replace(/<header[\s\S]*?<\/header>/, ""))) fallo(g, `${f}: la página de la serie y el artículo no coinciden`);
+  const t = lee => (lee.match(/<h3>([\s\S]*?)<\/h3>/) || [])[1], n = Object.fromEntries([...leer("articulos/index.html").matchAll(/href="([\w-]+\.html)">([\s\S]*?)<\/a>/g)].map(m => ["articulos/" + m[1], t(m[2])]));
+  for (const [, f, h] of leer("como-funciona/index.html").matchAll(/href="\.\.\/(articulos\/[\w-]+\.html)">([\s\S]*?)<\/a>/g)) if (n[f] !== t(h)) fallo(g, `${f}: su título no es el mismo que en articulos/`);
+}
 function palabras() {
   const no = /hecho confirmado|inferencia técnica|es importante destacar|en conclusión|adentrémonos|desentrañar/i;
   for (const f of archivos.filter(x => /\.(html|js)$/.test(x) && !x.startsWith("lib/"))) { const m = leer(f).match(no); if (m) fallo("Palabras vetadas", `${f}: «${m[0]}»`); }
@@ -285,7 +294,7 @@ async function personaje(nav, base) {
 /* Guarapo nunca tapa un botón ni un enlace: ni su globo al saludar, ni él cuando la página se queda quieta.
    Se mira punto por punto qué hay debajo. De un enlace o botón grande (una tarjeta, la miniatura del video) cuenta su texto. */
 async function sinTapar(nav, base) {
-  const LISTA = ["index.html", "articulos/", "articulos/frio-bateria-telefono.html", "articulos/primer-dia-tecnologia.html", "articulos/comprar-ahora-o-ces-2027.html", "ces-2027/", "herramientas/", "internet/", "estafa/"];
+  const LISTA = ["index.html", "articulos/", "articulos/frio-bateria-telefono.html", "articulos/primer-dia-tecnologia.html", "articulos/comprar-ahora-o-ces-2027.html", "ces-2027/", "como-funciona/", "herramientas/", "internet/", "estafa/"];
   const cola = LISTA.flatMap(f => [[360, 640], [390, 844]].map(v => [f, v]));
   const casos = cola.length;
   const mira = () => {
@@ -769,7 +778,7 @@ async function velocidad() {
   if (n < 90) fallo("Velocidad de la portada", `${n} de 100 en celular (${notas.join(", ")}); el mínimo es 90`);
 }
 
-if (orden === "codigo") { ponerCabecera(true).mal.forEach(t => fallo("Cabecera", t)); paginas.forEach(etiquetas); lugares(); calendario(); especial(); palabras(); await Promise.all([programas(), navegador()]); await aplicacion(); }
+if (orden === "codigo") { ponerCabecera(true).mal.forEach(t => fallo("Cabecera", t)); paginas.forEach(etiquetas); lugares(); calendario(); especial(); serie(); palabras(); await Promise.all([programas(), navegador()]); await aplicacion(); }
 else if (orden === "aplicacion") await aplicacion();
 else if (orden === "vivo") await vivo();
 else if (orden === "semanal") { await enlacesExternos(); await velocidad(); }

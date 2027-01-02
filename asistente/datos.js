@@ -66,6 +66,13 @@ const COMPRA = /\b(compr\w*|conviene\w*|recomiend\w*|recomendacion\w*|mejor(es)?
 /* Cada regla: a dónde lleva, si es de compra, y las expresiones que la activan.
    Una regla solo funciona si su página está en el índice. */
 export const REGLAS = [
+  { u: "articulos/cancelacion-de-ruido.html", si: /\bcancela\w*\b.*\bruidos?\b|\bruidos?\b.*\b(cancela\w*|audifonos|auriculares)\b|\banc\b/, no: /\b(compr\w*|recomiend\w*)\b/ },
+  { u: "articulos/por-que-la-ia-olvida.html", si: /\bventana de contexto\b|\b(ia|chatgpt|claude|gemini|inteligencia artificial)\b.*\b(olvid\w*|recuerd\w*|memoria)\b|\b(olvid\w*|recuerd\w*)\b.*\b(ia|chatgpt|claude|gemini|inteligencia artificial)\b/ },
+  { u: "articulos/por-que-la-ia-inventa.html", si: /\b(ia|chatgpt|claude|gemini|inteligencia artificial)\b.*\b(mient\w*|mentir\w*|invent\w*|alucin\w*|equivoc\w*)\b|\b(mient\w*|invent\w*|alucin\w*)\b.*\b(ia|chatgpt|claude|gemini|inteligencia artificial)\b|\balucinacion\w*\b/ },
+  { u: "articulos/gpu-miles-de-nucleos.html", si: /\b(ia|inteligencia artificial|grafica\w*|gpu)\b.*\bnucleos\b|\bnucleos\b.*\b(ia|inteligencia artificial|grafica\w*|gpu|cuda)\b|\bcuda\b|\bh100\b/ },
+  { u: "articulos/nanometros-chips.html", si: /\bnanometros?\b|\b\d{1,2} ?nm\b/ },
+  { u: "articulos/velocidad-internet-mbps.html", si: /\bmegabits?\b|\bmb ?s\b.*\bmbps\b|\bmbps\b.*\bmb ?s\b|\bmbps\b.*\b(que es|significa|son)\b|\b(que es|significan?|son)\b.*\bmbps\b|\b300 (megas|mbps)\b.*\b37\b/ },
+  { u: "como-funciona/", si: /\bserie\b.*\bcomo funciona\b|\bcomo funciona\b.*\bserie\b|\bseccion como funciona\b|\bserie educativa\b/ },
   { u: "articulos/carga-80-por-ciento.html", si: /\b(carga\w*|bateria|frena|telefono|celular|limite)\b.*\b80\b|\b80\b.*\b(carga\w*|bateria|limite)\b/, no: /\b(laptop|hz|gb)\b/ },
   { u: "articulos/frio-bateria-telefono.html", si: /\b(telefono|celular|iphone|galaxy|pixel|bateria|carga\w*)\b.*\b(frio|nieve|helad[oa]|congelad[oa]|bajo cero)\b|\b(frio|nieve|helad[oa]|congelad[oa]|bajo cero)\b.*\b(telefono|celular|iphone|galaxy|pixel|bateria|carga\w*)\b/ },
   { u: "articulos/herramientas-cuando-no-comprar.html", si: /\b(nueve|9) herramientas\b|\bcuando no (comprar|gastar)\b|\bquien (hizo|creo|programo) (la|esta) (pagina|web)\b/ },
@@ -148,6 +155,13 @@ export const EJEMPLOS = {
   "articulos/telefonos-baratos.html": ["¿Qué miro si compro un teléfono barato?", "¿Por qué subió Xiaomi sus precios?", "¿Qué celular me conviene?", "¿Y Xiaomi, OnePlus o Honor?"],
   "articulos/driver-nvme-windows-11.html": ["¿Ya puedo instalar el controlador NVMe nativo?", "¿Por qué mi disco de 1 TB marca 931 GB?", "¿Qué trae la KB5135566?", "¿Qué actualizo primero en mi PC?"],
   "articulos/tiktok-scroll-infinito.html": ["¿Van a quitar el scroll infinito de TikTok?", "¿Cuánto es la multa a TikTok?", "¿Qué celular me conviene?", "Me llegó un mensaje raro del banco"],
+  "como-funciona/": ["¿Cómo funciona la cancelación de ruido?", "¿Por qué la IA inventa cosas?", "¿Qué significan los nanómetros de un chip?", "¿Por qué mi disco de 1 TB marca 931 GB?"],
+  "articulos/cancelacion-de-ruido.html": ["¿Cómo funciona la cancelación de ruido?", "¿Por qué el frío apaga mi teléfono?", "¿Por qué la IA inventa cosas?", "¿Qué celular me conviene?"],
+  "articulos/por-que-la-ia-olvida.html": ["¿Qué es la ventana de contexto?", "¿Por qué la IA inventa cosas?", "¿Por qué la IA usa tantos núcleos?", "¿Qué es Skydive de ChatGPT?"],
+  "articulos/por-que-la-ia-inventa.html": ["¿Por qué la IA inventa cosas?", "¿Por qué ChatGPT olvida lo que le dije?", "¿Por qué la IA usa tantos núcleos?", "Me llegó un mensaje raro del banco"],
+  "articulos/gpu-miles-de-nucleos.html": ["¿Por qué la IA usa tantos núcleos?", "¿Qué significan los nanómetros de un chip?", "¿Qué es la MTT S180?", "¿Qué actualizo primero en mi PC?"],
+  "articulos/nanometros-chips.html": ["¿Qué significan los nanómetros de un chip?", "¿Por qué la IA usa tantos núcleos?", "¿Qué actualizo primero en mi PC?", "¿Por qué mi disco de 1 TB marca 931 GB?"],
+  "articulos/velocidad-internet-mbps.html": ["¿Qué significa Mbps?", "¿Por qué va lento mi internet?", "¿Cómo reconozco un cable USB-C rápido?", "¿Por qué mi disco de 1 TB marca 931 GB?"],
   "articulos/frio-bateria-telefono.html": ["¿Por qué el frío apaga mi teléfono?", "¿Puedo cargar el teléfono helado?", "¿Por qué mi teléfono frena la carga al 80%?", "¿Por qué carga lento mi teléfono?"],
   "articulos/herramientas-cuando-no-comprar.html": ["¿Cuáles son las nueve herramientas?", "¿Quién hizo esta página?", "¿Qué actualizo primero en mi PC?", "Me llegó un mensaje raro del banco"],
   "articulos/codigo-qr-roto.html": ["¿Por qué un código QR roto sigue funcionando?", "¿Cómo reconozco un QR falso?", "¿Cómo leo un enlace?", "¿Por qué mi disco de 1 TB muestra 931 GB?"],

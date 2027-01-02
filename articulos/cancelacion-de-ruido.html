@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cómo funciona la cancelación de ruido | OC²Tech</title>
+<meta name="description" content="Un micrófono, una onda al revés y 58 millonésimas de segundo. Por qué la cancelación de ruido borra un motor y deja pasar las voces, con la cuenta hecha.">
+<link rel="preload" href="../letras/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../letras/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../estilo.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Los audífonos no tapan el motor del avión: fabrican otro sonido que lo borra">
+<meta property="og:description" content="Un micrófono, una onda al revés y 58 millonésimas de segundo. Por qué la cancelación de ruido borra un motor y deja pasar las voces, con la cuenta hecha.">
+<meta property="og:image" content="https://oc2techhub.com/img/articulos/cancelacion-de-ruido.webp">
+<link rel="canonical" href="https://oc2techhub.com/articulos/cancelacion-de-ruido.html">
+<meta property="og:url" content="https://oc2techhub.com/articulos/cancelacion-de-ruido.html">
+<meta property="og:site_name" content="OC²Tech">
+<meta property="og:locale" content="es_US">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2027-01-02">
+<meta property="article:modified_time" content="2027-01-02">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Los audífonos no tapan el motor del avión: fabrican otro sonido que lo borra",
+ "description": "Un micrófono, una onda al revés y 58 millonésimas de segundo. Por qué la cancelación de ruido borra un motor y deja pasar las voces, con la cuenta hecha.",
+ "image": [
+  "https://oc2techhub.com/img/articulos/cancelacion-de-ruido.webp"
+ ],
+ "datePublished": "2027-01-02",
+ "dateModified": "2027-01-02",
+ "inLanguage": "es",
+ "mainEntityOfPage": "https://oc2techhub.com/articulos/cancelacion-de-ruido.html",
+ "author": {
+  "@type": "Person",
+  "@id": "https://oc2techhub.com/sobre.html#orlandy",
+  "name": "Orlandy Concepción",
+  "url": "https://oc2techhub.com/sobre.html",
+  "image": "https://oc2techhub.com/img/perfil.webp",
+  "sameAs": [
+   "https://www.youtube.com/@oc2tech-z7y",
+   "https://www.instagram.com/oc2tech/",
+   "https://www.tiktok.com/@oc2tech",
+   "https://www.facebook.com/profile.php?id=61575388315237"
+  ]
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://oc2techhub.com/#organizacion",
+  "name": "OC²Tech",
+  "url": "https://oc2techhub.com/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://oc2techhub.com/img/perfil.webp",
+   "width": 480,
+   "height": 480
+  },
+  "sameAs": [
+   "https://www.youtube.com/@oc2tech-z7y",
+   "https://www.instagram.com/oc2tech/",
+   "https://www.tiktok.com/@oc2tech",
+   "https://www.facebook.com/profile.php?id=61575388315237"
+  ],
+  "email": "admin@oc2techhub.com"
+ }
+}
+</script>
+<link rel="icon" href="../img/perfil.webp">
+</head>
+<body>
+
+<!-- cabecera: la escribe cabecera/poner.js, no cambiar aquí -->
+<header class="cabecera">
+  <div class="cab-fila">
+    <button class="cab-boton" id="cab-abrir" type="button" aria-haspopup="dialog" aria-label="Abrir el menú"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="cab-logo" href="../index.html"><img src="../img/perfil.webp" width="36" height="36" alt=""><span>OC²Tech</span></a>
+    <nav class="cab-nav" aria-label="Principal"><a href="../articulos/">Artículos</a><a href="../herramientas/">Herramientas</a><a href="../index.html#por-dentro">Por dentro</a><a href="../hub/">OC2 Tech Hub</a><a href="https://www.youtube.com/@oc2tech-z7y" target="_blank" rel="noopener noreferrer">YouTube</a><a href="../sobre.html">Sobre</a></nav>
+    <form class="cab-buscar" role="search"><input id="cab-pregunta" type="search" placeholder="Buscar en OC²Tech" aria-label="Buscar en OC²Tech" maxlength="200" autocomplete="off" enterkeyhint="search"></form>
+    <button class="cab-boton" id="cab-lupa" type="button" aria-haspopup="dialog" aria-label="Buscar en OC²Tech"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+  </div>
+</header>
+<script src="../cabecera/cabecera.js" defer></script>
+<!-- /cabecera -->
+
+<main class="article" data-fondo="telefono" data-hasta=".standfirst + *">
+  <div class="wrap">
+    <div class="ar-fila"><a class="back" href="./">Volver a los artículos</a><button type="button" class="compartir" data-compartir>Compartir</button></div>
+    <p class="meta">Hardware, 2 de enero de 2027. Por <a href="../sobre.html">Orlandy Concepción</a></p>
+    <h1>Los audífonos no tapan el motor del avión: fabrican otro sonido que lo borra</h1>
+    <p class="standfirst">Un micrófono escucha, un chip invierte la onda y el parlante la reproduce a tiempo. Con un motor sale bien. Con una voz, no tanto.</p>
+    <button type="button" class="video" data-yt="Uiyqn8qnzy8" data-titulo="Los audífonos no tapan el motor del avión: fabrican otro sonido que lo borra"><img class="hero" src="../img/articulos/cancelacion-de-ruido.webp" srcset="../img/articulos/cancelacion-de-ruido-640.webp 640w, ../img/articulos/cancelacion-de-ruido.webp 1280w" sizes="(min-width: 764px) 720px, calc(100vw - 44px)" width="1280" height="720" alt="Miniatura del video: unos audífonos, dos ondas opuestas y la cuenta uno más uno igual a cero"><span>Ver el video aquí</span></button>
+    <p>Uno más uno da cero. Al menos con el sonido, que es aire que se comprime y se afloja muchas veces por segundo. Si a esa onda se le suma otra idéntica, pero al revés, donde una empuja la otra afloja. Queda casi nada.</p>
+    <p>Eso hacen unos audífonos con cancelación activa. No bloquean el ruido: reproducen otro, calculado para anularlo.</p>
+    <h2>Una carrera de dos centímetros</h2>
+    <p>El micrófono de afuera oye el ruido antes que el oído. ¿Cuánto antes? El sonido viaja a unos 343 metros por segundo. Con 2 cm entre el micrófono y el parlante, la ventaja es de 58 millonésimas de segundo.</p>
+    <p>En ese tiempo hay que medir, invertir y sonar. Muchos modelos añaden otro micrófono por dentro, que escucha lo que sí llegó al oído y corrige. La combinación de los dos se llama cancelación <a href="https://www.maketecheasier.com/how-noise-cancelling-headphones-work/">híbrida</a>.</p>
+    <h2>Por qué el motor sí y la voz no</h2>
+    <p>Un sonido grave tiene una onda larga y lenta. Llegar un poco tarde casi no se nota. En un agudo, el mismo retraso alcanza para que las ondas dejen de oponerse. Hicimos la cuenta con un error fijo de 58 millonésimas:</p>
+    <div class="tabla"><table>
+      <thead><tr><th>Frecuencia</th><th>Largo de la onda</th><th>Resultado</th></tr></thead>
+      <tbody>
+        <tr><td>100 Hz, un motor</td><td>3.4 m</td><td>Baja unos 29 dB</td></tr>
+        <tr><td>1,000 Hz, parte de la voz</td><td>34 cm</td><td>Baja unos 9 dB</td></tr>
+        <tr><td>4,000 Hz, un siseo</td><td>8.6 cm</td><td>Sube 2.5 dB</td></tr>
+      </tbody>
+    </table></div>
+    <p>La última fila es la clave. Una onda invertida que llega tarde <b>suma</b> ruido. Por eso los fabricantes concentran la cancelación por debajo de unos 1,000 Hz, el límite que dan <a href="https://www.maketecheasier.com/how-noise-cancelling-headphones-work/">Make Tech Easier</a> y <a href="https://en.wikipedia.org/wiki/Active_noise_control">Wikipedia</a>. De ahí para arriba trabaja la almohadilla.</p>
+    <p>La voz suma otro problema: cambia todo el tiempo. Un motor zumba igual ahora que dentro de un segundo, y eso ayuda a anticiparlo.</p>
+    <h2>La almohadilla es la mitad del trabajo</h2>
+    <p><a href="https://www.soundguys.com/noise-canceling-explained-28344/">SoundGuys</a>, que mide audífonos en laboratorio, insiste en el sello. Si entra aire por un costado, entra ruido que el sistema no puede corregir. Unos lentes gruesos o una punta de goma del tamaño equivocado bastan para perder parte del efecto. Antes de culpar a los audífonos, prueben las otras puntas de la caja.</p>
+    <h2>De una patente de 1936 a un vuelo de 1978</h2>
+    <p>La idea es vieja. Paul Lueg patentó en 1936 la forma de <a href="https://en.wikipedia.org/wiki/Active_noise_control">anular un tono con su opuesto</a>, pero la electrónica de la época no daba para ponerlo en la cabeza de nadie. Amar Bose hizo los primeros cálculos en un cuaderno, durante un <a href="https://www.thebroadcastbridge.com/content/entry/1946/how-a-genius-engineer-designed-the-first-noise-cancelling-headsets">vuelo de Zúrich a Boston</a> en 1978. Sus primeros auriculares comerciales para pilotos salieron en 1989. Los QuietComfort, para el público, en 2000.</p>
+    <h2>Qué se sabe y qué falta</h2>
+    <dl class="rows">
+      <div class="row"><dt>Confirmado</dt><dd>El principio físico, el límite en las frecuencias altas y las fechas de la patente y de Bose.</dd></div>
+      <div class="row"><dt>Cálculo propio</dt><dd>La tabla. Supone un tono puro y un retraso fijo. Un producto real corrige parte del error y tiene otros.</dd></div>
+      <div class="row"><dt>Depende del modelo</dt><dd>Cuántos decibeles quita cada uno. Entre 20 y 40 dB en graves es <a href="https://www.soundguys.com/noise-canceling-explained-28344/">lo común</a>, y la cifra de la caja suele ser la del mejor caso.</dd></div>
+    </dl>
+
+    <h2>El tema en video</h2>
+    <p>El canal lo explica en un Short de dos minutos.</p>
+    <a class="btn btn-primary" href="https://www.youtube.com/watch?v=Uiyqn8qnzy8" target="_blank" rel="noopener noreferrer">Ver el video en YouTube</a>
+
+    <p class="ar-fin"><button type="button" class="compartir" data-compartir>Compartir este artículo</button></p>
+
+    <section class="seguir" aria-labelledby="h-seguir">
+      <h2 id="h-seguir">Sigan leyendo</h2>
+      <div class="cards">
+        <a class="card" href="frio-bateria-telefono.html">
+          <img src="../img/articulos/frio-bateria-telefono-640.webp" width="640" height="360" loading="lazy" alt="">
+          <p class="meta">Smartphones, 1 de enero de 2027</p>
+          <h3>Marca 30% y se apaga: el frío no gasta la batería, la frena</h3>
+          <p>Con frío la carga no sale a tiempo y el voltaje cae. El margen de cada marca y el error que sí daña la batería: cargarlo helado.</p>
+          <p class="more">Leer el artículo</p>
+        </a>
+        <a class="card" href="velocidad-internet-mbps.html">
+          <img src="../img/articulos/velocidad-internet-mbps-640.webp" width="640" height="360" loading="lazy" alt="">
+          <p class="meta">Hardware, 2 de enero de 2027</p>
+          <h3>Pagan 300 megas y la descarga marca 37: los dos números dicen lo mismo</h3>
+          <p>El plan cuenta bits y la descarga cuenta bytes. Cuánto tarda cada plan y qué se pierde por el Wi-Fi.</p>
+          <p class="more">Leer el artículo</p>
+        </a>
+      </div>
+      <p class="ver-todas"><a class="btn" href="../como-funciona/">Toda la serie «Cómo funciona»</a></p>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>© 2027 OC²Tech</p>
+    <nav aria-label="Pie de página"><a href="../sobre.html">Sobre OC²Tech</a><a href="mailto:admin@oc2techhub.com">Contacto</a><a href="../privacidad.html">Privacidad</a><a href="../correcciones.html">Correcciones</a><a href="../hub/">OC2 Tech Hub</a></nav>
+  </div>
+</footer>
+
+<script type="module" src="../js/interactivos.js"></script>
+<script src="../js/compartir.js" defer></script>
+<script src="../js/fondo.js" defer></script>
+<script src="../asistente/boton.js" defer></script>
+</body>
+</html>

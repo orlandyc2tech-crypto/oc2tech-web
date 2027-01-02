@@ -16,3 +16,7 @@ El vigilante falla si un artículo no está en la lista, si está 2 veces o si l
 ## Enlaces a un tema
 
 `articulos/#articulos-gaming`. Los de antes, `index.html#articulos-gaming`, llevan ahí solos. `index.html#articulos` sigue siendo la sección de la portada.
+
+## La serie «Cómo funciona»
+
+`como-funciona/index.html` reúne los artículos que explican algo desde cero. Uno nuevo de esta serie necesita 2 cosas más: su tarjeta en el grupo que le toque (mismo título que en `articulos/index.html`) y, al final del artículo, el enlace «Toda la serie «Cómo funciona»». El vigilante falla si falta una de las dos. Las cifras escritas en letra («Once…») se cambian a mano.

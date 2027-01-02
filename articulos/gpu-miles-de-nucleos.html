@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Por qué la IA usa miles de núcleos | OC²Tech</title>
+<meta name="description" content="Por qué la IA corre en gráficas y no en el procesador: miles de cuentas simples a la vez y 37 veces más velocidad de memoria. Con la cuenta por palabra.">
+<link rel="preload" href="../letras/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../letras/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../estilo.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="16 núcleos contra 16,896: la IA no necesita al más listo, necesita a miles a la vez">
+<meta property="og:description" content="Por qué la IA corre en gráficas y no en el procesador: miles de cuentas simples a la vez y 37 veces más velocidad de memoria. Con la cuenta por palabra.">
+<meta property="og:image" content="https://oc2techhub.com/img/articulos/gpu-miles-de-nucleos.webp">
+<link rel="canonical" href="https://oc2techhub.com/articulos/gpu-miles-de-nucleos.html">
+<meta property="og:url" content="https://oc2techhub.com/articulos/gpu-miles-de-nucleos.html">
+<meta property="og:site_name" content="OC²Tech">
+<meta property="og:locale" content="es_US">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2027-01-02">
+<meta property="article:modified_time" content="2027-01-02">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "16 núcleos contra 16,896: la IA no necesita al más listo, necesita a miles a la vez",
+ "description": "Por qué la IA corre en gráficas y no en el procesador: miles de cuentas simples a la vez y 37 veces más velocidad de memoria. Con la cuenta por palabra.",
+ "image": [
+  "https://oc2techhub.com/img/articulos/gpu-miles-de-nucleos.webp"
+ ],
+ "datePublished": "2027-01-02",
+ "dateModified": "2027-01-02",
+ "inLanguage": "es",
+ "mainEntityOfPage": "https://oc2techhub.com/articulos/gpu-miles-de-nucleos.html",
+ "author": {
+  "@type": "Person",
+  "@id": "https://oc2techhub.com/sobre.html#orlandy",
+  "name": "Orlandy Concepción",
+  "url": "https://oc2techhub.com/sobre.html",
+  "image": "https://oc2techhub.com/img/perfil.webp",
+  "sameAs": [
+   "https://www.youtube.com/@oc2tech-z7y",
+   "https://www.instagram.com/oc2tech/",
+   "https://www.tiktok.com/@oc2tech",
+   "https://www.facebook.com/profile.php?id=61575388315237"
+  ]
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://oc2techhub.com/#organizacion",
+  "name": "OC²Tech",
+  "url": "https://oc2techhub.com/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://oc2techhub.com/img/perfil.webp",
+   "width": 480,
+   "height": 480
+  },
+  "sameAs": [
+   "https://www.youtube.com/@oc2tech-z7y",
+   "https://www.instagram.com/oc2tech/",
+   "https://www.tiktok.com/@oc2tech",
+   "https://www.facebook.com/profile.php?id=61575388315237"
+  ],
+  "email": "admin@oc2techhub.com"
+ }
+}
+</script>
+<link rel="icon" href="../img/perfil.webp">
+</head>
+<body>
+
+<!-- cabecera: la escribe cabecera/poner.js, no cambiar aquí -->
+<header class="cabecera">
+  <div class="cab-fila">
+    <button class="cab-boton" id="cab-abrir" type="button" aria-haspopup="dialog" aria-label="Abrir el menú"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="cab-logo" href="../index.html"><img src="../img/perfil.webp" width="36" height="36" alt=""><span>OC²Tech</span></a>
+    <nav class="cab-nav" aria-label="Principal"><a href="../articulos/">Artículos</a><a href="../herramientas/">Herramientas</a><a href="../index.html#por-dentro">Por dentro</a><a href="../hub/">OC2 Tech Hub</a><a href="https://www.youtube.com/@oc2tech-z7y" target="_blank" rel="noopener noreferrer">YouTube</a><a href="../sobre.html">Sobre</a></nav>
+    <form class="cab-buscar" role="search"><input id="cab-pregunta" type="search" placeholder="Buscar en OC²Tech" aria-label="Buscar en OC²Tech" maxlength="200" autocomplete="off" enterkeyhint="search"></form>
+    <button class="cab-boton" id="cab-lupa" type="button" aria-haspopup="dialog" aria-label="Buscar en OC²Tech"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+  </div>
+</header>
+<script src="../cabecera/cabecera.js" defer></script>
+<!-- /cabecera -->
+
+<main class="article" data-fondo="grafica" data-hasta=".standfirst + *">
+  <div class="wrap">
+    <div class="ar-fila"><a class="back" href="./">Volver a los artículos</a><button type="button" class="compartir" data-compartir>Compartir</button></div>
+    <p class="meta">Hardware, 2 de enero de 2027. Por <a href="../sobre.html">Orlandy Concepción</a></p>
+    <h1>16 núcleos contra 16,896: la IA no necesita al más listo, necesita a miles a la vez</h1>
+    <p class="standfirst">Cada núcleo de una gráfica es más simple que uno de procesador. Gana por cantidad, y sobre todo por la memoria que los alimenta.</p>
+    <button type="button" class="video" data-yt="OBoc1ti5llo" data-titulo="16 núcleos contra 16,896: la IA no necesita al más listo, necesita a miles a la vez"><img class="hero" src="../img/articulos/gpu-miles-de-nucleos.webp" srcset="../img/articulos/gpu-miles-de-nucleos-640.webp 640w, ../img/articulos/gpu-miles-de-nucleos.webp 1280w" sizes="(min-width: 764px) 720px, calc(100vw - 44px)" width="1280" height="720" alt="Gráfico: 16 cuadros grandes de un procesador frente a cientos de cuadros pequeños de una gráfica"><span>Ver el video aquí</span></button>
+    <p>Un Ryzen 9 9950X tiene <a href="https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x.html">16 núcleos</a>. Una Nvidia H100 tiene <a href="https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/">16,896</a>. Puestos a resolver una sola cuenta difícil, el procesador gana. Con miles de millones de cuentas fáciles, no tiene oportunidad.</p>
+    <p>La IA es lo segundo. Por dentro es multiplicar y sumar tablas de números, y casi ninguna de esas operaciones espera el resultado de la de al lado.</p>
+    <h2>Dos formas de gastar los transistores</h2>
+    <p>Un procesador reserva buena parte del chip para memoria caché y para decidir qué hacer después. Le sirve al sistema operativo, a un juego o a un navegador, donde cada paso depende del anterior. Una gráfica dedica <a href="https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/introduction.html">más transistores a calcular</a> y mantiene miles de hilos en marcha.</p>
+    <p>Ojo con comparar los números a secas. Lo que Nvidia llama núcleo CUDA es una unidad de cálculo, no un procesador completo. La H100 los agrupa en <a href="https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/">132 bloques de 128</a>, y cada bloque se parece más a lo que llamamos núcleo en una PC. Un núcleo de Ryzen también hace varias cuentas a la vez. La ventaja es enorme, pero no de mil a uno.</p>
+    <h2>La memoria pesa más que los núcleos</h2>
+    <p>Para escribir cada token, que es un pedazo de palabra, el modelo lee todos sus números. Uno de 70,000 millones de parámetros, guardado a un byte por número, pesa 70 GB. Hay que leerlos completos por cada token. Ahí manda el ancho de banda, que en la H100 es de <a href="https://developer.nvidia.com/blog/inside-nvidia-blackwell-ultra-the-chip-powering-the-ai-factory-era/">3.35 TB por segundo</a>:</p>
+    <div class="tabla"><table>
+      <thead><tr><th></th><th>Ryzen 9 9950X</th><th>Nvidia H100 SXM</th></tr></thead>
+      <tbody>
+        <tr><td>Núcleos</td><td>16</td><td>16,896</td></tr>
+        <tr><td>Memoria</td><td>DDR5-5600, 2 canales</td><td>HBM3</td></tr>
+        <tr><td>Velocidad de memoria</td><td>89.6 GB/s</td><td>3,350 GB/s</td></tr>
+        <tr><td>Tope teórico</td><td>1.3 tokens por segundo</td><td>48 tokens por segundo</td></tr>
+      </tbody>
+    </table></div>
+    <p>La última fila es una división: velocidad entre 70 GB. Es un techo para una sola conversación, sin trucos que lean menos datos. Con 16 núcleos o con 64, ese procesador no pasa de ahí, porque los datos no llegan más rápido.</p>
+    <h2>Entonces, ¿una PC no puede?</h2>
+    <p>Sí puede, con modelos más pequeños. Uno de 8,000 millones a un byte por número ocupa 8 GB. En ese Ryzen, el techo sube a unos 11 tokens por segundo. Se puede leer a ese ritmo.</p>
+    <p>Para usar IA en casa, lo primero es la cantidad de memoria de la gráfica: si el modelo no cabe, una parte pasa a la RAM y todo se frena. Después, la velocidad de esa memoria. Los núcleos van al final.</p>
+    <h2>Hacia dónde va</h2>
+    <p>La generación siguiente, Blackwell, tiene <a href="https://cvw.cac.cornell.edu/gpu-architecture/horizon-gpus-blackwell-b200/blackwell_chip">160 bloques y 192 GB</a> de memoria por gráfica. A 128 núcleos por bloque son 20,480. Ese 21% más impresiona menos que el salto de memoria, que en la H100 original era de 80 GB.</p>
+    <h2>Qué se sabe y qué falta</h2>
+    <dl class="rows">
+      <div class="row"><dt>Confirmado</dt><dd>Los núcleos, los bloques y la memoria. Salen de las fichas de AMD y Nvidia y de la Universidad Cornell.</dd></div>
+      <div class="row"><dt>Cálculo propio</dt><dd>Los tokens por segundo. Son un máximo sobre el papel: en la práctica siempre sale menos por conversación.</dd></div>
+      <div class="row"><dt>Cambia según el uso</dt><dd>Un centro de datos atiende muchas conversaciones juntas y reparte la misma lectura entre ellas. Por eso su total es mucho mayor.</dd></div>
+    </dl>
+
+    <h2>El tema en video</h2>
+    <p>El canal lo explica en un Short de tres minutos.</p>
+    <a class="btn btn-primary" href="https://www.youtube.com/watch?v=OBoc1ti5llo" target="_blank" rel="noopener noreferrer">Ver el video en YouTube</a>
+    <aside class="con-herr" aria-label="Herramienta relacionada">
+      <p><b>¿Qué actualizo primero?</b> Si su PC se queda corta, revisa qué pieza la frena antes de gastar en una gráfica.</p>
+      <a class="btn btn-primary" href="../actualizar/">Abrir la herramienta</a>
+    </aside>
+
+    <p class="ar-fin"><button type="button" class="compartir" data-compartir>Compartir este artículo</button></p>
+
+    <section class="seguir" aria-labelledby="h-seguir">
+      <h2 id="h-seguir">Sigan leyendo</h2>
+      <div class="cards">
+        <a class="card" href="nanometros-chips.html">
+          <img src="../img/articulos/nanometros-chips-640.webp" width="640" height="360" loading="lazy" alt="">
+          <p class="meta">Hardware, 2 de enero de 2027</p>
+          <h3>En un chip de «5 nm» nada mide 5 nanómetros: es un nombre, no una medida</h3>
+          <p>La compuerta ronda los 18 nm. De dónde salen esos nombres y por qué los 2 nm de tres marcas no son iguales.</p>
+          <p class="more">Leer el artículo</p>
+        </a>
+        <a class="card" href="mtt-s180-96-gb.html">
+          <img src="../img/articulos/mtt-s180-96-gb-640.webp" width="640" height="360" loading="lazy" alt="">
+          <p class="meta">Hardware, 29 de diciembre de 2026</p>
+          <h3>Moore Threads muestra una gráfica de 96 GB, sin precio ni pruebas de juegos</h3>
+          <p>El «7 veces más rápida» es de una prueba de IA de la propia empresa. Qué se midió y qué falta por saber de la MTT S180.</p>
+          <p class="more">Leer el artículo</p>
+        </a>
+      </div>
+      <p class="ver-todas"><a class="btn" href="../como-funciona/">Toda la serie «Cómo funciona»</a></p>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>© 2027 OC²Tech</p>
+    <nav aria-label="Pie de página"><a href="../sobre.html">Sobre OC²Tech</a><a href="mailto:admin@oc2techhub.com">Contacto</a><a href="../privacidad.html">Privacidad</a><a href="../correcciones.html">Correcciones</a><a href="../hub/">OC2 Tech Hub</a></nav>
+  </div>
+</footer>
+
+<script type="module" src="../js/interactivos.js"></script>
+<script src="../js/compartir.js" defer></script>
+<script src="../js/fondo.js" defer></script>
+<script src="../asistente/boton.js" defer></script>
+</body>
+</html>

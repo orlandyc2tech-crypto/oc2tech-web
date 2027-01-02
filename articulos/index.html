@@ -54,7 +54,7 @@
 <main class="section todas" id="articulos">
   <div class="wrap">
     <h1>Todos los artículos</h1>
-    <p class="intro">Los temas del canal, por escrito y con enlaces a las fuentes. Los más nuevos van primero.</p>
+    <p class="intro">Los temas del canal, por escrito y con enlaces a las fuentes. Los más nuevos van primero. ¿Buscan explicaciones desde cero? Vayan a <a href="../como-funciona/">Cómo funciona</a>.</p>
     <div class="buscar">
       <label for="q">Buscar un artículo</label>
       <input type="search" id="q" autocomplete="off" placeholder="Por ejemplo: batería, RAM, PS6">
@@ -66,10 +66,64 @@
       <button type="button" data-filtro="smartphones" aria-pressed="false">Smartphones</button>
       <button type="button" data-filtro="software" aria-pressed="false">Software</button>
     </div>
-    <p id="cuantos" role="status">23 artículos</p>
+    <p id="cuantos" role="status">29 artículos</p>
     <h2 class="oculto">Lista de artículos</h2>
       <!-- Artículo nuevo: su tarjeta va aquí arriba, y después node datos/portada.mjs -->
       <div class="cards compactas lista-art">
+        <a class="card" data-tema="hardware" data-busca="anc audifonos auriculares airpods bose sony avion sonido" href="cancelacion-de-ruido.html">
+          <img src="../img/articulos/cancelacion-de-ruido-640.webp" width="640" height="360" alt="">
+          <div>
+            <p class="meta">Hardware, 2 de enero de 2027</p>
+            <h3>Los audífonos no tapan el motor del avión: fabrican otro sonido que lo borra</h3>
+            <p>Un micrófono, una onda al revés y 58 millonésimas de segundo. Por qué borra un motor y deja pasar las voces.</p>
+            <p class="more">Leer el artículo</p>
+          </div>
+        </a>
+        <a class="card" data-tema="hardware" data-busca="internet wifi router megabits megabytes gigabit velocidad plan descarga isp" href="velocidad-internet-mbps.html">
+          <img src="../img/articulos/velocidad-internet-mbps-640.webp" width="640" height="360" alt="">
+          <div>
+            <p class="meta">Hardware, 2 de enero de 2027</p>
+            <h3>Pagan 300 megas y la descarga marca 37: los dos números dicen lo mismo</h3>
+            <p>El plan cuenta bits y la descarga cuenta bytes. Cuánto tarda cada plan y qué se pierde por el Wi-Fi.</p>
+            <p class="more">Leer el artículo</p>
+          </div>
+        </a>
+        <a class="card" data-tema="hardware" data-busca="nm procesador tsmc intel samsung transistor 2nm 3nm litografia" href="nanometros-chips.html">
+          <img src="../img/articulos/nanometros-chips-640.webp" width="640" height="360" alt="">
+          <div>
+            <p class="meta">Hardware, 2 de enero de 2027</p>
+            <h3>En un chip de «5 nm» nada mide 5 nanómetros: es un nombre, no una medida</h3>
+            <p>La compuerta ronda los 18 nm. De dónde salen esos nombres y por qué los 2 nm de tres marcas no son iguales.</p>
+            <p class="more">Leer el artículo</p>
+          </div>
+        </a>
+        <a class="card" data-tema="hardware" data-busca="gpu cpu grafica procesador inteligencia artificial nvidia cuda h100 vram" href="gpu-miles-de-nucleos.html">
+          <img src="../img/articulos/gpu-miles-de-nucleos-640.webp" width="640" height="360" loading="lazy" alt="">
+          <div>
+            <p class="meta">Hardware, 2 de enero de 2027</p>
+            <h3>16 núcleos contra 16,896: la IA no necesita al más listo, necesita a miles a la vez</h3>
+            <p>Cada núcleo de una gráfica es más simple que uno de procesador. Gana por cantidad y por la memoria que los alimenta.</p>
+            <p class="more">Leer el artículo</p>
+          </div>
+        </a>
+        <a class="card" data-tema="software" data-busca="chatgpt claude gemini inteligencia artificial memoria tokens chat" href="por-que-la-ia-olvida.html">
+          <img src="../img/articulos/por-que-la-ia-olvida-640.webp" width="640" height="360" loading="lazy" alt="">
+          <div>
+            <p class="meta">Software, 2 de enero de 2027</p>
+            <h3>La IA no recuerda la conversación: la vuelve a leer entera en cada respuesta</h3>
+            <p>Qué es la ventana de contexto, qué pasa cuando se llena y por qué la IA pierde datos aunque quepan.</p>
+            <p class="more">Leer el artículo</p>
+          </div>
+        </a>
+        <a class="card" data-tema="software" data-busca="chatgpt alucinaciones inteligencia artificial mentira inventa errores" href="por-que-la-ia-inventa.html">
+          <img src="../img/articulos/por-que-la-ia-inventa-640.webp" width="640" height="360" loading="lazy" alt="">
+          <div>
+            <p class="meta">Software, 2 de enero de 2027</p>
+            <h3>La IA inventa con seguridad porque adivinar le da más puntos que decir «no sé»</h3>
+            <p>Dos modelos aciertan casi lo mismo y uno se equivoca el triple. Por qué se premia al que adivina y cómo comprobarlo.</p>
+            <p class="more">Leer el artículo</p>
+          </div>
+        </a>
         <a class="card" data-tema="smartphones" data-busca="celular iphone galaxy nieve invierno" href="frio-bateria-telefono.html">
           <img src="../img/articulos/frio-bateria-telefono-640.webp" width="640" height="360" alt="">
           <div>

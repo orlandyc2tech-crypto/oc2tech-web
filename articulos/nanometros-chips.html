@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Los nanómetros de los chips no miden nada | OC²Tech</title>
+<meta name="description" content="La compuerta de un chip de 5 nm ronda los 18 nm. De dónde salen esos nombres, por qué 2 nm de tres marcas no son iguales y qué mirar antes de comprar.">
+<link rel="preload" href="../letras/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../letras/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../estilo.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="En un chip de «5 nm» nada mide 5 nanómetros: es un nombre, no una medida">
+<meta property="og:description" content="La compuerta de un chip de 5 nm ronda los 18 nm. De dónde salen esos nombres, por qué 2 nm de tres marcas no son iguales y qué mirar antes de comprar.">
+<meta property="og:image" content="https://oc2techhub.com/img/articulos/nanometros-chips.webp">
+<link rel="canonical" href="https://oc2techhub.com/articulos/nanometros-chips.html">
+<meta property="og:url" content="https://oc2techhub.com/articulos/nanometros-chips.html">
+<meta property="og:site_name" content="OC²Tech">
+<meta property="og:locale" content="es_US">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2027-01-02">
+<meta property="article:modified_time" content="2027-01-02">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "En un chip de «5 nm» nada mide 5 nanómetros: es un nombre, no una medida",
+ "description": "La compuerta de un chip de 5 nm ronda los 18 nm. De dónde salen esos nombres, por qué 2 nm de tres marcas no son iguales y qué mirar antes de comprar.",
+ "image": [
+  "https://oc2techhub.com/img/articulos/nanometros-chips.webp"
+ ],
+ "datePublished": "2027-01-02",
+ "dateModified": "2027-01-02",
+ "inLanguage": "es",
+ "mainEntityOfPage": "https://oc2techhub.com/articulos/nanometros-chips.html",
+ "author": {
+  "@type": "Person",
+  "@id": "https://oc2techhub.com/sobre.html#orlandy",
+  "name": "Orlandy Concepción",
+  "url": "https://oc2techhub.com/sobre.html",
+  "image": "https://oc2techhub.com/img/perfil.webp",
+  "sameAs": [
+   "https://www.youtube.com/@oc2tech-z7y",
+   "https://www.instagram.com/oc2tech/",
+   "https://www.tiktok.com/@oc2tech",
+   "https://www.facebook.com/profile.php?id=61575388315237"
+  ]
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://oc2techhub.com/#organizacion",
+  "name": "OC²Tech",
+  "url": "https://oc2techhub.com/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://oc2techhub.com/img/perfil.webp",
+   "width": 480,
+   "height": 480
+  },
+  "sameAs": [
+   "https://www.youtube.com/@oc2tech-z7y",
+   "https://www.instagram.com/oc2tech/",
+   "https://www.tiktok.com/@oc2tech",
+   "https://www.facebook.com/profile.php?id=61575388315237"
+  ],
+  "email": "admin@oc2techhub.com"
+ }
+}
+</script>
+<link rel="icon" href="../img/perfil.webp">
+</head>
+<body>
+
+<!-- cabecera: la escribe cabecera/poner.js, no cambiar aquí -->
+<header class="cabecera">
+  <div class="cab-fila">
+    <button class="cab-boton" id="cab-abrir" type="button" aria-haspopup="dialog" aria-label="Abrir el menú"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="cab-logo" href="../index.html"><img src="../img/perfil.webp" width="36" height="36" alt=""><span>OC²Tech</span></a>
+    <nav class="cab-nav" aria-label="Principal"><a href="../articulos/">Artículos</a><a href="../herramientas/">Herramientas</a><a href="../index.html#por-dentro">Por dentro</a><a href="../hub/">OC2 Tech Hub</a><a href="https://www.youtube.com/@oc2tech-z7y" target="_blank" rel="noopener noreferrer">YouTube</a><a href="../sobre.html">Sobre</a></nav>
+    <form class="cab-buscar" role="search"><input id="cab-pregunta" type="search" placeholder="Buscar en OC²Tech" aria-label="Buscar en OC²Tech" maxlength="200" autocomplete="off" enterkeyhint="search"></form>
+    <button class="cab-boton" id="cab-lupa" type="button" aria-haspopup="dialog" aria-label="Buscar en OC²Tech"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+  </div>
+</header>
+<script src="../cabecera/cabecera.js" defer></script>
+<!-- /cabecera -->
+
+<main class="article" data-fondo="procesador" data-hasta=".standfirst + *">
+  <div class="wrap">
+    <div class="ar-fila"><a class="back" href="./">Volver a los artículos</a><button type="button" class="compartir" data-compartir>Compartir</button></div>
+    <p class="meta">Hardware, 2 de enero de 2027. Por <a href="../sobre.html">Orlandy Concepción</a></p>
+    <h1>En un chip de «5 nm» nada mide 5 nanómetros: es un nombre, no una medida</h1>
+    <p class="standfirst">El número dejó de describir el transistor en los años noventa. Todavía dice algo, pero solo dentro de la misma marca.</p>
+    <button type="button" class="video" data-yt="4VIc_76lO3Y" data-titulo="En un chip de «5 nm» nada mide 5 nanómetros: es un nombre, no una medida"><img class="hero" src="../img/articulos/nanometros-chips.webp" srcset="../img/articulos/nanometros-chips-640.webp 640w, ../img/articulos/nanometros-chips.webp 1280w" sizes="(min-width: 764px) 720px, calc(100vw - 44px)" width="1280" height="720" alt="Gráfico: la etiqueta 5 nm frente a las medidas reales de 18, 30 y 51 nanómetros"><span>Ver el video aquí</span></button>
+    <p>18, 30 y 51 nanómetros. Son las medidas que la hoja de ruta del sector, la IRDS de 2021, asigna a un chip <a href="https://en.wikipedia.org/wiki/5_nm_process">de «5 nm»</a>. Ninguna es 5.</p>
+    <div class="tabla"><table>
+      <thead><tr><th>Parte del transistor</th><th>Medida en «5 nm»</th></tr></thead>
+      <tbody>
+        <tr><td>Largo de la compuerta</td><td>18 nm</td></tr>
+        <tr><td>Distancia entre cables de metal</td><td>30 nm</td></tr>
+        <tr><td>Distancia entre compuertas</td><td>51 nm</td></tr>
+      </tbody>
+    </table></div>
+    <p>No es un fraude reciente. Es un nombre que perdió su significado hace unos 30 años.</p>
+    <h2>Cuando el número sí era una medida</h2>
+    <p>Durante décadas, el nombre de cada generación coincidía con el largo de la compuerta, la pieza que abre y cierra el paso de la corriente. <a href="https://en.wikichip.org/wiki/process_node">WikiChip</a> sitúa el final en 1997: el proceso de 0.25 micras ya tenía compuertas de 0.20.</p>
+    <p><a href="https://spectrum.ieee.org/a-better-way-to-measure-progress-in-semiconductors">IEEE Spectrum</a> cuenta la misma historia, con el nodo de 130 nm y sus compuertas de 70. Hasta ahí la pieza era más pequeña que el nombre. Después se invirtió: la compuerta casi dejó de encoger y el número siguió bajando, porque cada generación nueva necesitaba uno menor.</p>
+    <h2>De 5 a 2, sobre el papel y de verdad</h2>
+    <p>Si el número fuera literal, pasar de 5 a 2 nm metería 6 veces más transistores en el mismo espacio. En TSMC, la densidad calculada pasa de <a href="https://en.wikipedia.org/wiki/5_nm_process">138</a> a <a href="https://en.wikipedia.org/wiki/2_nm_process">313 millones por milímetro cuadrado</a>. Son 2.3 veces. Un avance grande, sin necesidad de exagerarlo.</p>
+    <p>TSMC empezó a fabricar sus 2 nm en volumen a <a href="https://www.techspot.com/news/110755-tsmc-2nm-n2-process-officially-enters-volume-production.html">finales de 2025</a>. Promete entre 10 y 15% más velocidad con el mismo consumo, o entre 25 y 30% menos consumo con la misma velocidad, <a href="https://tomshardware.com/tech-industry/semiconductors/tsmc-begins-quietly-volume-production-of-2nm-class-chips-first-gaa-transistor-for-tsmc-claims-up-to-15-percent-improvement-at-iso-power">frente a su N3E</a>. Es una cosa o la otra, no las dos.</p>
+    <h2>El mismo nombre no es el mismo chip</h2>
+    <figure class="chart">
+      <figcaption>Transistores en la generación de «2 nm»</figcaption>
+      <p class="place">Millones por milímetro cuadrado</p>
+      <div class="hbar"><span>TSMC N2</span><b>313</b><i style="width:100%"></i></div>
+      <div class="hbar"><span>Intel 18A</span><b>238</b><i style="width:76%"></i></div>
+      <div class="hbar"><span>Samsung SF2</span><b>231</b><i style="width:74%"></i></div>
+      <p class="note">Cifras recogidas por <a href="https://en.wikipedia.org/wiki/2_nm_process">Wikipedia</a>. Son cálculos de densidad máxima, no de un producto terminado.</p>
+    </figure>
+    <p>La diferencia entre el primero y el último es del 35%. Intel vivió el caso contrario: sus 10 nm tenían una densidad parecida a los 7 nm de TSMC, y sonaban más viejos. En julio de 2021 <a href="https://www.tomshardware.com/news/intel-process-packaging-roadmap-2025">cambió los nombres</a> y los 10 nm mejorados pasaron a llamarse Intel 7. El proceso era el mismo.</p>
+    <h2>Qué mirar antes de comprar</h2>
+    <p>Los nanómetros sirven para comparar dos generaciones de la misma fábrica. Entre marcas, casi no dicen nada. Miren pruebas independientes de rendimiento, duración de la batería y temperatura. El chip más denso también puede ir en un teléfono que se calienta.</p>
+    <h2>Qué se sabe y qué falta</h2>
+    <dl class="rows">
+      <div class="row"><dt>Confirmado</dt><dd>El nombre no corresponde a ninguna medida física. Lo dicen IEEE Spectrum, WikiChip y la propia industria.</dd></div>
+      <div class="row"><dt>Proyección</dt><dd>Los 18, 30 y 51 nm son de una hoja de ruta. Cada fabricante tiene sus medidas y no siempre las publica.</dd></div>
+      <div class="row"><dt>Promesa del fabricante</dt><dd>Las mejoras de los 2 nm de TSMC. Lo que llega al usuario depende de cada chip.</dd></div>
+    </dl>
+
+    <h2>El tema en video</h2>
+    <p>El canal lo explica en un Short de tres minutos.</p>
+    <a class="btn btn-primary" href="https://www.youtube.com/watch?v=4VIc_76lO3Y" target="_blank" rel="noopener noreferrer">Ver el video en YouTube</a>
+
+    <p class="ar-fin"><button type="button" class="compartir" data-compartir>Compartir este artículo</button></p>
+
+    <section class="seguir" aria-labelledby="h-seguir">
+      <h2 id="h-seguir">Sigan leyendo</h2>
+      <div class="cards">
+        <a class="card" href="gpu-miles-de-nucleos.html">
+          <img src="../img/articulos/gpu-miles-de-nucleos-640.webp" width="640" height="360" loading="lazy" alt="">
+          <p class="meta">Hardware, 2 de enero de 2027</p>
+          <h3>16 núcleos contra 16,896: la IA no necesita al más listo, necesita a miles a la vez</h3>
+          <p>Cada núcleo de una gráfica es más simple que uno de procesador. Gana por cantidad y por la memoria que los alimenta.</p>
+          <p class="more">Leer el artículo</p>
+        </a>
+        <a class="card" href="disco-1tb-931gb.html">
+          <img src="../img/articulos/disco-1tb-931gb-640.webp" width="640" height="360" loading="lazy" alt="">
+          <p class="meta">Hardware, 24 de diciembre de 2026</p>
+          <h3>Un disco de 1 TB marca 931 GB en Windows y no le falta ni un byte</h3>
+          <p>El fabricante cuenta de 1,000 en 1,000 y Windows, de 1,024 en 1,024. Cuánto debe marcar cada tamaño y cuándo sí hay que revisar.</p>
+          <p class="more">Leer el artículo</p>
+        </a>
+      </div>
+      <p class="ver-todas"><a class="btn" href="../como-funciona/">Toda la serie «Cómo funciona»</a></p>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>© 2027 OC²Tech</p>
+    <nav aria-label="Pie de página"><a href="../sobre.html">Sobre OC²Tech</a><a href="mailto:admin@oc2techhub.com">Contacto</a><a href="../privacidad.html">Privacidad</a><a href="../correcciones.html">Correcciones</a><a href="../hub/">OC2 Tech Hub</a></nav>
+  </div>
+</footer>
+
+<script type="module" src="../js/interactivos.js"></script>
+<script src="../js/compartir.js" defer></script>
+<script src="../js/fondo.js" defer></script>
+<script src="../asistente/boton.js" defer></script>
+</body>
+</html>

@@ -23,7 +23,13 @@
     { "id": "gafas-meta-luz", "ultimo": "2026-12-26", "proximo": "2027-01-18", "cada_dias": 21, "vigilar": ["Apelación de Meta y su fecha", "18 de enero de 2027: empiezan las multas", "Si Meta cambia cuándo se enciende la luz, también con Meta AI", "Es un tema legal: se pregunta antes de cambiar"] },
     { "id": "chatgpt-skydive-windows", "ultimo": "2026-12-25", "proximo": "2027-01-03", "cada_dias": 21, "vigilar": ["La prueba gratis de Plus acaba el 2 de enero de 2027 a la 1:00 PM de Miami: pasar a pasado esas frases y la tabla, o poner la nueva fecha si la alargan", "Planes, países y qué guarda OpenAI", "Pruebas independientes de velocidad y precisión"] },
     { "id": "carga-80-por-ciento", "ultimo": "2026-12-25", "proximo": "2027-06-25", "cada_dias": 180, "vigilar": ["Rutas del límite de carga en iPhone, Pixel y Galaxy", "Que los enlaces sigan abiertos"] },
-    { "id": "disco-1tb-931gb", "ultimo": "2026-12-24", "proximo": "2027-06-24", "cada_dias": 180, "vigilar": ["Que los enlaces sigan abiertos", "Que Windows siga mostrando la cuenta binaria como GB"] }
+    { "id": "disco-1tb-931gb", "ultimo": "2026-12-24", "proximo": "2027-06-24", "cada_dias": 180, "vigilar": ["Que los enlaces sigan abiertos", "Que Windows siga mostrando la cuenta binaria como GB"] },
+    { "id": "cancelacion-de-ruido", "ultimo": "2027-01-02", "proximo": "2027-07-01", "cada_dias": 180, "vigilar": ["Que los enlaces sigan abiertos"] },
+    { "id": "por-que-la-ia-olvida", "ultimo": "2027-01-02", "proximo": "2027-04-02", "cada_dias": 90, "vigilar": ["Tamaño de las ventanas de contexto", "Cómo funciona la memoria de ChatGPT"] },
+    { "id": "por-que-la-ia-inventa", "ultimo": "2027-01-02", "proximo": "2027-04-02", "cada_dias": 90, "vigilar": ["Estudios nuevos sobre errores de los asistentes con noticias"] },
+    { "id": "gpu-miles-de-nucleos", "ultimo": "2027-01-02", "proximo": "2027-05-02", "cada_dias": 120, "vigilar": ["Generación nueva de Nvidia o AMD a la venta"] },
+    { "id": "nanometros-chips", "ultimo": "2027-01-02", "proximo": "2027-05-02", "cada_dias": 120, "vigilar": ["Densidad de los 2 nm con productos reales", "Nombres de la generación siguiente"] },
+    { "id": "velocidad-internet-mbps", "ultimo": "2027-01-02", "proximo": "2027-07-01", "cada_dias": 180, "vigilar": ["Que los enlaces sigan abiertos"] }
   ],
   "otros": [
     { "id": "ces-2027", "ultimo": "2027-01-02", "proximo": "2027-01-11", "cada_dias": 7, "vigilar": ["Del 4 al 9 de enero la actualiza el hilo de las 6 mejoras, con la aprobación de Neo cada día: el repaso diario no la toca", "El 11 de enero: pasar a pasado, quitar el bloque de la portada y dejar fija la página"] },

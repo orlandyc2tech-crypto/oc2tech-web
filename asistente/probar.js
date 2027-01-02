@@ -88,6 +88,15 @@ por que mi disco de 1 tb marca 931 gb | +articulos/disco-1tb-931gb.html
 ¿Cuánta batería trae el Oppo A7 Ultra? | +articulos/bateria-silicio-carbono.html
 ¿BYD maneja solo en la ciudad? | +articulos/byd-manejo-ciudad-gratis.html
 ¿Qué es el LiDAR? | +articulos/byd-manejo-ciudad-gratis.html
+¿Cómo funciona la cancelación de ruido? | +articulos/cancelacion-de-ruido.html
+¿Qué es la ventana de contexto? | +articulos/por-que-la-ia-olvida.html
+¿Por qué ChatGPT olvida lo que le dije? | +articulos/por-que-la-ia-olvida.html
+¿Por qué la IA inventa cosas? | +articulos/por-que-la-ia-inventa.html
+por que la ia miente | +articulos/por-que-la-ia-inventa.html
+¿Por qué la IA usa tantos núcleos? | +articulos/gpu-miles-de-nucleos.html
+¿Qué significan los nanómetros de un chip? | +articulos/nanometros-chips.html
+¿Qué significa Mbps? | +articulos/velocidad-internet-mbps.html
+la serie como funciona | +como-funciona/
 ¿Por qué el frío apaga mi teléfono? | +articulos/frio-bateria-telefono.html
 ¿Puedo cargar el teléfono helado? | +articulos/frio-bateria-telefono.html
 ¿Cuáles son las nueve herramientas? | +articulos/herramientas-cuando-no-comprar.html
