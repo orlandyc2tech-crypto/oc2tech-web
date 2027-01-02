@@ -207,7 +207,7 @@ async function personaje(nav, base) {
     return p;
   };
   /* El globo sale en el primer sitio donde no tapa nada: se baja como quien va leyendo */
-  const verGlobo = async p => { await guarapo(p).waitFor({ timeout: 20000 }); for (let i = 0; i < 40 && !await globo(p).isVisible(); i++) { await p.mouse.wheel(0, 250); await p.waitForTimeout(600); } if (!await globo(p).isVisible()) mal(`no saluda en ${p.url().replace(base, "")}`); };
+  const verGlobo = async p => { await guarapo(p).waitFor({ timeout: 20000 }); const sale = ms => globo(p).waitFor({ state: "visible", timeout: ms }).then(() => true, () => false); /* en un equipo lento tarda en colocarse: seguir bajando lo cerraría */ let si = await sale(1500); for (let i = 0; i < 30 && !si; i++) { await p.mouse.wheel(0, 250); si = await sale(1500); } if (!si) mal(`no saluda en ${p.url().replace(base, "")}`); };
   const movidas = p => [...new Set(p.pedidas)].filter(x => x !== "fijo");
   const guarapo = p => p.locator("#oc2-asistente .guarapo"), globo = p => p.locator("#oc2-asistente .globo");
   const estado = p => p.locator("#oc2-asistente .guarapo img").getAttribute("data-estado");

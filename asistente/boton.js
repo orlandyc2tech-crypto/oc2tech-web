@@ -59,7 +59,7 @@
     for (const e of document.querySelectorAll(TOCA)) {
       const r = e.getBoundingClientRect();
       if (r.right <= izq || r.bottom <= 0 || r.top >= innerHeight || !r.width || !r.height) continue;
-      if (estricto || r.height <= 150 || r.width <= 150) { mete(r, e); continue; }
+      if (estricto || r.height <= 150 || r.width <= 150) { for (const z of e.getClientRects()) mete(z, e); continue; } /* un enlace partido en 2 renglones son 2 piezas */
       for (const t of e.querySelectorAll("h1, h2, h3, h4, b, span, .more")) {
         const g = document.createRange(); g.selectNodeContents(t);
         for (const z of g.getClientRects()) mete(z, t);
