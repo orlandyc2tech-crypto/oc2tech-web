@@ -7,7 +7,7 @@ window.ED = {
   tipos: [
     { id: "paquete", n: "Un paquete", q: ["enlace", "pagoraro", "datos"],
       pasos: ["No toquen el enlace ni contesten.", "Entren ustedes a la página de la tienda o del correo, escribiéndola a mano, y busquen el envío con su número de seguimiento.", "Si no esperan nada, borren el mensaje."] },
-    { id: "banco", n: "El banco", q: ["codigo", "cuentasegura", "enlace", "remoto"],
+    { id: "banco", n: "El banco", q: ["codigo", "cuentasegura", "efectivo", "enlace", "remoto"],
       pasos: ["No contesten ni llamen al número del mensaje.", "Llamen al número que está detrás de su tarjeta y pregunten si el aviso es de ellos.", "No muevan dinero para “protegerlo”. Ningún banco pide eso."] },
     { id: "familiar", n: "Un familiar con número nuevo", q: ["familiar", "secreto", "codigo"],
       pasos: ["Llamen al número de siempre de esa persona. Si no contesta, llamen a otro familiar.", "Pregunten algo que solo esa persona sepa. La voz también se puede imitar.", "No envíen dinero hasta hablar con ella."] },
@@ -35,6 +35,7 @@ window.ED = {
     familiar: { f: 2, q: "Es un familiar desde un número nuevo y pide dinero", t: "Un familiar desde un número nuevo pide dinero", p: "Se hacen pasar por un hijo o un nieto. Comprueben llamando al número de siempre.", s: "familiar" },
     pagarcobrar: { f: 2, q: "Hay que pagar algo para recibir el premio, el trabajo o el préstamo", t: "Hay que pagar para poder cobrar", p: "Nadie serio cobra por entregar un premio, un trabajo o un préstamo.", s: "premio" },
     cuentasegura: { f: 2, q: "Piden mover el dinero a otra cuenta para “protegerlo”", t: "Pide mover el dinero para “protegerlo”", p: "Los bancos no piden eso. Esa otra cuenta es de quien les escribe.", s: "mover" },
+    efectivo: { f: 2, q: "Piden mandar efectivo por correo o dárselo a un mensajero", t: "Pide mandar efectivo por correo o con un mensajero", p: "Ninguna agencia del gobierno ni ningún banco pide eso. Es un engaño en el que se hacen pasar por un funcionario que va a “proteger” su dinero.", s: "efectivo" },
     ventana: { f: 2, q: "Salió una ventana en la pantalla con un número para llamar", t: "Dice que su equipo tiene un problema y pide llamar", p: "Los avisos de seguridad de verdad no piden llamar a un teléfono.", s: "soporte" },
     antesver: { f: 2, q: "Piden dinero antes de dejarles ver el lugar", t: "Pide dinero antes de mostrar el lugar", p: "Es el engaño más común con alquileres: cobran por una casa que no es suya.", s: "alquiler" },
     cheque: { f: 2, q: "Mandaron dinero de más y piden devolver una parte", t: "Pide devolver una parte del dinero", p: "El pago o el cheque es falso. Cuando el banco lo descubre, el dinero devuelto ya salió de su bolsillo.", s: "trabajo" },
@@ -51,6 +52,7 @@ window.ED = {
     trabajofacil: { f: 1, t: "Ofrece mucho dinero por poco trabajo", p: "Es el gancho habitual de los empleos falsos.", s: "trabajo" },
     paquete: { f: 1, t: "Pide un pago o datos por un paquete", p: "Puede ser un cargo de aduana real. Compruébenlo entrando ustedes a la página del envío.", s: "paquete" },
     peaje: { f: 1, t: "Pide pagar un peaje pendiente", p: "Es un engaño muy repetido en Estados Unidos. Compruébenlo entrando ustedes a la página de su peaje, sin usar el enlace.", s: "peaje" },
+    donacion: { f: 1, t: "Pide una donación por una vía difícil de recuperar", p: "Hay colectas falsas que copian las de organizaciones de verdad. Busquen ustedes la página oficial y donen desde ahí.", s: "donacion" },
     urgetransfer: { f: 1, t: "Pide enviar dinero", p: "Una transferencia sale en segundos y cuesta mucho recuperarla. Hablen antes con la persona.", s: "evitar" },
     acortado: { f: 1, t: "El enlace está acortado", p: "No deja ver a qué página lleva.", s: "evitar" },
     raro: { f: 1, t: "El enlace tiene una forma rara", p: "Está escrito de un modo que oculta a dónde lleva.", s: "evitar" }
@@ -128,6 +130,8 @@ window.ED = {
     mover: ["FTC: llamadas falsas del banco (en inglés)", "https://consumer.ftc.gov/consumer-alerts/2024/06/got-call-about-fraud-activity-your-bank-account-it-could-be-scammer"],
     paquete: ["Inspección Postal de EE. UU.: mensajes falsos de paquetes (en inglés)", "https://www.uspis.gov/news/scam-article/smishing-package-tracking-text-scams"],
     peaje: ["FTC: mensajes sobre peajes sin pagar (en inglés)", "https://consumer.ftc.gov/consumer-alerts/2025/01/got-text-about-unpaid-tolls-its-probably-scam"],
-    correos: ["Correos: qué es el phishing", "https://www.correos.es/es/es/atencion-al-cliente/seguridad-de-la-informacion/phishing"]
+    correos: ["Correos: qué es el phishing", "https://www.correos.es/es/es/atencion-al-cliente/seguridad-de-la-informacion/phishing"],
+    efectivo: ["FTC: llamadas falsas de su presidente, 17 de diciembre de 2026 (en inglés)", "https://consumer.ftc.gov/consumer-alerts/2026/12/scammers-are-still-pretending-be-chairman-andrew-ferguson"],
+    donacion: ["FTC: colectas falsas que imitan a organizaciones reales, 28 de diciembre de 2026 (en inglés)", "https://consumer.ftc.gov/consumer-alerts/2026/12/scammers-impersonate-real-charities-crowdfunding-sites"]
   }
 };

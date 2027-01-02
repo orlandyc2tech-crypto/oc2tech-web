@@ -58,6 +58,10 @@ const PRUEBAS = {
       ["Mamá, perdí el celular, este es mi número nuevo. Necesito que me transfieras 300 dólares hoy", "familiar"],
       ["SunPass: su recarga de $10 fue aprobada. Gracias.", ""], ["El peaje de la autopista cuesta 3 dólares", ""],
       ["Depósito de $500 recibido. Saldo: $1,200", ""], ["Su pedido de Amazon llega hoy. Sígalo en https://www.amazon.com/orders", ""],
+      ["Le habla el presidente de la FTC. Hay un fraude en su cuenta: ponga todo su dinero en una caja de zapatos y mándela por correo para protegerlo", "efectivo"],
+      ["Banco Ceiba: puede retirar o depositar efectivo en la caja de su sucursal. Mande a un familiar si no puede ir", ""],
+      ["Ayude a las familias del incendio. Done hoy, solo aceptamos tarjetas de regalo o bitcoin", "donacion"],
+      ["Gracias por su donación de $25. Le enviamos el recibo por correo. Puede donar otra vez en nuestra página con tarjeta o cheque", ""],
       ["Su recibo de luz de $120.50 vence el 5 de enero", ""], ["Cita con el dentista mañana a las 9. Responda C para confirmar.", ""]
     ];
     return l.map(([t, id]) => { const ids = w.EM.revisar({ texto: t, marcadas: [], nada: false }).senales.map(s => s.id); return caso(t, ids[0], id ? ids.includes(id) : !ids.length, "salió: " + (ids.join(", ") || "nada")); });
