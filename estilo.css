@@ -148,6 +148,7 @@
   }
   .btn-primary { background: var(--btn-bg); color: var(--btn-fg); }
   .btn-primary:hover { background: var(--btn-hover); }
+  .btn-linea, .article a.btn-linea { border: 1.5px solid currentColor; color: inherit; }
   .btn-ghost { border: 1.5px solid var(--hd-fg); color: var(--hd-fg); }
   .btn-ghost:hover { background: rgba(234, 241, 251, 0.1); }
 
@@ -200,7 +201,8 @@
   .article { padding-block: clamp(28px, 5vw, 56px) clamp(56px, 9vw, 108px); }
   .article .wrap { max-width: 764px; }
   .article a { color: inherit; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
-  .article a.btn { color: var(--btn-fg); text-decoration: none; }
+  .article a.btn:not(.btn-linea) { color: var(--btn-fg); }
+  .article a.btn { text-decoration: none; }
   .article .meta a { white-space: nowrap; } /* el nombre no se parte: así no cambia de línea cuando llegan las letras */
   .back { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 20px; font-weight: 600; }
   .article h1 { margin: 12px 0 16px; font-family: var(--display); font-weight: 700; font-size: clamp(2rem, 6.4vw, 3.1rem); line-height: 1.08; letter-spacing: -0.015em; text-wrap: balance; }
@@ -548,7 +550,7 @@
   /* Pestaña de OC2 Tech Hub: botón en computadora, franja sobre el menú en celular */
 
   /* Portada con cuatro herramientas y enlace a todas */
-  .ver-todas { margin: 32px 0 0; }
+  .ver-todas { display: flex; flex-wrap: wrap; gap: 12px; margin: 32px 0 0; }
   @media (min-width: 720px) { .con-estreno .compactas { grid-template-columns: 1fr 1fr 1fr; } .con-estreno .compactas .card h3 { font-size: 1.3rem; } }
   @media (max-width: 719px) { .masthead { padding-bottom: 22px; } .masthead .actions { margin-top: 16px; } .reciente { padding-top: 22px; } .reciente h2 { margin-bottom: 14px; } }
 
@@ -556,6 +558,7 @@
   .todas h1 { margin: 0 0 12px; font-family: var(--display); font-weight: 700; font-size: clamp(2rem, 6.4vw, 3.1rem); line-height: 1.08; letter-spacing: -0.015em; }
   .todas { padding-top: clamp(28px, 5vw, 56px); }
   .todas .intro { margin-bottom: 24px; }
+  .todas .intro a { color: inherit; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
   .buscar label { display: block; margin-bottom: 8px; font-weight: 600; }
   .buscar input { width: 100%; max-width: 460px; min-height: 48px; padding: 10px 14px; border: 1.5px solid var(--muted); border-radius: 8px; background: var(--bg); color: var(--silk); font: 500 1rem var(--body); }
   .buscar input::placeholder { color: var(--muted); opacity: 1; }
