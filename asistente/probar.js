@@ -88,6 +88,8 @@ por que mi disco de 1 tb marca 931 gb | +articulos/disco-1tb-931gb.html
 ¿Cuánta batería trae el Oppo A7 Ultra? | +articulos/bateria-silicio-carbono.html
 ¿BYD maneja solo en la ciudad? | +articulos/byd-manejo-ciudad-gratis.html
 ¿Qué es el LiDAR? | +articulos/byd-manejo-ciudad-gratis.html
+¿Por qué el frío apaga mi teléfono? | +articulos/frio-bateria-telefono.html
+¿Puedo cargar el teléfono helado? | +articulos/frio-bateria-telefono.html
 ¿Cuáles son las nueve herramientas? | +articulos/herramientas-cuando-no-comprar.html
 ¿Quién hizo esta página? | +articulos/herramientas-cuando-no-comprar.html
 ¿Por qué un código QR roto sigue funcionando? | +articulos/codigo-qr-roto.html
