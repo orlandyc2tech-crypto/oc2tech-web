@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CES 2027: lo oficial y lo filtrado, por marca | OC²Tech</title>
+<meta name="description" content="CES 2027 marca por marca: lo oficial, lo filtrado y lo que falta por saber, con fuente y fecha. Horarios en hora de Miami y los últimos cambios.">
+<link rel="preload" href="../letras/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../letras/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../estilo.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CES 2027, marca por marca: lo oficial y lo filtrado">
+<meta property="og:description" content="CES 2027 marca por marca: lo oficial, lo filtrado y lo que falta por saber, con fuente y fecha. Horarios en hora de Miami y los últimos cambios.">
+<meta property="og:image" content="https://oc2techhub.com/img/articulos/ces-2027.webp">
+<link rel="canonical" href="https://oc2techhub.com/ces-2027/">
+<meta property="og:url" content="https://oc2techhub.com/ces-2027/">
+<meta property="og:site_name" content="OC²Tech">
+<meta property="og:locale" content="es_US">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2027-01-02">
+<meta property="article:modified_time" content="2027-01-02">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "CES 2027, marca por marca: lo oficial, lo filtrado y lo que falta por saber",
+ "description": "CES 2027 marca por marca: lo oficial, lo filtrado y lo que falta por saber, con fuente y fecha. Horarios en hora de Miami y los últimos cambios.",
+ "image": [
+  "https://oc2techhub.com/img/articulos/ces-2027.webp"
+ ],
+ "datePublished": "2027-01-02",
+ "dateModified": "2027-01-02",
+ "inLanguage": "es",
+ "mainEntityOfPage": "https://oc2techhub.com/ces-2027/",
+ "author": {
+  "@type": "Person",
+  "@id": "https://oc2techhub.com/sobre.html#orlandy",
+  "name": "Orlandy Concepción",
+  "url": "https://oc2techhub.com/sobre.html",
+  "image": "https://oc2techhub.com/img/perfil.webp",
+  "sameAs": [
+   "https://www.youtube.com/@oc2tech-z7y",
+   "https://www.instagram.com/oc2tech/",
+   "https://www.tiktok.com/@oc2tech",
+   "https://www.facebook.com/profile.php?id=61575388315237"
+  ]
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://oc2techhub.com/#organizacion",
+  "name": "OC²Tech",
+  "url": "https://oc2techhub.com/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://oc2techhub.com/img/perfil.webp",
+   "width": 480,
+   "height": 480
+  },
+  "sameAs": [
+   "https://www.youtube.com/@oc2tech-z7y",
+   "https://www.instagram.com/oc2tech/",
+   "https://www.tiktok.com/@oc2tech",
+   "https://www.facebook.com/profile.php?id=61575388315237"
+  ],
+  "email": "admin@oc2techhub.com"
+ }
+}
+</script>
+<link rel="icon" href="../img/perfil.webp">
+<style>
+  .cambios { margin: 0 0 36px; padding: 20px 18px 6px; border-radius: 12px; background: var(--bg-alt); }
+  .article .cambios h2 { margin: 0 0 14px; }
+  .cambios ul { margin: 0; padding: 0; list-style: none; }
+  .cambios li { margin: 0 0 14px; }
+  .cambios time { display: block; color: var(--muted); font-size: 0.9rem; }
+  .horas small { display: block; color: var(--muted); font-size: 0.85rem; }
+  .marca { border-top: 1px solid var(--line); scroll-margin-top: calc(var(--cab) + 12px); }
+  .marca:last-of-type { border-bottom: 1px solid var(--line); margin-bottom: 36px; }
+  .marca summary { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 12px; padding-block: 12px; list-style: none; }
+  .marca summary::-webkit-details-marker { display: none; }
+  .marca summary::after { content: "+"; grid-column: 2; grid-row: 1 / 3; font-size: 1.6rem; font-weight: 400; line-height: 1; }
+  .marca[open] summary::after { content: "−"; }
+  .article .marca h2 { margin: 0; font-size: 1.35rem; }
+  .marca summary span { grid-column: 1; color: var(--muted); font-size: 0.95rem; font-weight: 400; }
+  .article .marca h3 { display: inline-block; margin: 10px 0 8px; padding: 2px 10px; border: 1.5px solid var(--line); border-radius: 6px; font: 600 0.95rem var(--body); }
+  .article .marca .ofi { border-color: var(--focus); }
+  .article .marca .fil { border-color: var(--accent); }
+  .article .marca .fal { border-style: dashed; border-color: var(--muted); }
+  .marca ul { margin: 0 0 12px; padding-left: 1.2em; }
+  .marca li { margin-bottom: 10px; }
+</style>
+</head>
+<body>
+
+<!-- cabecera: la escribe cabecera/poner.js, no cambiar aquí -->
+<header class="cabecera">
+  <div class="cab-fila">
+    <button class="cab-boton" id="cab-abrir" type="button" aria-haspopup="dialog" aria-label="Abrir el menú"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="cab-logo" href="../index.html"><img src="../img/perfil.webp" width="36" height="36" alt=""><span>OC²Tech</span></a>
+    <nav class="cab-nav" aria-label="Principal"><a href="../articulos/">Artículos</a><a href="../herramientas/">Herramientas</a><a href="../index.html#por-dentro">Por dentro</a><a href="../hub/">OC2 Tech Hub</a><a href="https://www.youtube.com/@oc2tech-z7y" target="_blank" rel="noopener noreferrer">YouTube</a><a href="../sobre.html">Sobre</a></nav>
+    <form class="cab-buscar" role="search"><input id="cab-pregunta" type="search" placeholder="Buscar en OC²Tech" aria-label="Buscar en OC²Tech" maxlength="200" autocomplete="off" enterkeyhint="search"></form>
+    <button class="cab-boton" id="cab-lupa" type="button" aria-haspopup="dialog" aria-label="Buscar en OC²Tech"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+  </div>
+</header>
+<script src="../cabecera/cabecera.js" defer></script>
+<!-- /cabecera -->
+
+<main class="article" data-fondo="procesador" data-hasta=".standfirst + *">
+  <div class="wrap">
+    <div class="ar-fila"><a class="back" href="../index.html">Volver a la portada</a><button type="button" class="compartir" data-compartir>Compartir</button></div>
+    <p class="meta">Especial, actualizado el 2 de enero de 2027. Por <a href="../sobre.html">Orlandy Concepción</a></p>
+    <h1>CES 2027, marca por marca: lo oficial, lo filtrado y lo que falta por saber</h1>
+    <p class="standfirst">La feria de Las Vegas abre del 6 al 9 de enero. Las marcas empiezan antes, el lunes 4. Cada dato lleva su fuente y su fecha.</p>
+    <section class="cambios" aria-labelledby="cambios">
+      <h2 id="cambios">Lo último que cambió</h2>
+      <ul>
+        <li><time>2 de enero</time>Nvidia puso hora: martes 5, 11:00 AM. Hablará de RTX Spark y de SHIELD TV, y su adelanto juega con el número 2. <a href="#nvidia">Ver Nvidia</a></li>
+        <li><time>1 de enero</time>Se filtra la ROG Zephyrus G16 de 2027, con Core Ultra Series 4 y hasta una RTX 5090 de laptop. Sin confirmar. <a href="#asus">Ver ASUS y ROG</a></li>
+        <li><time>30 de diciembre</time>Samsung muestra sus monitores Odyssey de 2027, de 32 a 57 pulgadas. No da precios. <a href="#samsung">Ver Samsung</a></li>
+        <li><time>29 de diciembre</time>LG anuncia las gram Pro: 17 pulgadas, RTX 5060 y 1,570 gramos. <a href="#lg">Ver LG</a></li>
+      </ul>
+    </section>
+    <h2 id="horarios">Los horarios, en hora de Miami</h2>
+    <p>Salen de las páginas y los comunicados de cada marca. Última revisión: 2 de enero.</p>
+    <div class="tabla horas"><table>
+      <thead><tr><th>Hora</th><th>Marca</th><th>Dónde se ve</th></tr></thead>
+      <tbody>
+        <tr><td><time datetime="2027-01-04T19:00-08:00">Lunes 4, 10:00&nbsp;PM</time></td><td><a href="#samsung">Samsung</a></td><td>YouTube y su página</td></tr>
+        <tr><td><time datetime="2027-01-05T08:00-08:00">Martes 5, 11:00&nbsp;AM</time></td><td><a href="#lg">LG</a></td><td>YouTube, X y su página</td></tr>
+        <tr><td><time datetime="2027-01-05T08:00-08:00">Martes 5, 11:00&nbsp;AM</time></td><td><a href="#nvidia">Nvidia</a></td><td>YouTube y Twitch</td></tr>
+        <tr><td><time datetime="2027-01-05T10:00-08:00">Martes 5, 1:00&nbsp;PM</time></td><td><a href="#amd">AMD</a></td><td>Su página</td></tr>
+        <tr><td><time datetime="2027-01-05T15:00-08:00">Martes 5, 6:00&nbsp;PM</time></td><td><a href="#intel">Intel</a></td><td>Su página</td></tr>
+        <tr><td><time datetime="2027-01-05T15:00-08:00">Martes 5, 6:00&nbsp;PM</time></td><td><a href="#hisense">Hisense</a></td><td>Su página</td></tr>
+        <tr><td><time datetime="2027-01-05T15:00-08:00">Martes 5, 6:00&nbsp;PM</time></td><td><a href="#asus">ASUS</a></td><td>YouTube y redes</td></tr>
+        <tr><td><time datetime="2027-01-05T16:00-08:00">Martes 5, 7:00&nbsp;PM</time></td><td><a href="#gigabyte">Gigabyte</a></td><td>En línea</td></tr>
+        <tr><td><time datetime="2027-01-05T19:00-08:00">Martes 5, 10:00&nbsp;PM</time></td><td><a href="#asus">ROG</a></td><td>YouTube y redes</td></tr>
+        <tr><td><time datetime="2027-01-06T10:40-08:00">Miércoles 6, 1:40&nbsp;PM</time></td><td><a href="#qualcomm">Qualcomm</a></td><td>Sin enlace todavía</td></tr>
+        <tr><td><time datetime="2027-01-06T17:00-08:00">Miércoles 6, 8:00&nbsp;PM</time></td><td><a href="#lenovo">Lenovo</a></td><td>En línea</td></tr>
+      </tbody>
+    </table></div>
+    <script>
+    /* Si el reloj de quien lee no es el de Miami, añade su hora; y marca lo que ya empezó */
+    (function () {
+      var f = function (d, z) { return new Intl.DateTimeFormat("es-US", { weekday: "long", day: "numeric", hour: "numeric", minute: "2-digit", hour12: true, timeZone: z }).format(d); };
+      document.querySelectorAll(".horas time").forEach(function (t) {
+        var d = new Date(t.dateTime), s = "";
+        if (f(d) !== f(d, "America/New_York")) s = "En su reloj: " + f(d);
+        if (d < new Date()) s = "Ya empezó";
+        if (s) { var x = document.createElement("small"); x.textContent = s; t.after(x); }
+      });
+    })();
+    </script>
+    <h2 id="marcas">Marca por marca</h2>
+    <p>Toquen una marca para abrirla. «Oficial» es lo que dijo la empresa, aunque lo cuente un medio. «Filtrado» puede cambiar o no salir nunca.</p>
+    <details class="marca" id="samsung">
+      <summary><h2>Samsung</h2><span>Lunes 4, 10:00&nbsp;PM</span></summary>
+      <h3 class="ofi">Oficial</h3>
+      <ul>
+        <li>Presenta su línea de 2027 en «The First Look». Habla TM Roh y habrá novedades de televisores, electrodomésticos y móviles. <a href="https://news.samsung.com/global/invitation-samsung-electronics-to-unveil-wide-range-of-new-products-for-2027-at-the-first-look">Samsung, 3 dic</a>.</li>
+        <li>Ya enseñó monitores Odyssey de 32 a 57 pulgadas. El Neo G9 de 57 llega a 240 Hz con 7,680 x 2,160 puntos y a 360 Hz con la mitad en cada eje. <a href="https://news.samsung.com/global/samsung-to-showcase-new-odyssey-gaming-monitor-lineup-at-ces-2027">Samsung, 30 dic</a>.</li>
+        <li>TM Roh adelantó un dispositivo nuevo de compañía con IA, sin decir qué es. <a href="https://www.sammobile.com/news/tm-roh-ai-privacy-new-companion-device-coming-ces-2027">SamMobile, 22 dic</a>.</li>
+      </ul>
+      <h3 class="fil">Filtrado</h3>
+      <ul>
+        <li>Un robot humanoide propio, con 20 motores en cada mano. Lo publicó <a href="https://www.koreajoongangdaily.com/business/samsungs-humanoid-to-show-its-hand-at-ces/13009674">Korea JoongAng Daily, 10 dic</a>, que el 29 de diciembre <a href="https://www.koreajoongangdaily.com/business/hands-legs-and-a-twist-koreas-humanoids-gear-up-for-ces-2027/13038328">aclaró que Samsung no lo ha confirmado</a>.</li>
+      </ul>
+      <h3 class="fal">Falta por saber</h3>
+      <p>Modelos y precios de los televisores de 2027, y precio y fecha de los monitores.</p>
+    </details>
+    <details class="marca" id="lg">
+      <summary><h2>LG</h2><span>Martes 5, 11:00&nbsp;AM</span></summary>
+      <h3 class="ofi">Oficial</h3>
+      <ul>
+        <li>Mostrará por primera vez en dos piernas a CLOiD, su robot humanoide. <a href="https://www.lg.com/global/newsroom/news/corporate/lg-electronics-to-showcase-lifes-good-where-physical-ai-moves-life-forward-at-ces-2027/">LG, 1 dic</a>.</li>
+        <li>Televisor MRGB99 de 116 pulgadas, con luz roja, verde, azul y cian. Declara hasta 130% del espacio de color BT.2020 y 180 Hz. Es cifra de LG, no de una prueba. <a href="https://www.lg.com/my/about-lg/press-and-media/lg-electronics-unveils-quad-color-micro-rgb-ai-tv-featuring-worlds-first-ultra-density-rgb-color-tech-with-quad-color-enhancer/">LG, 16 dic</a>.</li>
+        <li>Laptops gram Pro de 2027. La de 17 pulgadas lleva una RTX 5060 y pesa 1,570 gramos; la de 14 pesa 950. <a href="https://www.lg.com/global/newsroom/news/media-entertainment-solution/lg-electronics-to-unveil-lg-gram-pro-lineup-led-by-worlds-lightest-17-inch-aerominum-laptop-at-ces-2027/">LG, 29 dic</a>.</li>
+      </ul>
+      <h3 class="fil">Filtrado</h3>
+      <p>Nada que hayamos podido contrastar.</p>
+      <h3 class="fal">Falta por saber</h3>
+      <p>Precio y fecha del televisor y de las laptops, y si CLOiD se venderá. Del OLED C7, LG no ha dicho nada.</p>
+    </details>
+    <details class="marca" id="nvidia">
+      <summary><h2>Nvidia</h2><span>Martes 5, 11:00&nbsp;AM</span></summary>
+      <h3 class="ofi">Oficial</h3>
+      <ul>
+        <li>Estrena el video «GeForce On» en YouTube y Twitch. Promete novedades de juegos RTX, GeForce NOW, RTX Spark, SHIELD TV y productos de sus socios. <a href="https://www.nvidia.com/en-us/geforce/news/geforce-on-ces-2027-announcements-january-5-2027/">Nvidia, 2 ene</a>.</li>
+        <li>Publicó un adelanto con la frase «Love NVIDIA SHIELD TV? We do 2». No dice que haya un equipo nuevo ni da su nombre. <a href="https://www.notebookcheck.net/Nvidia-hints-at-Shield-TV-successor-and-promises-a-first-look-at-what-s-next-on-January-5-at-CES.1494928.0.html">Notebookcheck, 2 ene</a>.</li>
+        <li>Su <a href="https://www.nvidia.com/en-us/events/ces/">página del CES</a> no anuncia una conferencia de Jensen Huang.</li>
+      </ul>
+      <h3 class="fil">Filtrado</h3>
+      <ul>
+        <li>Huang hablaría el martes 5, de 3:00 a 4:00 PM, ante periodistas y analistas. Lo dice una fuente sin nombre a <a href="https://www.yahoo.com/news/politics/articles/jensen-huang-attend-ces-2027-182834132.html">Mashable, 22 dic</a>. <a href="https://www.pcguide.com/pro/news-pro/nvidia-ceo-jensen-huang-reportedly-set-to-appear-at-ces-2027-next-month-as-a-featured-guest/">The Information ya había contado</a> que iría a la feria.</li>
+        <li>El nuevo SHIELD TV tendría 4 GB de RAM y leería video AV1. Sale de rastros en código de Google, según <a href="https://wccftech.com/nvidia-makes-shield-tv-2-official">Wccftech, 2 ene</a>.</li>
+      </ul>
+      <h3 class="fal">Falta por saber</h3>
+      <p>Si habrá una tarjeta gráfica nueva. Nvidia no la promete ni la descarta.</p>
+    </details>
+    <details class="marca" id="amd">
+      <summary><h2>AMD</h2><span>Martes 5, 1:00&nbsp;PM</span></summary>
+      <h3 class="ofi">Oficial</h3>
+      <ul>
+        <li>Presenta Jack Huynh, que dirige computación y gráficas. Temas: PC, juegos, robots, centros de datos y autos. <a href="https://www.amd.com/en/corporate/events/ces.html">AMD</a>, leído el 2 de enero.</li>
+        <li>Gigabyte mostrará una AORUS Master con «Ryzen AI de próxima generación», sin decir el modelo. <a href="https://wccftech.com/gigabyte-teases-amd-next-gen-ryzen-ai-processor-powered-aorus-master-laptop/">Wccftech, 23 dic</a>.</li>
+      </ul>
+      <h3 class="fil">Filtrado</h3>
+      <ul>
+        <li>Los chips para laptop se llamarían Ryzen AI 500 y usarían núcleos Zen 6, con el nombre interno Medusa Point. Salen de bases de datos de pruebas, resume <a href="https://finance.biggo.com/news/9b87e794-536a-43ce-a11e-4bf74701df2a">BigGo, 1 dic</a>.</li>
+        <li>Una versión llegaría a 22 núcleos. La marca china Mechrevo lo insinuó con un cartel de 44 hilos, cuenta <a href="https://pccentral.net/mechrevo-amd-medusa-point-22-core-44-thread-laptops-ces-2027/">PC Central, 30 dic</a>.</li>
+      </ul>
+      <h3 class="fal">Falta por saber</h3>
+      <p>Nombres, núcleos, precios y fecha de venta. AMD no ha confirmado ninguno.</p>
+    </details>
+    <details class="marca" id="intel">
+      <summary><h2>Intel</h2><span>Martes 5, 6:00&nbsp;PM</span></summary>
+      <h3 class="ofi">Oficial</h3>
+      <ul>
+        <li>Evento de dos horas y media, con transmisión en su página. El aviso habla de IA, PC y robots y no nombra productos. <a href="https://www.intel.com/content/www/us/en/newsroom/news/corporate/ces-2027-media-alert.html">Intel, 30 nov</a>.</li>
+        <li>La familia Nova Lake se llamará Core Ultra Series 4, y su director, Lip-Bu Tan, dijo que contaría más en el CES. <a href="https://www.club386.com/intel-nova-lake-guide/">Club386, 31 dic</a>.</li>
+        <li>Gigabyte enseñará placas Z990 para esos procesadores. <a href="https://www.gigabyte.com/press/news/2480">Gigabyte, 16 dic</a>.</li>
+      </ul>
+      <h3 class="fil">Filtrado</h3>
+      <ul>
+        <li>Presentación el 5 de enero, estreno completo en febrero y tiendas en marzo, según el filtrador Jaykihn, citado por <a href="https://www.club386.com/intel-nova-lake-guide/">Club386</a>. <a href="https://finance.biggo.com/news/cd326149-9c3e-4a2b-ac9b-fc80d99272f5">BigGo</a> habla de finales de febrero en Berlín, pero la fuente es la misma persona.</li>
+      </ul>
+      <h3 class="fal">Falta por saber</h3>
+      <p>Fecha de venta, precios y modelos de escritorio.</p>
+    </details>
+    <details class="marca" id="asus">
+      <summary><h2>ASUS y ROG</h2><span>Martes 5, 6:00 y 10:00&nbsp;PM</span></summary>
+      <h3 class="ofi">Oficial</h3>
+      <ul>
+        <li>ASUS presenta a las 6:00 PM. Ya adelantó en video una Zenbook DUO nueva, sin datos. <a href="https://www.prnewswire.com/news-releases/asus-to-showcase-its-vision-for-an-agentic-ai-future-at-ces-2027-and-preview-new-zenbook-duo-302974745.html">ASUS, 28 dic</a>.</li>
+        <li>ROG, su marca de juegos, va a las <a href="https://rog.asus.com/event/ces/">10:00 PM</a>.</li>
+        <li>Cinco monitores OLED de ROG. El PG32UCDN, de 31.5 pulgadas, va a 360 Hz en 4K y sale a principios de 2027. <a href="https://www.mynewsdesk.com/de/asus-dach/pressreleases/eng-rog-announces-next-gen-oled-gaming-monitors-for-ces-2027-3491096">ROG, 22 dic</a>.</li>
+      </ul>
+      <h3 class="fil">Filtrado</h3>
+      <ul>
+        <li>ROG Zephyrus G16 con Core Ultra Series 4, hasta una RTX 5090 de laptop, 64 GB de memoria y Thunderbolt 5. Sale de una lámina sin confirmar, según <a href="https://www.hardwarecooking.fr/asus-rog-zephyrus-g16-g14-2027-fuite/">Hardware Cooking, 2 ene</a> y <a href="https://journalarta.com/en/2027/01/02/asus-rog-zephyrus-g16-2027-leaked-specifications/">Journalarta, 1 ene</a>.</li>
+      </ul>
+      <h3 class="fal">Falta por saber</h3>
+      <p>Qué son las «tarjetas gráficas de próxima generación» que ASUS <a href="https://www.techpowerup.com/355806/asus-promises-next-generation-graphics-cards-for-ces-2027">mencionó en un comunicado</a> el 14 de diciembre, y los precios de los monitores.</p>
+    </details>
+    <details class="marca" id="hisense">
+      <summary><h2>Hisense</h2><span>Martes 5, 6:00&nbsp;PM</span></summary>
+      <h3 class="ofi">Oficial</h3>
+      <ul>
+        <li>Televisor RGB MiniLED con cian en la luz trasera y también en el panel. Hisense dice que es el primero del mundo. <a href="https://www.prnewswire.com/news-releases/hisense-to-unveil-worlds-first-multi-primary-rgb-miniled-tv-at-ces-2027-302974724.html">Hisense, 24 dic</a>.</li>
+      </ul>
+      <h3 class="fil">Filtrado</h3>
+      <p>Nada que hayamos podido contrastar.</p>
+      <h3 class="fal">Falta por saber</h3>
+      <p>Tamaños, brillo, precio y en qué países se venderá.</p>
+    </details>
+    <details class="marca" id="tcl">
+      <summary><h2>TCL</h2><span>Sin conferencia en su comunicado</span></summary>
+      <h3 class="ofi">Oficial</h3>
+      <ul>
+        <li>Estrena un televisor SQD-Mini LED de 115 pulgadas y un monitor con la misma tecnología. También lleva teléfonos NXTPAPER y gafas RayNeo. Su puesto abre del 6 al 9. <a href="https://www.prnewswire.com/news-releases/tcl-to-showcase-ai-for-real-at-ces-2027-expanding-the-frontiers-of-ai-through-display-innovation-and-an-evolving-intelligent-ecosystem-302967271.html">TCL, 15 dic</a>.</li>
+      </ul>
+      <h3 class="fil">Filtrado</h3>
+      <p>Nada que hayamos podido contrastar.</p>
+      <h3 class="fal">Falta por saber</h3>
+      <p>Brillo, zonas de luz, precio y fecha.</p>
+    </details>
+    <details class="marca" id="gigabyte">
+      <summary><h2>Gigabyte</h2><span>Martes 5, 7:00&nbsp;PM</span></summary>
+      <h3 class="ofi">Oficial</h3>
+      <ul>
+        <li>Evento en línea. Muestra la AI TOP AERO, con hasta 128 GB de memoria compartida, y una RTX 5090 externa de 32 GB por Thunderbolt 5. <a href="https://www.gigabyte.com/press/news/2480">Gigabyte, 16 dic</a>.</li>
+      </ul>
+      <h3 class="fil">Filtrado</h3>
+      <p>Nada que hayamos podido contrastar.</p>
+      <h3 class="fal">Falta por saber</h3>
+      <p>Precios y fechas de todo lo anterior.</p>
+    </details>
+    <details class="marca" id="msi">
+      <summary><h2>MSI</h2><span>Sin hora de evento encontrada</span></summary>
+      <h3 class="ofi">Oficial</h3>
+      <ul>
+        <li>Cuatro monitores QD-OLED. Los de 27 pulgadas van a 400 Hz en 1440p, 520 Hz en 1080p y 750 Hz en 720p. <a href="https://www.club386.com/msi-rgb-stripe-qd-oled-multi-mode-ces-2027/">Club386, 18 dic</a>.</li>
+      </ul>
+      <h3 class="fil">Filtrado</h3>
+      <p>Nada que hayamos podido contrastar.</p>
+      <h3 class="fal">Falta por saber</h3>
+      <p>Precio y fecha de los monitores.</p>
+    </details>
+    <details class="marca" id="lenovo">
+      <summary><h2>Lenovo</h2><span>Miércoles 6, 8:00&nbsp;PM</span></summary>
+      <h3 class="ofi">Oficial</h3>
+      <ul>
+        <li>Lenovo Tech World, en la Sphere de Las Vegas. Estarán Lisa Su, de AMD, y Lip-Bu Tan, de Intel. No nombra productos. <a href="https://news.lenovo.com/pressroom/press-releases/tech-world-ces-2027-yann-lecun-lisa-su-lip-bu-tan-david-beckham-sphere/">Lenovo, 10 dic</a>.</li>
+      </ul>
+      <h3 class="fil">Filtrado</h3>
+      <ul>
+        <li>Legion Go 2 con el chip Arc G3 Extreme de Intel en lugar de AMD. Filtración de Windows Latest, vía <a href="https://www.notebookcheck.net/Lenovo-releasing-Legion-Go-2-refresh-with-over-50-faster-performance-than-older-model.1478953.0.html">Notebookcheck, 15 dic</a>.</li>
+        <li>Una Yoga plegable de 11.6 pulgadas y 449 gramos con Windows. Sería un concepto, no un producto a la venta. Mismo origen, vía <a href="https://www.notebookcheck.net/Lenovo-Yoga-foldable-tablet-leaks-with-Windows-support-and-11-6-inch-display.1485433.0.html">Notebookcheck, 22 dic</a>.</li>
+      </ul>
+      <h3 class="fal">Falta por saber</h3>
+      <p>Si se presentan, a qué precio y cuándo.</p>
+    </details>
+    <details class="marca" id="motorola">
+      <summary><h2>Motorola</h2><span>Miércoles 6, sin hora publicada</span></summary>
+      <h3 class="ofi">Oficial</h3>
+      <ul>
+        <li>Presenta un plegable que se abre a lo ancho. Lo <a href="https://www.androidcentral.com/phones/motorola/motorola-gives-its-razr-flex-27-foldable-another-official-tease-ahead-of-ces">anunció en su cuenta de X</a>, según Android Central, 15 dic.</li>
+        <li>Cerrado mide 110.8 x 76.25 x 12.59 milímetros. Lo publicó Motorola Japón, recoge <a href="https://9to5google.com/2026/12/28/motorola-razr-flex-iphone-duo-size-teaser/">9to5Google, 28 dic</a>.</li>
+      </ul>
+      <h3 class="fil">Filtrado</h3>
+      <ul>
+        <li>Pantallas de 6.92 y 4.97 pulgadas y batería de 5,000 mAh, por una ficha de la tienda Fnac que recoge <a href="https://www.androidheadlines.com/2026/12/motorola-razr-flex-27-leak-price-specs-39-images.html">Android Headlines, 16 dic</a>.</li>
+        <li>Desde $1,799.99 en Estados Unidos con 256 GB, según Dealabs, vía <a href="https://androidauthority.com/motorola-razr-flex-27-us-price-leak-3748132/">Android Authority, 18 dic</a>.</li>
+      </ul>
+      <h3 class="fal">Falta por saber</h3>
+      <p>Precio oficial, países y fecha de venta.</p>
+    </details>
+    <details class="marca" id="alienware">
+      <summary><h2>Alienware</h2><span>Sin hora: «en enero»</span></summary>
+      <h3 class="ofi">Oficial</h3>
+      <ul>
+        <li>Prepara una laptop de juegos muy delgada y prometió detalles en enero. <a href="https://hothardware.com/news/alienware-shows-off-rtx-gaming-laptop-nova-lake-ces">HotHardware, 14 dic</a>.</li>
+      </ul>
+      <h3 class="fil">Filtrado</h3>
+      <p>Nada que hayamos podido contrastar.</p>
+      <h3 class="fal">Falta por saber</h3>
+      <p>Si sale en el CES, el nombre, la gráfica y el precio.</p>
+    </details>
+    <details class="marca" id="qualcomm">
+      <summary><h2>Qualcomm</h2><span>Miércoles 6, 1:40&nbsp;PM</span></summary>
+      <h3 class="ofi">Oficial</h3>
+      <ul>
+        <li>Conversación con su director, Cristiano Amon, sobre IA y dispositivos. <a href="https://www.ces.tech/schedule/ces-foundry-keynote-what-happens-when-everything-becomes-intelligent">CES</a>, leído el 2 de enero. No está anunciada como lanzamiento.</li>
+      </ul>
+      <h3 class="fil">Filtrado</h3>
+      <p>Nada que hayamos podido contrastar.</p>
+      <h3 class="fal">Falta por saber</h3>
+      <p>Si traerá algún chip nuevo.</p>
+    </details>
+    <script>
+    /* Un enlace a #lg abre esa marca */
+    (function () {
+      var abrir = function () { var d = document.getElementById(location.hash.slice(1)); if (d && d.matches(".marca")) { d.open = true; d.scrollIntoView(); } };
+      addEventListener("hashchange", abrir); abrir();
+      document.addEventListener("click", function (e) { var a = e.target.closest('a[href^="#"]'); if (a && a.hash === location.hash) abrir(); });
+    })();
+    </script>
+    <h2 id="no-van">Quién no va</h2>
+    <p>Sony no tendrá puesto en el CES 2027. Se lo dijo a Bloomberg el 28 de septiembre, recoge <a href="https://www.shacknews.com/article/150855/sony-skipping-ces-2027">Shacknews</a>. No esperen ahí una PS6.</p>
+
+    <aside class="con-herr" aria-label="Artículo relacionado">
+      <p><b>¿Comprar ahora o esperar?</b> La respuesta cambia según el producto. Está en otro artículo, con precios.</p>
+      <a class="btn btn-primary" href="../articulos/comprar-ahora-o-ces-2027.html">Ver qué conviene</a>
+    </aside>
+
+    <p class="ar-fin"><button type="button" class="compartir" data-compartir>Compartir este especial</button></p>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>© 2027 OC²Tech</p>
+    <nav aria-label="Pie de página"><a href="../sobre.html">Sobre OC²Tech</a><a href="mailto:admin@oc2techhub.com">Contacto</a><a href="../privacidad.html">Privacidad</a><a href="../correcciones.html">Correcciones</a><a href="../hub/">OC2 Tech Hub</a></nav>
+  </div>
+</footer>
+
+<script src="../js/compartir.js" defer></script>
+<script src="../js/fondo.js" defer></script>
+<script src="../asistente/boton.js" defer></script>
+</body>
+</html>

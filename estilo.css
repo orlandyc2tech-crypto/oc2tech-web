@@ -635,3 +635,8 @@
   /* Sin JavaScript estos botones no harían nada */
   @media (scripting: none) { .compartir, .todas .filtros, .todas .buscar { display: none; } }
   @media print { .compartir, .comparte { display: none; } }
+
+  /* Bloque de un especial en la portada (se quita al terminar) */
+  .especial { padding-block: 28px; background: var(--bg-alt); }
+  .especial h2 { margin-bottom: 8px; }
+  .especial p { margin: 0 0 16px; color: var(--muted); }

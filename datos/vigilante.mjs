@@ -113,6 +113,18 @@ function calendario() {
   for (const a of [...vig, ...otros]) if (a.proximo < hace3) fallo(g, `${a.id} tocaba revisarlo el ${a.proximo}`);
   for (const f of paginas.filter(esArticulo)) if (!vig.some(a => f === `articulos/${a.id}.html`)) fallo(g, `${f} no está en datos/vigilancia.json`);
 }
+/* Especial del CES: cada marca con sus 3 partes, cada dato con su enlace, y los horarios llevan a una marca que existe */
+function especial() {
+  const g = "Especial CES", h = leer("ces-2027/index.html"), ids = [];
+  for (const [, id, d] of h.matchAll(/<details class="marca" id="([\w-]+)">([\s\S]*?)<\/details>/g)) {
+    ids.push(id);
+    for (const c of ["ofi", "fil", "fal"]) if (d.split(`<h3 class="${c}">`).length !== 2) fallo(g, `${id}: le falta una de las 3 partes`);
+    for (const [, li] of d.matchAll(/<li>([\s\S]*?)<\/li>/g)) if (!/href="https:/.test(li)) fallo(g, `${id}: dato sin fuente: «${li.slice(0, 60)}»`);
+  }
+  if (!ids.length) fallo(g, "no hay marcas");
+  for (const [, a] of h.matchAll(/href="#([\w-]+)"/g)) if (!ids.includes(a)) fallo(g, `un enlace lleva a #${a}, que no existe`);
+  for (const [, t] of h.matchAll(/<time datetime="([^"]+)"/g)) if (isNaN(new Date(t))) fallo(g, `hora mal escrita: ${t}`);
+}
 function palabras() {
   const no = /hecho confirmado|inferencia técnica|es importante destacar|en conclusión|adentrémonos|desentrañar/i;
   for (const f of archivos.filter(x => /\.(html|js)$/.test(x) && !x.startsWith("lib/"))) { const m = leer(f).match(no); if (m) fallo("Palabras vetadas", `${f}: «${m[0]}»`); }
@@ -273,7 +285,7 @@ async function personaje(nav, base) {
 /* Guarapo nunca tapa un botón ni un enlace: ni su globo al saludar, ni él cuando la página se queda quieta.
    Se mira punto por punto qué hay debajo. De un enlace o botón grande (una tarjeta, la miniatura del video) cuenta su texto. */
 async function sinTapar(nav, base) {
-  const LISTA = ["index.html", "articulos/", "articulos/frio-bateria-telefono.html", "articulos/primer-dia-tecnologia.html", "articulos/comprar-ahora-o-ces-2027.html", "herramientas/", "internet/", "estafa/"];
+  const LISTA = ["index.html", "articulos/", "articulos/frio-bateria-telefono.html", "articulos/primer-dia-tecnologia.html", "articulos/comprar-ahora-o-ces-2027.html", "ces-2027/", "herramientas/", "internet/", "estafa/"];
   const cola = LISTA.flatMap(f => [[360, 640], [390, 844]].map(v => [f, v]));
   const casos = cola.length;
   const mira = () => {
@@ -757,7 +769,7 @@ async function velocidad() {
   if (n < 90) fallo("Velocidad de la portada", `${n} de 100 en celular (${notas.join(", ")}); el mínimo es 90`);
 }
 
-if (orden === "codigo") { ponerCabecera(true).mal.forEach(t => fallo("Cabecera", t)); paginas.forEach(etiquetas); lugares(); calendario(); palabras(); await Promise.all([programas(), navegador()]); await aplicacion(); }
+if (orden === "codigo") { ponerCabecera(true).mal.forEach(t => fallo("Cabecera", t)); paginas.forEach(etiquetas); lugares(); calendario(); especial(); palabras(); await Promise.all([programas(), navegador()]); await aplicacion(); }
 else if (orden === "aplicacion") await aplicacion();
 else if (orden === "vivo") await vivo();
 else if (orden === "semanal") { await enlacesExternos(); await velocidad(); }

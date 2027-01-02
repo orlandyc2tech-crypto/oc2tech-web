@@ -34,14 +34,14 @@ async function paginas() {
   for (const f of await readdir(join(RAIZ, "hub"), { withFileTypes: true })) if (f.isDirectory() && existsSync(join(RAIZ, "hub", f.name, "index.html"))) l.push(`hub/${f.name}/`);
   return l.filter(u => !FUERA.includes(u)).sort();
 }
-const tipoDe = u => u === "articulos/" ? "sitio" : u.startsWith("articulos/") ? "articulo" : u.startsWith("hub/") ? "empresa" : u.endsWith("/") ? "herramienta" : "sitio";
+const tipoDe = u => u === "articulos/" || u === "ces-2027/" ? "sitio" : u.startsWith("articulos/") ? "articulo" : u.startsWith("hub/") ? "empresa" : u.endsWith("/") ? "herramienta" : "sitio";
 
 /* ---------- Lo que corre dentro de cada página ---------- */
 /* Texto por secciones: [título de la sección, ancla, párrafo] */
 function leerSecciones(soloDe) {
   const limpio = e => { const c = e.cloneNode(true); c.querySelectorAll("svg,script,style,noscript,.sr,.oculto").forEach(x => x.remove()); return c.textContent.replace(/\s+/g, " ").trim(); };
   const base = soloDe ? document.querySelector(soloDe) : document.querySelector("main");
-  const SALTAR = "nav,form,button,aside,details,template,noscript,svg,[aria-hidden=true],[hidden],.seguir,.back,.meta,.cards,.btn,.pedir,.ad,.modelo,.hechos,.calcs,.filtros,.puertas,.carta,dialog";
+  const SALTAR = "nav,form,button,aside,details:not(.marca),template,noscript,svg,[aria-hidden=true],[hidden],.seguir,.back,.meta,.cards,.btn,.pedir,.ad,.modelo,.hechos,.calcs,.filtros,.puertas,.carta,dialog";
   const out = []; let titulo = "", ancla = "", h2 = "";
   const poner = (t, clase) => { if (t && t.length > 24) out.push([titulo, ancla, t, clase || ""]); };
   const andar = e => {

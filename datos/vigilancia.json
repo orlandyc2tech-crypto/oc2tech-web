@@ -26,6 +26,7 @@
     { "id": "disco-1tb-931gb", "ultimo": "2026-12-24", "proximo": "2027-06-24", "cada_dias": 180, "vigilar": ["Que los enlaces sigan abiertos", "Que Windows siga mostrando la cuenta binaria como GB"] }
   ],
   "otros": [
+    { "id": "ces-2027", "ultimo": "2027-01-02", "proximo": "2027-01-11", "cada_dias": 7, "vigilar": ["Del 4 al 9 de enero la actualiza el hilo de las 6 mejoras, con la aprobación de Neo cada día: el repaso diario no la toca", "El 11 de enero: pasar a pasado, quitar el bloque de la portada y dejar fija la página"] },
     { "id": "conviene-esperar", "ultimo": "2027-01-01", "proximo": "2027-01-10", "cada_dias": 30, "vigilar": ["CES 2027 termina el 9 de enero: poner al día «¿Conviene esperar?» en televisores/televisores.js, telefonos/telefonos.js, laptops/laptops.js y armador/armador.js con lo que se anunció, su fuente y su fecha"] }
   ]
 }
