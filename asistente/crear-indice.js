@@ -30,11 +30,11 @@ async function paginas() {
     if (f.isFile() && f.name.endsWith(".html")) l.push(f.name === "index.html" ? "" : f.name);
     if (f.isDirectory() && existsSync(join(RAIZ, f.name, "index.html"))) l.push(f.name + "/");
   }
-  for (const f of await readdir(join(RAIZ, "articulos"))) if (f.endsWith(".html")) l.push("articulos/" + f);
+  for (const f of await readdir(join(RAIZ, "articulos"))) if (f.endsWith(".html") && f !== "index.html") l.push("articulos/" + f);
   for (const f of await readdir(join(RAIZ, "hub"), { withFileTypes: true })) if (f.isDirectory() && existsSync(join(RAIZ, "hub", f.name, "index.html"))) l.push(`hub/${f.name}/`);
   return l.filter(u => !FUERA.includes(u)).sort();
 }
-const tipoDe = u => u.startsWith("articulos/") ? "articulo" : u.startsWith("hub/") ? "empresa" : u.endsWith("/") ? "herramienta" : "sitio";
+const tipoDe = u => u === "articulos/" ? "sitio" : u.startsWith("articulos/") ? "articulo" : u.startsWith("hub/") ? "empresa" : u.endsWith("/") ? "herramienta" : "sitio";
 
 /* ---------- Lo que corre dentro de cada página ---------- */
 /* Texto por secciones: [título de la sección, ancla, párrafo] */

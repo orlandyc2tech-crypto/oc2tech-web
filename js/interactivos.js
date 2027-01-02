@@ -1,4 +1,4 @@
-// Gráficas, calculadoras y filtros de la página. Cada bloque se activa solo si
+// Gráficas, calculadoras y videos de la página. Cada bloque se activa solo si
 // existe en el HTML; sin JavaScript queda el contenido fijo que trae la página.
 
 const $ = (s, d = document) => d.querySelector(s);
@@ -27,21 +27,12 @@ $$('.video').forEach((b) => b.addEventListener('click', () => {
   f.focus();
 }));
 
-/* ---------- filtros de la portada ---------- */
+/* ---------- enlaces de antes a un tema: index.html#articulos-hardware ---------- */
 
-const filtros = $$('.filtros button');
-filtros.forEach((b) => b.addEventListener('click', () => {
-  activar(filtros, b);
-  $$('.cards [data-tema]').forEach((c) => { c.hidden = b.dataset.filtro !== 'todos' && c.dataset.tema !== b.dataset.filtro; });
-}));
-
-/* El menú de la cabecera lleva directo a una categoría: #articulos-hardware */
-const categoria = () => {
-  const b = filtros.find((q) => location.hash === `#articulos-${q.dataset.filtro}`);
-  if (b) b.click();
-  return b && document.getElementById('articulos');
-};
-addEventListener('hashchange', () => categoria()?.scrollIntoView());
+/* Los temas se filtran ahora en articulos/. #articulos sigue siendo la sección de la portada */
+const aSuTema = () => { if (/^#articulos-\w+$/.test(location.hash) && $('a[href="articulos/"]')) location.replace('articulos/' + location.hash); };
+addEventListener('hashchange', aSuTema);
+aSuTema();
 
 /* ---------- bloques por artículo ---------- */
 
@@ -386,7 +377,7 @@ $$('[data-bloque]').forEach((c) => BLOQUES[c.dataset.bloque]?.(c));
 
 // Los bloques de arriba cambian de altura al activarse: se vuelve a la sección pedida en el enlace
 if (location.hash.length > 1) {
-  const destino = categoria() || document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  const destino = document.getElementById(decodeURIComponent(location.hash.slice(1)));
   let tocado = false;
   ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((e) => addEventListener(e, () => { tocado = true; }, { once: true, passive: true }));
   const ir = () => { if (!tocado) destino?.scrollIntoView({ behavior: 'instant' }); };

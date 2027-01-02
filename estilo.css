@@ -543,6 +543,7 @@
     .masthead .btn-primary { flex-basis: 100%; }
     .masthead .btn-ghost { flex: 1; padding-inline: 8px; font-size: 0.95rem; white-space: nowrap; }
   }
+  @media (max-width: 380px) { .masthead .btn-ghost { padding-inline: 4px; font-size: 0.85rem; } }
 
   /* Pestaña de OC2 Tech Hub: botón en computadora, franja sobre el menú en celular */
 
@@ -610,3 +611,27 @@
   .guardado { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; margin-top: 8px; color: inherit; font-size: .92rem; line-height: 1.4; }
   .guardado button { min-height: 44px; padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; text-align: left; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; cursor: pointer; }
   @media print { .guardado { display: none; } }
+
+  /* Página con todos los artículos (articulos/index.html) */
+  .todas .filtros { margin: 20px 0 0; }
+  #cuantos { min-height: 1.6em; margin: 14px 0; color: var(--muted); }
+  .lista-art .card h3 { text-wrap: pretty; }
+  .lista-art .card > div { min-width: 0; }
+  @media (max-width: 719px) { .lista-art .card div > p:not(.meta) { display: none; } .lista-art .card .meta { font-size: 0.85rem; } }
+  @media (min-width: 960px) { .lista-art { grid-template-columns: 1fr 1fr 1fr; } .lista-art .card h3 { font-size: 1.3rem; } }
+
+  /* Botón «Compartir» de los artículos (js/compartir.js) */
+  .ar-fila { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+  .ar-fila .back { margin-bottom: 0; }
+  .compartir { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px; border: 1.5px solid var(--muted); border-radius: 8px; background: var(--bg); color: inherit; font: 600 1rem var(--body); cursor: pointer; }
+  .compartir:hover { border-color: var(--accent); }
+  .compartir:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .article .ar-fin { margin: 48px 0 0; }
+  .comparte { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 24px; padding: 12px; border-radius: 10px; background: var(--bg-alt); }
+  .comparte .btn, .comparte .compartir { min-height: 48px; padding-inline: 12px; }
+  .ar-fin + .comparte { margin-top: 16px; }
+  .article .comparte p { flex-basis: 100%; margin: 0; overflow-wrap: anywhere; }
+  .article .comparte p:empty { display: none; }
+  /* Sin JavaScript estos botones no harían nada */
+  @media (scripting: none) { .compartir, .todas .filtros, .todas .buscar { display: none; } }
+  @media print { .compartir, .comparte { display: none; } }

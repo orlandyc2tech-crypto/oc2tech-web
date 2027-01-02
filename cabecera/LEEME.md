@@ -17,7 +17,7 @@ Poner estas 2 marcas justo después de `<body>` y correr `node cabecera/poner.js
 <!-- /cabecera -->
 ```
 
-Si es una herramienta, añadirla también en `MENU`. Una categoría nueva de artículos va en `MENU` y en los filtros de la portada; su enlace es `index.html#articulos-nombre`.
+Si es una herramienta, añadirla también en `MENU`. Una categoría nueva de artículos va en `MENU` y en los filtros de `articulos/index.html`; su enlace es `articulos/#articulos-nombre`.
 
 ## Segunda fila
 

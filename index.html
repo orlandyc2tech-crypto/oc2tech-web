@@ -83,7 +83,7 @@ if (Date.now() < Date.parse("2027-01-07T00:00:00-05:00")) document.documentEleme
   <div class="cab-fila">
     <button class="cab-boton" id="cab-abrir" type="button" aria-haspopup="dialog" aria-label="Abrir el menú"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     <a class="cab-logo" href="#inicio"><img src="img/perfil.webp" width="36" height="36" alt=""><span>OC²Tech</span></a>
-    <nav class="cab-nav" aria-label="Principal"><a href="#articulos">Artículos</a><a href="herramientas/">Herramientas</a><a href="#por-dentro">Por dentro</a><a href="hub/">OC2 Tech Hub</a><a href="https://www.youtube.com/@oc2tech-z7y" target="_blank" rel="noopener noreferrer">YouTube</a><a href="sobre.html">Sobre</a></nav>
+    <nav class="cab-nav" aria-label="Principal"><a href="articulos/">Artículos</a><a href="herramientas/">Herramientas</a><a href="#por-dentro">Por dentro</a><a href="hub/">OC2 Tech Hub</a><a href="https://www.youtube.com/@oc2tech-z7y" target="_blank" rel="noopener noreferrer">YouTube</a><a href="sobre.html">Sobre</a></nav>
     <form class="cab-buscar" role="search"><input id="cab-pregunta" type="search" placeholder="Buscar en OC²Tech" aria-label="Buscar en OC²Tech" maxlength="200" autocomplete="off" enterkeyhint="search"></form>
     <button class="cab-boton" id="cab-lupa" type="button" aria-haspopup="dialog" aria-label="Buscar en OC²Tech"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
   </div>
@@ -106,7 +106,7 @@ if (Date.now() < Date.parse("2027-01-07T00:00:00-05:00")) document.documentEleme
     <div class="actions">
       <a class="btn btn-primary" href="https://www.youtube.com/@oc2tech-z7y" target="_blank" rel="noopener noreferrer">Suscribirse en YouTube</a>
       <a class="btn btn-ghost" href="#articulos">Leer los artículos</a>
-      <a class="btn btn-ghost" href="#por-dentro">Ver piezas en 3D</a>
+      <a class="btn btn-ghost" href="herramientas/">Usar las herramientas</a>
     </div>
   </div>
 </div>
@@ -115,6 +115,7 @@ if (Date.now() < Date.parse("2027-01-07T00:00:00-05:00")) document.documentEleme
     <div class="wrap">
       <h2 id="h-rec">Lo más reciente</h2>
       <div class="cards">
+        <!-- reciente: lo escribe datos/portada.mjs, no cambiar aquí -->
         <a class="card destacada" href="articulos/frio-bateria-telefono.html">
           <img src="img/articulos/frio-bateria-telefono-640.webp" srcset="img/articulos/frio-bateria-telefono-640.webp 640w, img/articulos/frio-bateria-telefono.webp 1280w" sizes="(min-width: 720px) 560px, calc(100vw - 44px)" width="1280" height="720" alt="">
           <div>
@@ -123,6 +124,7 @@ if (Date.now() < Date.parse("2027-01-07T00:00:00-05:00")) document.documentEleme
           <p>Con frío la carga no sale a tiempo y el voltaje cae. El margen de cada marca y el error que sí daña la batería: cargarlo helado.</p>
           <p class="more">Leer el artículo</p></div>
         </a>
+        <!-- /reciente -->
       </div>
     </div>
   </section>
@@ -196,15 +198,9 @@ if (Date.now() < Date.parse("2027-01-07T00:00:00-05:00")) document.documentEleme
   <section class="section section-alt" id="articulos" data-fondo="telefono" data-hueco aria-labelledby="h-art">
     <div class="wrap">
       <h2 id="h-art">Artículos</h2>
-      <p class="intro">Los temas del canal, por escrito y con enlaces a las fuentes.</p>
-      <div class="filtros" role="group" aria-label="Filtrar por tema">
-        <button type="button" data-filtro="todos" aria-pressed="true">Todos</button>
-        <button type="button" data-filtro="hardware" aria-pressed="false">Hardware</button>
-        <button type="button" data-filtro="gaming" aria-pressed="false">Gaming</button>
-        <button type="button" data-filtro="smartphones" aria-pressed="false">Smartphones</button>
-        <button type="button" data-filtro="software" aria-pressed="false">Software</button>
-      </div>
+      <p class="intro">Los más recientes, por escrito y con enlaces a las fuentes.</p>
       <div class="cards">
+        <!-- ultimos: lo escribe datos/portada.mjs, no cambiar aquí -->
         <a class="card" data-tema="smartphones" href="articulos/frio-bateria-telefono.html">
           <img src="img/articulos/frio-bateria-telefono-640.webp" width="640" height="360" loading="lazy" alt="">
           <p class="meta">Smartphones, 1 de enero de 2027</p>
@@ -247,127 +243,9 @@ if (Date.now() < Date.parse("2027-01-07T00:00:00-05:00")) document.documentEleme
           <p>Funciona sin LiDAR y Tesla cobra $9,600 por el suyo. Qué hace, cuándo rinde peor y qué accidentes no cubre.</p>
           <p class="more">Leer el artículo</p>
         </a>
-        <a class="card" data-tema="smartphones" href="articulos/bateria-silicio-carbono.html">
-          <img src="img/articulos/bateria-silicio-carbono-640.webp" width="640" height="360" loading="lazy" alt="">
-          <p class="meta">Smartphones, 28 de diciembre de 2026</p>
-          <h3>Oppo mete 12,000 mAh en 8.74 mm: qué cambia el silicio en la batería</h3>
-          <p>Más del doble que un Galaxy S26 Ultra, en una sola celda. Por qué se hincha el silicio y cuántos años promete Oppo.</p>
-          <p class="more">Leer el artículo</p>
-        </a>
-        <a class="card" data-tema="smartphones" href="articulos/galaxy-s27-ultra-o-s26.html">
-          <img src="img/articulos/galaxy-s27-ultra-o-s26-640.webp" width="640" height="360" loading="lazy" alt="">
-          <p class="meta">Smartphones, 27 de diciembre de 2026</p>
-          <h3>El Galaxy S27 Ultra perdería una cámara y ganaría 700 mAh: esperar o comprar el S26</h3>
-          <p>Tres cámaras en lugar de cuatro, 5,700 mAh y un S27 Pro nuevo, según las filtraciones. Qué está en registros y a quién le conviene esperar.</p>
-          <p class="more">Leer el artículo</p>
-        </a>
-        <a class="card" data-tema="hardware" href="articulos/gafas-meta-luz.html">
-          <img src="img/articulos/gafas-meta-luz-640.webp" width="640" height="360" loading="lazy" alt="">
-          <p class="meta">Hardware, 26 de diciembre de 2026</p>
-          <h3>La luz de las gafas de Meta no convenció al juez: Países Bajos prohíbe venderlas</h3>
-          <p>Con Meta AI ni siquiera se enciende. Qué dijo el tribunal, cuánto es la multa y qué cambia si ya tienen las gafas.</p>
-          <p class="more">Leer el artículo</p>
-        </a>
-        <a class="card" data-tema="software" href="articulos/chatgpt-skydive-windows.html">
-          <img src="img/articulos/chatgpt-skydive-windows-640.webp" width="640" height="360" loading="lazy" alt="">
-          <p class="meta">Software, 25 de diciembre de 2026</p>
-          <h3>ChatGPT ya maneja el mouse en Windows. Mientras trabaja, Skydive ve toda la pantalla</h3>
-          <p>Recibe el escritorio en video y hace clics por ustedes. Qué guarda OpenAI, quién puede usarlo y qué cerrar antes de probarlo.</p>
-          <p class="more">Leer el artículo</p>
-        </a>
-        <a class="card" data-tema="smartphones" href="articulos/carga-80-por-ciento.html">
-          <img src="img/articulos/carga-80-por-ciento-640.webp" width="640" height="360" loading="lazy" alt="">
-          <p class="meta">Smartphones, 25 de diciembre de 2026</p>
-          <h3>El teléfono frena la carga cerca del 80% a propósito. El último tramo es el que más desgasta</h3>
-          <p>La batería pide menos corriente al llenarse. Cuánto se gana con el límite del 80% y dónde se activa en iPhone, Pixel y Galaxy.</p>
-          <p class="more">Leer el artículo</p>
-        </a>
-        <a class="card" data-tema="software" href="articulos/driver-nvme-windows-11.html">
-          <img src="img/articulos/driver-nvme-windows-11-640.webp" width="640" height="360" loading="lazy" alt="">
-          <p class="meta">Software, 24 de diciembre de 2026</p>
-          <h3>Windows 11 tendrá un controlador nuevo para los SSD NVMe. Todavía no se puede instalar</h3>
-          <p>Microsoft lo confirmó sin fecha de llegada. El 34% que circula se midió en un servidor con cuatro SSD, no en una PC de casa.</p>
-          <p class="more">Leer el artículo</p>
-        </a>
-        <a class="card" data-tema="software" href="articulos/tiktok-scroll-infinito.html">
-          <img src="img/articulos/tiktok-scroll-infinito-640.webp" width="640" height="360" loading="lazy" alt="">
-          <p class="meta">Software, 24 de diciembre de 2026</p>
-          <h3>Europa ordena a TikTok apagar el scroll infinito y lo multa con 1,910 millones de euros</h3>
-          <p>La orden vale solo en la Unión Europea y TikTok va a apelar. Qué debe cambiar, para cuándo y qué pueden ajustar ustedes hoy.</p>
-          <p class="more">Leer el artículo</p>
-        </a>
-        <a class="card" data-tema="hardware" href="articulos/disco-1tb-931gb.html">
-          <img src="img/articulos/disco-1tb-931gb-640.webp" width="640" height="360" loading="lazy" alt="">
-          <p class="meta">Hardware, 24 de diciembre de 2026</p>
-          <h3>Un disco de 1 TB marca 931 GB en Windows y no le falta ni un byte</h3>
-          <p>El fabricante cuenta de 1,000 en 1,000 y Windows, de 1,024 en 1,024. Cuánto debe marcar cada tamaño y cuándo sí hay que revisar.</p>
-          <p class="more">Leer el artículo</p>
-        </a>
-        <a class="card" data-tema="hardware" href="articulos/primer-dia-tecnologia.html">
-          <img src="img/articulos/primer-dia-tecnologia-640.webp" srcset="img/articulos/primer-dia-tecnologia-640.webp 640w, img/articulos/primer-dia-tecnologia.webp 1280w" sizes="(min-width: 720px) 480px, calc(100vw - 44px)" width="1280" height="720" loading="lazy" alt="">
-          <div>
-          <p class="meta">Hardware, 24 de diciembre de 2026</p>
-          <h3>Lo que estrenaron no viene ajustado para rendir: 7 revisiones para el primer día</h3>
-          <p>El monitor a 60 Hz, la RAM sin su perfil, la tele con ahorro de energía y una clave de 48 dígitos sin guardar.</p>
-          <p class="more">Leer el artículo</p></div>
-        </a>
-        <a class="card" data-tema="hardware" href="articulos/rastreo-chips-nvidia.html">
-          <img src="img/articulos/rastreo-chips-nvidia-640.webp" width="640" height="360" loading="lazy" alt="">
-          <p class="meta">Hardware, 24 de diciembre de 2026</p>
-          <h3>El Congreso quiere saber dónde está cada chip de IA. El apagado remoto es otra pelea</h3>
-          <p>Nvidia exigirá verificar la ubicación de GPU alquiladas fuera de Estados Unidos y el Departamento de Comercio prepara una norma más dura. Las GeForce quedan fuera de la ley aprobada.</p>
-          <p class="more">Leer el artículo</p>
-        </a>
-        <a class="card" data-tema="hardware" href="articulos/armar-pc-ram.html">
-          <img src="img/articulos/armar-pc-ram-640.webp" width="640" height="360" loading="lazy" alt="">
-          <p class="meta">Hardware, 24 de diciembre de 2026</p>
-          <h3>32 GB de RAM cuestan seis veces su mínimo histórico. Qué comprar si van a armar un PC</h3>
-          <p>Un kit DDR5-6000 ronda los $440 y las previsiones no apuntan a una bajada antes de 2028. Dónde conviene gastar y dónde no.</p>
-          <p class="more">Leer el artículo</p>
-        </a>
-        <a class="card" data-tema="gaming" href="articulos/ps5-o-xbox.html">
-          <img src="img/articulos/ps5-o-xbox-640.webp" width="640" height="360" loading="lazy" alt="">
-          <p class="meta">Gaming, 24 de diciembre de 2026</p>
-          <h3>PS5 o Xbox: la consola más barata de la vitrina no es la más barata a tres años</h3>
-          <p>La Series S cuesta 100 dólares menos que la PS5 digital. Con tres años de suscripción, el orden se invierte.</p>
-          <p class="more">Leer el artículo</p>
-        </a>
-        <a class="card" data-tema="hardware" href="articulos/monitores-oled.html">
-          <img src="img/articulos/monitores-oled-640.webp" width="640" height="360" loading="lazy" alt="">
-          <p class="meta">Hardware, 24 de diciembre de 2026</p>
-          <h3>Un monitor OLED 4K ya cuesta 500 dólares. El quemado sigue ahí, con cifras</h3>
-          <p>Acer vende un 27 pulgadas 4K a 165 Hz por 500 dólares. Una prueba de 30 meses mide qué le pasa al panel sin cuidados.</p>
-          <p class="more">Leer el artículo</p>
-        </a>
-        <a class="card" data-tema="hardware" href="articulos/cables-usb-c.html">
-          <img src="img/articulos/cables-usb-c-640.webp" width="640" height="360" loading="lazy" alt="">
-          <p class="meta">Hardware, 24 de diciembre de 2026</p>
-          <h3>Dos cables USB-C idénticos por fuera: uno copia en 20 segundos y el otro tarda 28 minutos</h3>
-          <p>El conector solo define la forma. Qué cambia por dentro y cómo reconocer un cable rápido antes de comprarlo.</p>
-          <p class="more">Leer el artículo</p>
-        </a>
-        <a class="card" data-tema="gaming" href="articulos/ps6-project-helix.html">
-          <img src="img/articulos/ps6-project-helix-640.webp" width="640" height="360" loading="lazy" alt="">
-          <p class="meta">Gaming, 24 de diciembre de 2026</p>
-          <h3>PS6 y Project Helix: 16 teraflops de diferencia sobre el papel y un problema común, la memoria</h3>
-          <p>Las filtraciones ponen a la Xbox un 40% por delante en potencia bruta. Lo oficial es mucho menos, y el precio de la memoria manda.</p>
-          <p class="more">Leer el artículo</p>
-        </a>
-        <a class="card" data-tema="software" href="articulos/windows-11-diciembre.html">
-          <img src="img/articulos/windows-11-diciembre-640.webp" width="640" height="360" loading="lazy" alt="">
-          <p class="meta">Software, 24 de diciembre de 2026</p>
-          <h3>Windows 11 cierra el año con un buscador nuevo, y es posible que todavía no lo vean</h3>
-          <p>La KB5135566 trae buscador y ventana Ejecutar renovados, pero llegan por etapas. Cómo activarlos y qué errores se han reportado.</p>
-          <p class="more">Leer el artículo</p>
-        </a>
-        <a class="card" data-tema="smartphones" href="articulos/telefonos-baratos.html">
-          <img src="img/articulos/telefonos-baratos-640.webp" width="640" height="360" loading="lazy" alt="">
-          <p class="meta">Smartphones, 24 de diciembre de 2026</p>
-          <h3>El teléfono de menos de 200 dólares se está quedando sin sitio, y Xiaomi es la prueba</h3>
-          <p>Xiaomi vendió un 29% menos y cobró un 40% más por cada teléfono. La memoria ya es más de la mitad del costo en la gama baja.</p>
-          <p class="more">Leer el artículo</p>
-        </a>
+        <!-- /ultimos -->
       </div>
+      <p class="ver-todas"><a class="btn btn-primary" href="articulos/">Ver todos los artículos</a></p>
     </div>
   </section>
 

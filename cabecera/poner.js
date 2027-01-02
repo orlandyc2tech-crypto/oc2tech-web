@@ -19,7 +19,7 @@ export function cabecera(f) {
   <div class="cab-fila">
     <button class="cab-boton" id="cab-abrir" type="button" aria-haspopup="dialog" aria-label="Abrir el menú"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     <a class="cab-logo" href="${portada || "#inicio"}"><img src="${r}img/perfil.webp" width="36" height="36" alt=""><span>OC²Tech</span></a>
-    <nav class="cab-nav" aria-label="Principal"><a href="${portada}#articulos">Artículos</a><a href="${r}herramientas/">Herramientas</a><a href="${portada}#por-dentro">Por dentro</a><a href="${r}hub/">OC2 Tech Hub</a><a href="https://www.youtube.com/@oc2tech-z7y" target="_blank" rel="noopener noreferrer">YouTube</a><a href="${r}sobre.html">Sobre</a></nav>
+    <nav class="cab-nav" aria-label="Principal"><a href="${r}articulos/">Artículos</a><a href="${r}herramientas/">Herramientas</a><a href="${portada}#por-dentro">Por dentro</a><a href="${r}hub/">OC2 Tech Hub</a><a href="https://www.youtube.com/@oc2tech-z7y" target="_blank" rel="noopener noreferrer">YouTube</a><a href="${r}sobre.html">Sobre</a></nav>
     <form class="cab-buscar" role="search"><input id="cab-pregunta" type="search" placeholder="Buscar en OC²Tech" aria-label="Buscar en OC²Tech" maxlength="200" autocomplete="off" enterkeyhint="search"></form>
     <button class="cab-boton" id="cab-lupa" type="button" aria-haspopup="dialog" aria-label="Buscar en OC²Tech"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
   </div>

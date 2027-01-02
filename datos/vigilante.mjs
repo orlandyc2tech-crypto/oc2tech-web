@@ -16,6 +16,7 @@ import path from "node:path";
 import tls from "node:tls";
 import os from "node:os";
 import { ponerCabecera } from "../cabecera/poner.js";
+import { articulos, ponerPortada } from "./portada.mjs";
 
 const RAIZ = fileURLToPath(new URL("../", import.meta.url));
 const SITIO = "https://oc2techhub.com/";
@@ -82,16 +83,21 @@ function etiquetas(f) {
   if (!datos.length && !["privacidad.html", "correcciones.html"].includes(f)) fallo(g, `${f}: sin datos estructurados`);
   for (const d of datos) try { JSON.parse(d[1]); } catch { fallo(g, `${f}: datos estructurados mal escritos`); }
 }
+const esArticulo = f => f.startsWith("articulos/") && f !== "articulos/index.html";
 function lugares() {
   const g = "Portada, Herramientas y sitemap", mapa = desdeSitemap();
   const visibles = paginas.filter(f => !/<meta[^>]*name="robots"[^>]*noindex/.test(leer(f)));
   for (const f of visibles) if (!mapa.includes(direccion(f))) fallo(g, `${f} no está en sitemap.xml`);
   for (const u of mapa) if (!archivoDe(u)) fallo(g, `sitemap.xml nombra ${u}, que no existe`);
   const enlazados = new Set();
-  for (const f of ["index.html", "herramientas/index.html", "hub/index.html"])
+  for (const f of ["index.html", "articulos/index.html", "herramientas/index.html", "hub/index.html"])
     for (const m of leer(f).matchAll(/href="([^"#?]+)/g)) try { const u = new URL(m[1], direccion(f)); if (u.href.startsWith(SITIO)) enlazados.add(archivoDe(u.href)); } catch { /* enlace raro: lo ve el navegador */ }
   enlazados.add("asistente/index.html"); /* se abre con Guarapo, que está en todas */
-  for (const f of visibles) if (!enlazados.has(f)) fallo(g, `${f} no se enlaza desde la portada, Herramientas ni el Hub`);
+  for (const f of visibles) if (!enlazados.has(f)) fallo(g, `${f} no se enlaza desde la portada, Artículos, Herramientas ni el Hub`);
+  /* Cada artículo está en la página de artículos, una sola vez, y la portada enseña los 6 primeros */
+  const lista = articulos().map(a => `articulos/${a.id}.html`);
+  for (const f of visibles.filter(esArticulo)) { const n = lista.filter(x => x === f).length; if (n !== 1) fallo(g, `${f} sale ${n} veces en articulos/index.html`); }
+  ponerPortada(true).mal.forEach(t => fallo(g, t));
 }
 /* Lo que caduca con el calendario. La puesta al día del mes corre el día 1 por la noche: hay margen hasta el día 3. */
 function calendario() {
@@ -105,7 +111,7 @@ function calendario() {
   if (m && !margen && m !== MESES[MES - 1]) fallo(g, `Portada: las cuatro cifras son de ${m}`);
   const { articulos: vig, otros = [] } = JSON.parse(leer("datos/vigilancia.json")), hace3 = new Date(Date.parse(miami) - 3 * 864e5).toISOString().slice(0, 10);
   for (const a of [...vig, ...otros]) if (a.proximo < hace3) fallo(g, `${a.id} tocaba revisarlo el ${a.proximo}`);
-  for (const f of paginas.filter(x => x.startsWith("articulos/"))) if (!vig.some(a => f === `articulos/${a.id}.html`)) fallo(g, `${f} no está en datos/vigilancia.json`);
+  for (const f of paginas.filter(esArticulo)) if (!vig.some(a => f === `articulos/${a.id}.html`)) fallo(g, `${f} no está en datos/vigilancia.json`);
 }
 function palabras() {
   const no = /hecho confirmado|inferencia técnica|es importante destacar|en conclusión|adentrémonos|desentrañar/i;
@@ -200,6 +206,8 @@ async function personaje(nav, base) {
     await p.goto(base + f, { waitUntil: "load", ...ir });
     return p;
   };
+  /* El globo sale en el primer sitio donde no tapa nada: se baja como quien va leyendo */
+  const verGlobo = async p => { await guarapo(p).waitFor({ timeout: 20000 }); for (let i = 0; i < 40 && !await globo(p).isVisible(); i++) { await p.mouse.wheel(0, 250); await p.waitForTimeout(600); } if (!await globo(p).isVisible()) mal(`no saluda en ${p.url().replace(base, "")}`); };
   const movidas = p => [...new Set(p.pedidas)].filter(x => x !== "fijo");
   const guarapo = p => p.locator("#oc2-asistente .guarapo"), globo = p => p.locator("#oc2-asistente .globo");
   const estado = p => p.locator("#oc2-asistente .guarapo img").getAttribute("data-estado");
@@ -209,7 +217,7 @@ async function personaje(nav, base) {
     async () => { /* una vez por visita: sale a los 4 segundos, el globo se va a los 7 y no vuelve en la página siguiente */
       const p = await abrir("televisores/");
       if (p.pedidas.length) mal("baja sus imágenes antes de que cargue la página");
-      await globo(p).waitFor({ timeout: 20000 });
+      await verGlobo(p);
       const tardo = await p.evaluate(() => window.__entro - performance.getEntriesByType("navigation")[0].loadEventStart);
       if (tardo < 3900) mal(`entra antes de tiempo (${Math.round(tardo)} ms)`);
       if (await estado(p) !== "saluda") mal("no saluda al entrar");
@@ -225,7 +233,8 @@ async function personaje(nav, base) {
     },
     async () => { /* la X, y el asistente completo con sus estados */
       const p = await abrir("index.html");
-      await globo(p).locator("button").click({ timeout: 20000 });
+      await verGlobo(p);
+      await globo(p).locator("button").click({ timeout: 5000 });
       if (await globo(p).count() || await estado(p) !== "quieto") mal("la X no cierra el globo");
       const d = p.locator("#oc2-asistente dialog"), pregunta = async (q, e) => {
         await d.locator("input").fill(q); await p.keyboard.press("Enter");
@@ -254,16 +263,111 @@ async function personaje(nav, base) {
     },
     async () => { /* quien pide menos movimiento lo ve quieto */
       const p = await abrir("internet/", { reducedMotion: "reduce" });
-      await globo(p).waitFor({ timeout: 20000 });
+      await verGlobo(p);
       await p.waitForTimeout(1500);
       if (await p.evaluate(() => document.querySelector("#oc2-asistente").shadowRoot.getAnimations().length) || movidas(p).length) mal("se mueve aunque pidan menos movimiento");
     }
   ];
   await Promise.all(casos.map(c => c().catch(e => mal(`la prueba se detuvo: ${e.message.split("\n")[0]}`))));
 }
+/* Guarapo nunca tapa un botón ni un enlace: ni su globo al saludar, ni él cuando la página se queda quieta.
+   Se mira punto por punto qué hay debajo. De un enlace o botón grande (una tarjeta, la miniatura del video) cuenta su texto. */
+async function sinTapar(nav, base) {
+  const LISTA = ["index.html", "articulos/", "articulos/frio-bateria-telefono.html", "articulos/primer-dia-tecnologia.html", "articulos/comprar-ahora-o-ces-2027.html", "herramientas/", "internet/", "estafa/"];
+  const cola = LISTA.flatMap(f => [[360, 640], [390, 844]].map(v => [f, v]));
+  const casos = cola.length;
+  const mira = () => {
+    const a = document.querySelector("#oc2-asistente"), r = a && a.shadowRoot, out = [];
+    if (!r) return null;
+    const TOCA = "a[href], button, input, select, textarea, summary, label, [role=button], [role=slider]";
+    for (const [n, e] of [["globo", r.querySelector(".globo:not(.espera)")], ["Guarapo", r.querySelector(".guarapo")]]) {
+      if (!e || !e.checkVisibility({ checkVisibilityCSS: true, checkOpacity: true })) continue;
+      const c = e.getBoundingClientRect();
+      for (let y = c.top + 2; y < Math.min(c.bottom, innerHeight); y += 7) for (let x = c.left + 2; x < c.right; x += 7) for (const d of document.elementsFromPoint(x, y)) {
+        const t = d.closest && d.closest(TOCA);
+        if (!t || t === a) continue;
+        const q = t.getBoundingClientRect();
+        if (n === "Guarapo" && q.height > 150 && q.width > 150) {
+          const w = document.createTreeWalker(t, NodeFilter.SHOW_TEXT); let toca = false;
+          while (!toca && w.nextNode()) { if (!w.currentNode.data.trim() || !w.currentNode.parentElement.closest("h1, h2, h3, h4, b, span, .more")) continue; const g = document.createRange(); g.selectNodeContents(w.currentNode); toca = [...g.getClientRects()].some(z => x >= z.left && x <= z.right && y >= z.top && y <= z.bottom); }
+          if (!toca) continue;
+        }
+        out.push(`${n} tapa «${(t.textContent.trim() || t.getAttribute("aria-label") || t.tagName).replace(/\s+/g, " ").slice(0, 40)}»`);
+      }
+    }
+    return { mal: [...new Set(out)], globo: !!r.querySelector(".globo:not(.espera)"), ve: r.querySelector(".guarapo").checkVisibility({ checkVisibilityCSS: true }) && !r.querySelector(".esquina").hidden };
+  };
+  let saludos = 0, visto = 0, miradas = 0;
+  const uno = async (f, [width, height]) => {
+    const c = await nav.newContext({ serviceWorkers: "block", viewport: { width, height } }), p = await c.newPage();
+    const ver = async cuando => { const r = await p.evaluate(mira); if (!r) return r; r.mal.forEach(t => fallo("Guarapo", `${f} a ${width} (${cuando}): ${t}`)); return r; };
+    try {
+      await p.goto(base + f, { waitUntil: "load" });
+      await p.evaluate(() => { document.documentElement.style.scrollBehavior = "auto"; });
+      await p.locator("#oc2-asistente .guarapo img").waitFor({ state: "attached", timeout: 20000 });
+      let saludo = false;
+      for (let i = 0; i < 12; i++) { const r = await ver("al entrar"); saludo ||= !!(r && r.globo); await p.waitForTimeout(150); }
+      /* Bajar con el globo abierto: o se aparta o se cierra */
+      for (let i = 0; i < 6; i++) { await p.mouse.wheel(0, 90); await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(r))))); const r = await p.evaluate(mira); r.mal.filter(t => t.startsWith("globo")).forEach(t => fallo("Guarapo", `${f} a ${width} (bajando): ${t}`)); }
+      const alto = await p.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+      for (let i = 0; i <= 10; i++) { await p.evaluate(y => scrollTo(0, y), alto * i / 10); let r; for (let k = 0; k < 4; k++) { await p.waitForTimeout(600); r = await p.evaluate(mira); if (r && !r.mal.length) break; } /* apartarse le toma un momento */ r && r.mal.forEach(t => fallo("Guarapo", `${f} a ${width} (quieta): ${t}`)); miradas++; if (r && r.ve) visto++; saludo ||= !!(r && r.globo); }
+      if (saludo) saludos++;
+    } catch (e) { fallo("Guarapo", `${f} a ${width}: la prueba se detuvo: ${e.message.split("\n")[0]}`); }
+    finally { await c.close(); }
+  };
+  await Promise.all(Array.from({ length: 4 }, async () => { while (cola.length) await uno(...cola.shift()); }));
+  /* Apartarse no es desaparecer: si casi nunca se ve, tampoco sirve */
+  if (visto < miradas * .6) fallo("Guarapo", `solo se ve en ${visto} de ${miradas} sitios`);
+  if (saludos < casos / 2) fallo("Guarapo", `solo saludó en ${saludos} de ${casos} entradas`);
+  console.log(`Guarapo no tapa nada: ${casos} entradas; saludó en ${saludos} y se vio en ${visto} de ${miradas} sitios`);
+}
+/* ---------- Página de artículos y botón «Compartir» ---------- */
+async function articulosYCompartir(nav, base) {
+  const g = "Página de artículos", mal = t => fallo(g, t), total = articulos().length;
+  const abrir = async (f, antes) => { const c = await nav.newContext({ serviceWorkers: "block", viewport: { width: 390, height: 844 }, permissions: ["clipboard-read", "clipboard-write"] }), p = await c.newPage(); p.on("pageerror", e => mal(`${f}: ${e.message.slice(0, 160)}`)); if (antes) await p.addInitScript(antes); await p.goto(base + f, { waitUntil: "load" }); return p; };
+  const ve = p => p.locator(".lista-art .card").evaluateAll(l => l.filter(a => a.checkVisibility()).map(a => [a.dataset.tema, a.getAttribute("href")]));
+  const casos = [
+    async () => {
+      const p = await abrir("articulos/"), q = p.locator("#q");
+      if ((await ve(p)).length !== total) mal("no enseña todos los artículos");
+      for (const t of ["hardware", "gaming", "smartphones", "software"]) {
+        await p.locator(`[data-filtro=${t}]`).click();
+        const l = await ve(p); if (!l.length || l.some(x => x[0] !== t)) mal(`el filtro ${t} falla`);
+      }
+      await p.locator("[data-filtro=todos]").click();
+      await q.fill("BATERIA"); if (!(await ve(p)).some(x => /carga-80/.test(x[1]))) mal("buscar «BATERIA» sin acento no encuentra carga-80-por-ciento");
+      await q.fill("zzzz"); if ((await ve(p)).length || !/Ninguno/.test(await p.locator("#cuantos").innerText())) mal("sin resultados no lo dice");
+    },
+    async () => { /* los enlaces de antes, guardados o compartidos */
+      const p = await abrir("index.html#articulos-gaming");
+      await p.waitForURL(/articulos\/#articulos-gaming$/, { timeout: 8000 }).catch(() => mal("index.html#articulos-gaming no lleva a su tema"));
+      await p.waitForLoadState(); const l = await ve(p); if (!l.length || l.some(x => x[0] !== "gaming")) mal("el enlace de un tema no lo filtra");
+      const r = await abrir("index.html#articulos"); await r.waitForTimeout(1200);
+      const y = await r.evaluate(() => document.getElementById("articulos").getBoundingClientRect().top);
+      if (!r.url().endsWith("index.html#articulos") || y < 50 || y > 120) mal(`index.html#articulos no baja a la sección (${Math.round(y)})`);
+      if (await r.locator("#articulos .card").count() !== 6) mal("la portada no tiene 6 artículos");
+    },
+    async () => { /* el menú del teléfono */
+      const p = await abrir("articulos/cables-usb-c.html", () => { navigator.share = async d => { window.__comparte = d; }; });
+      await p.locator("[data-compartir]").first().click();
+      const d = await p.evaluate(() => window.__comparte); if (!d || d.url !== "https://oc2techhub.com/articulos/cables-usb-c.html" || !d.title) mal("Compartir no abre el menú del teléfono con el enlace");
+      if (await p.locator(".comparte").count()) mal("Compartir enseña las opciones de más");
+    },
+    async () => { /* sin ese menú: WhatsApp y copiar */
+      const p = await abrir("articulos/cables-usb-c.html", () => { Object.defineProperty(navigator, "share", { value: undefined }); });
+      await p.locator("[data-compartir]").first().click();
+      const w = decodeURIComponent(await p.locator('.comparte a[href^="https://wa.me/"]').getAttribute("href", { timeout: 4000 }));
+      if (!w.endsWith("https://oc2techhub.com/articulos/cables-usb-c.html")) mal("el enlace de WhatsApp no lleva el artículo");
+      await p.locator(".comparte button").click(); await p.locator(".comparte p", { hasText: "Enlace copiado" }).waitFor({ timeout: 4000 });
+      if (await p.evaluate(() => navigator.clipboard.readText()) !== "https://oc2techhub.com/articulos/cables-usb-c.html") mal("Copiar enlace no copia el artículo");
+    }
+  ];
+  await Promise.all(casos.map(c => c().catch(e => mal(`la prueba se detuvo: ${e.message.split("\n")[0]}`))));
+  for (const f of paginas.filter(esArticulo)) { const h = leer(f); if ((h.match(/data-compartir/g) || []).length !== 2 || !h.includes("js/compartir.js")) mal(`${f}: le falta el botón «Compartir»`); }
+}
 /* ---------- La cabecera: menú, búsqueda, teclado y botón de atrás ---------- */
 async function cabeceras(nav, base, axe) {
-  const g = "Cabecera", filtros = [...leer("index.html").matchAll(/data-filtro="(\w+)"/g)].map(m => m[1]).filter(x => x !== "todos");
+  const g = "Cabecera", filtros = [...leer("articulos/index.html").matchAll(/data-filtro="(\w+)"/g)].map(m => m[1]).filter(x => x !== "todos");
   const PAGINAS = ["index.html", "articulos/cables-usb-c.html", "herramientas/", "armador/", "hub/", "hub/my-craft-house/", "estafa/", "asistente/", "404.html"];
   const casos = [360, 390, 600, 1366].flatMap((w, i) => PAGINAS.filter((f, n) => i % 3 === 0 || n < 5 && n !== 2).flatMap(f => (f === "index.html" ? ["dark", "light"] : [i % 2 ? "light" : "dark"]).map(t => [f, w, t])));
   const uno = async (f, w, tema) => {
@@ -317,7 +421,7 @@ async function cabeceras(nav, base, axe) {
       if (!orden) mal("la fila no es: 3 rayitas, logo y lupa");
       await abre();
       const l = await menu.locator("a").evaluateAll(l => l.map(a => [a.textContent, a.href, a.getBoundingClientRect().height])), van = l.map(x => x[1].replace(base, "").replace(/^index\.html/, ""));
-      for (const x of ["", "#articulos", "herramientas/", "#por-dentro", "hub/", "hub/servicios/", "hub/my-craft-house/", "https://www.youtube.com/@oc2tech-z7y", "sobre.html", ...filtros.map(x => `#articulos-${x}`), ...DE_LA_APP.filter(d => !/^(herramientas|asistente)\/$/.test(d))]) if (!van.includes(x)) mal(`al menú le falta ${x || "Inicio"}`);
+      for (const x of ["", "articulos/", "herramientas/", "#por-dentro", "hub/", "hub/servicios/", "hub/my-craft-house/", "https://www.youtube.com/@oc2tech-z7y", "sobre.html", ...filtros.map(x => `articulos/#articulos-${x}`), ...DE_LA_APP.filter(d => !/^(herramientas|asistente)\/$/.test(d))]) if (!van.includes(x)) mal(`al menú le falta ${x || "Inicio"}`);
       for (const [t, h, alto] of l) { if (alto < 43.5) mal(`«${t}» mide menos de 44 píxeles en el menú`); if (h.startsWith(base) && !archivoDe(h)) mal(`el menú lleva a ${h}, que no existe`); }
       await accesible(".cab-menu");
       await menu.locator(".cab-x").click(); await cerrado("la X");
@@ -331,12 +435,6 @@ async function cabeceras(nav, base, axe) {
       /* Después de abrir y cerrar, un solo «atrás» sale de la página; y al ir a otra desde el menú, un solo «atrás» vuelve */
       await abre(); await menu.locator("a", { hasText: "Sobre" }).click(); await p.waitForURL(/sobre\.html/, { timeout: 8000 });
       await p.goBack(); if (!sigue()) mal("desde otra página, «atrás» no vuelve con un solo toque");
-      if (f === "index.html") {
-        await abre(); await menu.locator("a", { hasText: "Gaming" }).click(); await p.waitForTimeout(400);
-        if (await p.locator("#articulos .card:visible").evaluateAll(l => !l.length || l.some(a => a.dataset.tema !== "gaming"))) mal("Gaming no filtra los artículos");
-        const y = await p.evaluate(() => document.getElementById("articulos").getBoundingClientRect().top);
-        if (y < 50 || y > 120) mal(`la cabecera tapa el título de Artículos o no baja hasta él (${Math.round(y)})`);
-      }
       await entrar();
       const lupa = p.locator("#cab-lupa"), busca = p.locator(".cab-busca"), campo = busca.locator("input");
       await lupa.click(); await busca.waitFor();
@@ -436,7 +534,8 @@ async function navegador() {
     }
   };
   await Promise.all(Array.from({ length: Math.max(3, os.cpus().length) }, obrero));
-  if (!opcion("solo") || "asistente".includes(opcion("solo"))) await personaje(nav, base);
+  if (!opcion("solo") || "asistente".includes(opcion("solo"))) { await personaje(nav, base); await sinTapar(nav, base); }
+  if (!opcion("solo") || "articulos/".includes(opcion("solo"))) await articulosYCompartir(nav, base);
   if (!opcion("solo") || "cabecera".includes(opcion("solo"))) await cabeceras(nav, base, axe);
   if (!opcion("solo") || "index.html".includes(opcion("solo"))) await fondos(nav, base);
   await nav.close(); s.close();

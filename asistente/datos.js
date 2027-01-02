@@ -114,6 +114,7 @@ export const REGLAS = [
   { u: "hub/my-craft-house/", si: /\b(sticker|stickers|calcomanias?|pegatinas?|tazas?|toppers?|manualidad\w*|baby shower|souvenirs?|recuerdos? (para|de)|my craft house|craft house|recordatorios?|decoracion)\b/ },
   { u: "hub/servicios/", trozo: "Cómo trabajamos", si: /\b(cobran|cuesta|cuestan|precio|precios|tarifas?|vale)\b.*\b(paginas? web|sitios? web|comercial(es)?|logos?|volantes?|servicios|aplicacion a medida)\b/ },
   { u: "hub/servicios/", si: /\b(mi|un|para) negocio\b|\b(hacen|hacer|hagan|crear|quiero|necesito|cobran|cuesta)\b.*\b(paginas? web|sitios? web|comercial(es)?|anuncios?|logos?|volantes?|aplicacion(es)?|apps?)\b|\b(sus|los) servicios\b|\bque servicios\b/ },
+  { u: "articulos/", si: /\b(todos|lista|listado|ver|cuales|donde|mas|ultimos|nuevos) (de )?(los |sus |son los |estan los )?articulos\b|^articulos$/ },
   { u: "sobre.html", trozo: "Sobre OC²Tech", si: /\b(quien (es|esta|eres|hace|hizo|lleva)|quienes son)\b|\borlandy\b/, no: /\btrump\b/ },
   { u: "sobre.html", h: "contacto", si: /\b(contact\w*|escribir(les)?|correo|email|redes sociales|instagram|tiktok|facebook)\b/, no: /\b(raro|falso|sospechos\w*|estafa|servicio|negocio|taza|sticker|llego)\b/ }
 ];

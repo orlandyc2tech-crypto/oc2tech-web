@@ -77,7 +77,7 @@
   <div class="cab-fila">
     <button class="cab-boton" id="cab-abrir" type="button" aria-haspopup="dialog" aria-label="Abrir el menú"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     <a class="cab-logo" href="../index.html"><img src="../img/perfil.webp" width="36" height="36" alt=""><span>OC²Tech</span></a>
-    <nav class="cab-nav" aria-label="Principal"><a href="../index.html#articulos">Artículos</a><a href="../herramientas/">Herramientas</a><a href="../index.html#por-dentro">Por dentro</a><a href="../hub/">OC2 Tech Hub</a><a href="https://www.youtube.com/@oc2tech-z7y" target="_blank" rel="noopener noreferrer">YouTube</a><a href="../sobre.html">Sobre</a></nav>
+    <nav class="cab-nav" aria-label="Principal"><a href="../articulos/">Artículos</a><a href="../herramientas/">Herramientas</a><a href="../index.html#por-dentro">Por dentro</a><a href="../hub/">OC2 Tech Hub</a><a href="https://www.youtube.com/@oc2tech-z7y" target="_blank" rel="noopener noreferrer">YouTube</a><a href="../sobre.html">Sobre</a></nav>
     <form class="cab-buscar" role="search"><input id="cab-pregunta" type="search" placeholder="Buscar en OC²Tech" aria-label="Buscar en OC²Tech" maxlength="200" autocomplete="off" enterkeyhint="search"></form>
     <button class="cab-boton" id="cab-lupa" type="button" aria-haspopup="dialog" aria-label="Buscar en OC²Tech"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
   </div>
@@ -87,7 +87,7 @@
 
 <main class="article" data-fondo="camara" data-hasta=".standfirst + *">
   <div class="wrap">
-    <a class="back" href="../index.html#articulos">Volver a los artículos</a>
+    <div class="ar-fila"><a class="back" href="./">Volver a los artículos</a><button type="button" class="compartir" data-compartir>Compartir</button></div>
     <p class="meta">Hardware, 28 de diciembre de 2026. Por <a href="../sobre.html">Orlandy Concepción</a></p>
     <h1>BYD da gratis el manejo asistido en ciudad: qué incluye y qué no</h1>
     <p class="standfirst">Unos 3 millones de usuarios en China, sin LiDAR y sin pagar. Tesla cobra $9,600. La letra pequeña está en la lluvia, la noche y los accidentes.</p>
@@ -138,6 +138,8 @@
     <p>El canal lo explica en un Short de dos minutos y medio.</p>
     <a class="btn btn-primary" href="https://www.youtube.com/watch?v=NB-0V93dVWc" target="_blank" rel="noopener noreferrer">Ver el video en YouTube</a>
 
+    <p class="ar-fin"><button type="button" class="compartir" data-compartir>Compartir este artículo</button></p>
+
     <section class="seguir" aria-labelledby="h-seguir">
       <h2 id="h-seguir">Sigan leyendo</h2>
       <div class="cards">
@@ -168,6 +170,7 @@
 </footer>
 
 <script type="module" src="../js/interactivos.js"></script>
+<script src="../js/compartir.js" defer></script>
 <script src="../js/fondo.js" defer></script>
 <script src="../asistente/boton.js" defer></script>
 </body>

@@ -158,6 +158,8 @@ la tele se ve como telenovela | .articulos/primer-dia-tecnologia.html
 se me borro todo del telefono como lo recupero | -
 venden laptops usadas | -
 venden tazas | +hub/my-craft-house/
+dónde están todos los artículos | +articulos/
+quiero ver los artículos | +articulos/
 quién es Guarapo | =
 hola guarapo | =
 cómo se llama el perrito | =

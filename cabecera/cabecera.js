@@ -6,7 +6,7 @@
   /* ---------- Lo que lleva el menú ---------- */
   const MENU = [
     ["Inicio", "index.html"],
-    ["Artículos", "index.html#articulos", [["Hardware", "index.html#articulos-hardware"], ["Gaming", "index.html#articulos-gaming"], ["Smartphones", "index.html#articulos-smartphones"], ["Software", "index.html#articulos-software"]], "cab-dos"],
+    ["Artículos", "articulos/", [["Hardware", "articulos/#articulos-hardware"], ["Gaming", "articulos/#articulos-gaming"], ["Smartphones", "articulos/#articulos-smartphones"], ["Software", "articulos/#articulos-software"]], "cab-dos"],
     ["Herramientas", "herramientas/", [
       ["Qué televisor les conviene", "televisores/"], ["Qué smartphone les conviene", "telefonos/"], ["Qué laptop les conviene", "laptops/"], ["Armador de PC en 3D", "armador/"],
       ["¿Por qué va lento mi internet?", "internet/"], ["¿Por qué carga lento?", "carga/"], ["¿Qué actualizo primero?", "actualizar/"],

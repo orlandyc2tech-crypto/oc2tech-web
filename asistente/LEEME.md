@@ -14,9 +14,10 @@ Una sola etiqueta justo antes de `</body>`. Cambia solo la ruta:
 | `404.html` | `<script src="/asistente/boton.js" defer></script>` |
 
 - Trae sus propios estilos: no hay que tocar `estilo.css`.
-- Entra cuando la página ya cargó. Saluda una vez por visita, a los 4 segundos, y el globo se va a los 7. No guarda nada para saberlo: mira si la persona llegó desde otra página del sitio.
+- Entra cuando la página ya cargó. Saluda una vez por visita, a los 4 segundos o en cuanto el globo tenga sitio, y el globo se va a los 7. No guarda nada para saberlo: mira si la persona llegó desde otra página del sitio.
 - Se esconde mientras alguien escribe y respeta a quien pide menos movimiento.
 - Lo que dice en cada página está en `FRASES`, dentro de `guarapo.js`. Debe prometer buscar, nunca conversar.
+- Nunca tapa un botón ni un enlace. Con la página quieta sube hasta el primer sitio libre y, si no hay, se aparta hasta que lo haya. El globo espera al primer sitio donde cabe y se cierra si al bajar empieza a tapar algo. De una tarjeta grande o la miniatura de un video cuenta el texto, no la imagen. Lo prueba `sinTapar`, en el vigilante.
 - Se coloca solo encima de las barras fijas `.barra`, `.fijo`, `.compbar` y `#barra`. Si una herramienta nueva usa otro nombre, se añade en `BARRAS`, dentro de `boton.js`.
 - En `estafa/` la página prohíbe las conexiones. Guarapo lo detecta y pasa a ser un enlace a `asistente/`. No hay que cambiar esa política.
 - `privacidad.html`: el texto está en `ficha.json`, campo `guarda`.
